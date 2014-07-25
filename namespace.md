@@ -8,6 +8,8 @@ In the namespace system, we can access those features like classes, interfaces, 
 A full path looks like **System.Forms.EditBox**, a combination of words separated by '.', in the example, **System**, **System.Forms** and **System.Forms.EditBox** are all namespaces, the namespace can be a pure namespace used only to contains other namespaces, but also can be classes, interfaces, structs or enums, only eums can't contains other namespaces.
 
 
+import
+----
 The **import** function is used to store the target namespace into current environment, the 1st paramter is a string that contains the full path of the target namespace, so we can share the classes and other features in many lua files(environments), the 2nd paramter is a boolean value, if true, then all the sub-namespace of the target namespace will be saved to the current environment too.
 
     import (name[, all])
@@ -29,8 +31,9 @@ The **System** is a root namespace defined in the PLoop.lua file, some basic fea
 
 Also you can see, **Object** is a sub-namespace in **System**, we can access it just like a field in the **System**.
 
----
 
+namespace
+----
 The **namespace** function is used to declare a default namespace for the current environment, so any classes, interfaces, structs and enums that defined after it, will be stored in the namespace as sub-namespaces.
 
 	namespace ( name )
@@ -46,6 +49,8 @@ Here a simple example :
 
 The namespace system is used to share features like classes, if you don't declare a namespace for the environment, those features that defined later will be private.
 
+System.__Locale__
+----
 Well, in some condition, we declared the namespace, and won't want to save some private features into it, sadly, the **local** keyword can't be used to mark features like classes. The attribute `System.__Locale__` is bring in to mark local features for class, interface, struct, enum and method, those marked features will be only used by the environment where they are defined.
 
 So, here is a test :
