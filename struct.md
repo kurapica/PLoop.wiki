@@ -184,10 +184,10 @@ If you want set default values for the fields and don't want use the type's defa
 	print(("%d - %d"):format(pos.x, pos.y))
 
 
-Initializer
+Validator
 ----
 
-You can define a function with the struct's name, the function should be treated as the struct's initializer, the initializer would be called after using struct type to validate an existed struct object or create a new struct object :
+You can define a function with the struct's name, the function should be treated as the struct's validator, the validator would be called after using struct type to validate an existed struct object or create a new struct object :
 
 	struct "Position"
 		x = System.Number
@@ -204,19 +204,15 @@ You can define a function with the struct's name, the function should be treated
 	print(("{%d - %d} - %d"):format(pos.x, pos.y, pos.r))
 
 
-The initializer will receive the struct object as its parameter to do the init job.
+The validator will receive the struct object as its first parameter to do the validation or initialization job.
 
-
-User-Validation
-----
-
-In sometimes, we need validate the values and raise new errors, those operations also can be done in the **Validate** method. Take a struct with two members : **min**, **max**, the **min** value can't be greater than the **max** value, so we should write :
+Take a struct with two members : **min**, **max**, the **min** value can't be greater than the **max** value, so we should write :
 
 	struct "MinMax"
 		min = System.Number
 		max = System.Number
 
-		function Validate(value)
+		function MinMax(value)
 			assert(value.min <= value.max, "%s.min can't be greater than %s.max.")
 		end
 	endstruct "MinMax"
@@ -237,7 +233,7 @@ In the error message, there are two "%s." used to represent the value, and will 
 
 So, you can quickly find where the error happened.
 
-Remember, when a value is passed to the **Validate** method, it has already passed the type checking, so no need to check it again in your custom validation.
+Remember, when a value is passed to the validator, it has already passed the type checking, so no need to check it again in your the validator.
 
 
 Array Struct
@@ -272,7 +268,7 @@ Custom struct are data types with no-table values, like number, string and etc. 
 	__StructType__ "Custom"
 	__Default__( 1 )
 	struct "PositiveInteger"
-		function Validate(value)
+		function PositiveInteger(value)
 			assert(type(value) == "number", "%s must be a number, got " .. type(value))
 			assert(value >= 1, "%s must be no less than 1")
 			assert(math.floor(value) == value, "%s must be integer")
@@ -297,15 +293,13 @@ Custom struct are data types with no-table values, like number, string and etc. 
 
 Like field in member struct definition, `__Default__` can be used to set default value for the data type, only custom struct can have a default value.
 
-The initializer won't be used in custom struct, since they are non-table value.
-
-Normally, only **Validate** function is used in a custom struct. If the **Validate** return a value, the value would be used as the final value :
+If the validator return a value, the value would be used as the final value, or the original value would be used :
 
 	__StructType__ "Custom"
 	struct "UniqueObj"
 		unique = newproxy()
 
-		function Validate(value)
+		function UniqueObj(value)
 			return unique
 		end
 	endstruct "UniqueObj"
@@ -364,7 +358,7 @@ Also an **array** struct type is defined in it with name **Children**, specially
 
 The **Person** struct need a **name** field to store its name, **gender** to store its gender, and three optional field to store the relationship between the person objects.
 
-Also a custom validation is added to generate the relationship for person objects, here is the test :
+Also a validator is added to generate the relationship for person objects, here is the test :
 
 	king = Person {
 		name = "King",
@@ -385,13 +379,13 @@ Also a custom validation is added to generate the relationship for person object
 	-- Output : King
 	print(kite.mother.father.name)
 
-Here the initializer function is used to build the relationships.
+Here the validator is used to build the relationships.
 
 
 Struct Method
 ----
 
-The last part about the struct is the struct methods. Any functions that defined in the struct definition, if the name is not the **Validate** and the struct's name, will be treated as the struct methods, and those methods will be copyed to the data when created or validated, and won't work for custom strut data.
+The last part about the struct is the struct methods. Any functions that defined in the struct definition, if the name is not the struct's name, will be treated as the struct methods, and those methods will be copyed to the data when created or validated, and won't work for custom strut data.
 
 Now we give the **Person** struct type a new method to add child :
 
