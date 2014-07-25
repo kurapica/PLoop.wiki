@@ -3,11 +3,11 @@ Pure lua object-oriented program system
 
 PLoop provide an object-oriented program system with a special sugar syntax system. Several features contains in it:
 
-* [Namespace] system used to contains custom types.
-* [Enum] system used to define enumeration value types.
-* [Struct] system used to define structure value types.
-* [Class] system used to define object types with methods and properties settings, also with object events and meta-methods.
-* [Interface] system used to define interfaces for class objects.
+* [[Namespace|namespace]] system used to contains custom types.
+* [[Enum|enum]] system used to define enumeration value types.
+* [[Struct|struct]] system used to define structure value types.
+* [[Class|class]] system used to define object types with methods and properties settings, also with object events and meta-methods.
+* [[Interface|interface]] system used to define interfaces for class objects.
 
 * Attribute system used to give descriptions for every parts of the system: enum, struct, class, interface, method, property, event. Those are useful for frameworks and adding system features in a good manner.
 * Overload system used to apply several definitions for class's constructor, method or meta-method with the same name, will make the config features easily to be defined.
@@ -64,13 +64,13 @@ Features
 
 There are some keywords that the system will released into the _G :
 
-* namespace
-* import
-* enum
-* struct
-* class
-* interface
-* Module
+* [[namespace|namespace]]
+* [[import|namespace]]
+* [[enum|enum]]
+* [[struct|struct]]
+* [[class|class]]
+* [[interface|interface]]
+* [[Module|Module]]
 
 The **namespace** & **import** are used to control the namespace system used to store classes, interfaces, structs and enums.
 
