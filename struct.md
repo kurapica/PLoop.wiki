@@ -344,13 +344,13 @@ Now, let's defined a special struct type :
 		children = Children + nil
 
 		-- generate the relationship
-		function Validate(value)
-			if value.children then
-				for _, child in ipairs(value.children) do
-					if value.gender == Gender.Male then
-						child.father = value
+		function Person(self)
+			if self.children then
+				for _, child in ipairs(self.children) do
+					if self.gender == Gender.Male then
+						child.father = self
 					else
-						child.mother = value
+						child.mother = self
 					end
 				end
 			end
@@ -382,10 +382,10 @@ Also a custom validation is added to generate the relationship for person object
 
 	kite = king.children[1].children[1]
 
-	-- king
+	-- Output : King
 	print(kite.mother.father.name)
 
-So the validate function is used do the jobs to build the relationships.
+Here the initializer function is used to build the relationships.
 
 
 Struct Method
@@ -415,13 +415,13 @@ Now we give the **Person** struct type a new method to add child :
 		children = Children + nil
 
 		-- generate the relationship
-		function Validate(value)
-			if value.children then
-				for _, child in ipairs(value.children) do
-					if value.gender == Gender.Male then
-						child.father = value
+		function Person(self)
+			if self.children then
+				for _, child in ipairs(self.children) do
+					if self.gender == Gender.Male then
+						child.father = self
 					else
-						child.mother = value
+						child.mother = self
 					end
 				end
 			end
