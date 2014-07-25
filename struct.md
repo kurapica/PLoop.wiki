@@ -1,0 +1,462 @@
+struct
+====
+
+The main purpose of the struct system is used to create and validate values, for lua, the values can be boolean, number, string, function, userdata, thread and table.
+
+And in the **System** namespace, each basic data type have a **custom** struct type defined for it :
+
+* System.Boolean - The value should be mapped to true or false, no validation, default **false**
+* System.String  - means the value should match : type(value) == "string", default **""**
+* System.Number  - means the value should match : type(value) == "number", default **0**
+* System.Function  - means the value should match : type(value) == "function"
+* System.Userdata  - means the value should match : type(value) == "userdata"
+* System.Thread  - means the value should match : type(value) == "thread"
+* System.Table  - means the value should match : type(value) == "table"
+* System.RawTable  - means the value should match : type(value) == "table" and getmetatable(value) == nil
+* System.Any - Any value except nil
+
+Those are the **basic** struct types, take the **System.Number** as an example to show how to use :
+
+	import "System"
+
+	-- Output : 123
+	print( System.Number( 123 ) )
+
+	-- Error : [Number] must be a number, got string.
+	print( System.Number( '123' ))
+
+All structs can be used to validate values. ( Normally, you only need to declare where and what type is needed, the validation will be done by the system, like the object property's type.)
+
+
+Member Struct
+----
+When the value is a table, and we may expect the table contains fields with expected type values, and the **System.Table** can only be used to check whether the value is a table.
+
+Take a position table as the example, we may expect the table has two fields : **x** - the horizontal position, **y** - the vertical position, and the fields' values should all be numbers. So, we can declare a **member** struct type like :
+
+	struct "Position"
+		x = System.Number
+		y = System.Number
+	endstruct "Position"
+
+Here, **struct** keyword is used to begin the declaration, and **endstruct** keyword is used to end the declaration. Anything defined between them will be the definition of the struct.
+
+The expression *x = System.Number*, the left part **x** is the member name, the right part **System.Number** is the member's type.
+
+the type can be any classes, interfaces, enums or structs :
+
+* For a given class, the value should be objects that created from the class.
+* For a given interface, the value should be objects whose class extend from the interface.
+* For a given enum, the value should be the enum value.
+* For a given struct, the value should pass the validation of the struct.
+
+So, we can test the custom struct now :
+
+	-- Use the struct type as a validator
+	pos = Position {x = 123, y = 456}
+
+	-- Output : 123 - 456
+	print(("%d - %d"):format(pos.x, pos.y))
+
+	-- If member value is not set, the member type's default value is used
+	-- y's type is System.Number, so 0 will be the value for the y
+	pos = Position {x = 111}
+
+	-- Output : 111 - 0
+	print(("%d - %d"):format(pos.x, pos.y))
+
+	-- Use the struct type as a constructor,
+	-- the 'x' member is first defined, it will receive the 1st argument, so the 'y' member take the 2nd.
+	pos = Position(110, 200)
+
+	-- Output : 110 - 200
+	print(("%d - %d"):format(pos.x, pos.y))
+
+
+Detail about the definition
+----
+
+In the struct's definition, there is no need to use `import "System"` to import the **System** namespace, the root namespace like **System** can be accessed directly, if you want use **Number** directly, you can use `import "System"` like :
+
+	struct "Position"
+		import "System"
+
+		x = Number
+		y = Number
+	endstruct "Position"
+
+The struct is the first type that defined with those special syntax, so here is an explanation :
+
+* PLoop is designed based on controlling lua environment, so all type definitions can be tracked by the PLoop system.
+
+* The struct keyword start the declaration, and also changed the current lua environment to a private table for the struct type's definition
+
+* The private environment can access any global features in the outside environment (mostly _G) , also has a cache system to increase performance, so normally you don't need to care how the track system working.
+
+* The private environment can access any root namespaces such like **System** directly, also can access any sub-namespaces of the namespaces that imported, so **Number** can be accessed just by import the **System**.
+
+* There is no need to use **namespace** to give a namespace for the private environment, the private environment's namespace is the struct type itself.
+
+* The code of the definition will be running in the private environment, so the PLoop system can track all the special defintions like `x = System.Number`, this is a simple assignment, but the value is a type, so the PLoop system know the **x** is a field of the struct.
+
+* Except the special defintions, other definitions will be passed to do the default job, like :
+
+		struct "Position"
+			import "System"
+
+			-- Simple lua code
+			a = 123
+			print(a)
+
+			-- Special definition
+			x = System.Number
+			y = System.Number
+		endstruct "Position"
+
+		-- nil, a is defined in the private environment, you can't get it outside the definition
+		print(a)
+
+* endstruct is used to finished the defintion of the struct, and turn back the original lua environment, so the **struct ... enstruct** works just like define **function ... end** to keep all code in one piece.
+
+* The struct can be redefined any times(we'll see how to disable it in later), each time a new private environment will be used to make sure the previous defintion won't affect the new one :
+
+
+		struct "Position"
+			import "System"
+
+			-- Simple lua code
+			x = 123
+
+			-- Special definition
+			y = Number
+		endstruct "Position"
+
+		struct "Position"
+			import "System"
+
+			-- Special definition
+			x = Number
+			y = Number
+		endstruct "Position"
+
+	If the redefine code using the same private environment, and **x** has a value 123, then `x = System.Number` won't be tracked by the system, so **x** won't be treated as a struct's field. Each time using a new private environment will keep the problem out the way.
+
+
+Nil Type
+----
+
+In the previous example, the **x** and **y** field can't be nil (default value is used), we can redefine it to make the field accept nil value :
+
+	struct "Position"
+		x = System.Number + nil
+		y = System.Number + nil
+	endstruct "Position"
+
+	pos = Position {x = 111}
+
+	-- Output : 111 - nil
+	print(("%s - %s"):format(pos.x, tostring(pos.y)))
+
+	-- Error : Usage : Position([x, y]) - x must be a number, got string.(Optional)
+	pos = Position ('X', 'Y')
+
+Normally, the type part can be a combination of lots types seperated by '+', **nil** used to mark the value can be nil, so *System.Number + System.String + nil* means the value can be number or string or nil.
+
+
+Default field value
+----
+
+If you want set default values for the fields and don't want use the type's default value, we can use `System.__Default__` attribute to set default value for fields :
+
+	struct "Position"
+		import "System"
+
+		__Default__( 1 )
+		x = System.Number
+
+		__Default__( 2 )
+		y = System.Number
+	endstruct "Position"
+
+	pos = Position()
+
+	-- Output : 1 - 2
+	print(("%d - %d"):format(pos.x, pos.y))
+
+
+Initializer
+----
+
+You can define a function with the struct's name, the function should be treated as the struct's initializer, the initializer would be called after using struct type to validate an existed struct object or create a new struct object :
+
+	struct "Position"
+		x = System.Number
+		y = System.Number
+
+		function Position(self)
+			self.r = math.sqrt( self.x^2 + self.y^2 )
+		end
+	endstruct "Position"
+
+	pos = Position {x = 111, y = 231}
+
+	-- Output : {111 - 231} - 256
+	print(("{%d - %d} - %d"):format(pos.x, pos.y, pos.r))
+
+
+The initializer will receive the struct object as its parameter to do the init job.
+
+
+User-Validation
+----
+
+In sometimes, we need validate the values and raise new errors, those operations also can be done in the **Validate** method. Take a struct with two members : **min**, **max**, the **min** value can't be greater than the **max** value, so we should write :
+
+	struct "MinMax"
+		min = System.Number
+		max = System.Number
+
+		function Validate(value)
+			assert(value.min <= value.max, "%s.min can't be greater than %s.max.")
+		end
+	endstruct "MinMax"
+
+	-- Error : Usage : MinMax(min, max) - min can't be greater than max.
+	minmax = MinMax(200, 100)
+
+
+In the error message, there are two "%s." used to represent the value, and will be replaced by the validation system considered by where it's using. Here an example to show :
+
+	struct "Value"
+		value = System.Number
+		minmax = MinMax
+	endstruct "Value"
+
+	-- Error : Usage : Value(value, minmax) - minmax.min can't be greater than minmax.max.
+	v = Value(100, {min = 200, max = 100})
+
+So, you can quickly find where the error happened.
+
+Remember, when a value is passed to the **Validate** method, it has already passed the type checking, so no need to check it again in your custom validation.
+
+
+Array Struct
+----
+
+We also may want to validate numeric index table of a same type values, like a table contains only string values :
+
+	a = {"Hello", "This", "is", "a", "index", "table"}
+
+We can declare an **array** struct for those types with `System.__StructType__` attribute:
+
+	import "System"
+
+	System.__StructType__( "array" )
+	struct "StringTable"
+		element = System.String
+	endstruct "StringTable"
+
+	-- Error : Usage : StringTable(...) - [3] must be a string, got number.
+	a = StringTable{"Hello", "World", 123}
+
+It's looks like the **member** struct, but the field name **element** has no means, it's just used to declare the element's type, you can use **element**, **ele** or anything else.
+
+The **"array"** is an enumeration value of **System.StructType**, there are three types, **"custom"**, **"member"** and **"array"**, **"custom"** is used for special values that not table like **System.Number** used for number, if no struct type is specified by `__StructType__`, **"member"** is the default type.
+
+
+Custom Struct
+----
+
+Custom struct are data types with no-table values, like number, string and etc. So if we want created an numeric type for positive integer, we can do it like :
+
+	__StructType__ "Custom"
+	__Default__( 1 )
+	struct "PositiveInteger"
+		function Validate(value)
+			assert(type(value) == "number", "%s must be a number, got " .. type(value))
+			assert(value >= 1, "%s must be no less than 1")
+			assert(math.floor(value) == value, "%s must be integer")
+		end
+	endstruct "PositiveInteger"
+
+	-- Error : [PositiveInteger] must be integer
+	o = PositiveInteger(1.3)
+
+	-- Using the PositiveInteger type
+	struct "Pos"
+		x = PositiveInteger
+		y = PositiveInteger
+	endstruct "Pos"
+
+	-- So default value is used
+	p = Pos()
+
+	-- Output : 1	1
+	print(p.x, p.y)
+
+
+Like field in member struct definition, `__Default__` can be used to set default value for the data type, only custom struct can have a default value.
+
+The initializer won't be used in custom struct, since they are non-table value.
+
+Normally, only **Validate** function is used in a custom struct. If the **Validate** return a value, the value would be used as the final value :
+
+	__StructType__ "Custom"
+	struct "UniqueObj"
+		unique = newproxy()
+
+		function Validate(value)
+			return unique
+		end
+	endstruct "UniqueObj"
+
+	-- Output : userdata: 0x7fafe370a268
+	print(UniqueObj(1))
+
+	-- Output : userdata: 0x7fafe370a268
+	print(UniqueObj(2))
+
+So, for the **System.Boolean** data type, no matter what value is passed in, only true/false will be return back.
+
+
+A complex example
+----
+
+Now, let's defined a special struct type :
+
+	struct "Person"
+		import "System"
+
+		__StructType__( "array" )
+		struct "Children"
+			ele = Person
+		endstruct "Children"
+
+		enum "Gender" {
+			"male",
+			"female",
+		}
+
+		name = String
+		gender = Gender
+		father = Person + nil
+		mother = Person + nil
+		children = Children + nil
+
+		-- generate the relationship
+		function Validate(value)
+			if value.children then
+				for _, child in ipairs(value.children) do
+					if value.gender == Gender.Male then
+						child.father = value
+					else
+						child.mother = value
+					end
+				end
+			end
+		end
+
+	endstruct "Person"
+
+The **Person** struct is a **member** struct type, it contains an enum type named **Gender**, like I said, the private environment is using the struct type as the namespace, so the enum can be accessed like **Person.Gender**.
+
+Also an **array** struct type is defined in it with name **Children**, specially, it using **Person** as its element's type, when using `struct "Person"`, the **Person** struct type is created and can be used, no matter its definition is finished or not.
+
+The **Person** struct need a **name** field to store its name, **gender** to store its gender, and three optional field to store the relationship between the person objects.
+
+Also a custom validation is added to generate the relationship for person objects, here is the test :
+
+	king = Person {
+		name = "King",
+		gender = "male",
+		children = {
+			Person {
+				name = "Ann",
+				gender = "female",
+				children = {
+					Person ("Kite", "female"),
+				},
+			},
+		}
+	}
+
+	kite = king.children[1].children[1]
+
+	-- king
+	print(kite.mother.father.name)
+
+So the validate function is used do the jobs to build the relationships.
+
+
+Struct Method
+----
+
+The last part about the struct is the struct methods. Any functions that defined in the struct definition, if the name is not the **Validate** and the struct's name, will be treated as the struct methods, and those methods will be copyed to the data when created or validated, and won't work for custom strut data.
+
+Now we give the **Person** struct type a new method to add child :
+
+	struct "Person"
+		import "System"
+
+		__StructType__( "array" )
+		struct "Children"
+			ele = Person
+		endstruct "Children"
+
+		enum "Gender" {
+			"male",
+			"female",
+		}
+
+		name = String
+		gender = Gender
+		father = Person + nil
+		mother = Person + nil
+		children = Children + nil
+
+		-- generate the relationship
+		function Validate(value)
+			if value.children then
+				for _, child in ipairs(value.children) do
+					if value.gender == Gender.Male then
+						child.father = value
+					else
+						child.mother = value
+					end
+				end
+			end
+		end
+
+		-- Add Child
+		function AddChild(self, child)
+			-- don't forget validate the child
+			child = Person( child )
+
+			self.children = self.children or {}
+
+			table.insert(self.children, child)
+
+			if self.gender == Gender.Male then
+				child.father = self
+			else
+				child.mother = self
+			end
+		end
+
+	endstruct "Person"
+
+	king = Person("King", "male")
+	kite = Person("Kite", "female")
+
+	king:AddChild(kite)
+
+	-- King
+	print(kite.father.name)
+
+	-- function: 00865FE0
+	print( rawget(kite, "AddChild") )
+
+
+So, the methods are just copied to the datas.It's useful when you don't need some inheritance features.
+
+Those datas are just normal lua tables without metatable settings, so, the struct system is just used to help you created complex structure tables with a specific manner.
