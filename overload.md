@@ -82,4 +82,11 @@ So, example first :
 	o:SetInfo(true, {}, -23, 14, o, "King")
 
 
+We can see, the **Person** class has two properties, and **two** methods. The **SetInfo** method has 5 function definition with different __Arguments__ settings. 
+
+So, `__Arguments__{ String, Number }` means the function only receive two arguments, first is string, and the second is a number.  And the `__Arguments__{  }` means the function will receive nothing. The function that without the `__Arguments__` setting is the default function for the overload method, and will be called when there is no argument match function existed.
+
+
+__Arguments__
+----
 
