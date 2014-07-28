@@ -6,7 +6,7 @@ The core part of an object-oriented system is object. Objects have data fields (
 Class is the abstract from a group of similar objects. It contains methods, properties (etc.) definitions so objects no need to declare itself, and also contains initialize function to init the object before using them.
 
 
-Declare a new class
+Define a new class
 ----
 
 Let's use an example to show how to create a new class :
@@ -42,7 +42,7 @@ Calling an object's method is like sending a message to the object, so the objec
 
 	endclass "Person"
 
-Any global functions that defined in the class definition with name not start with "_" are the methods of the class's objects. The object methods should have **self** as the first paramter to receive the object.
+Any global functions that defined in the class definition with name not start with "_" are the methods of the class's objects. The object methods should have **self** as the first parameter to receive the object.
 
 Here two methods are defined for the **Person**'s objects. **GetName** used to get the person's name, and **SetName** used to set the person's name. The objects are lua tables with special metatable settings, so the name value are stored in the person object itself in the field **__Name**, also you can use a special table to store the name value like :
 
@@ -78,7 +78,7 @@ Now, we can used it like :
 Constructor
 ----
 
-Well, it's better to give the name to a person object when objects are created. When define a global function with the class name, the function will be treated as the constructor function, like the object methods, it use **self** as the first paramter to receive the object, and all other paramters will be passed in.
+Well, it's better to give the name to a person object when objects are created. When define a global function with the class name, the function will be treated as the constructor function, like the object methods, it use **self** as the first parameter to receive the object, and all other parameters will be passed in.
 
 	class "Person"
 
@@ -105,7 +105,7 @@ So, here we can use it like :
 	-- Output : Hi Kurapica
 	print( "Hi " .. obj:GetName() )
 
-One class can have many constructors with different paramter settings, and so the object methods, those features will be introduced in the [[Overload system|overload]].
+One class can have many constructors with different parameter settings, and so the object methods, those features will be introduced in the [[Overload system|overload]].
 
 
 Class Method
@@ -426,6 +426,57 @@ Set **Get** or **Set** to false will block the automatically methods scan :
 	o.Name = "Mike"
 
 
+Property Handler
+----
+
+Let's take a look at previous example, the **SetName** method is just used to notify the name is changed, compare old and new value, set value to field, all is so common that you wouldn't want to write many times if you have many properties.
+
+A new setting is added for property named **Handler**, its value is a function, used to receive the new value, old value and property name as its parameters when the property's value is changed.With it, you don't need to know which field is used by the property :
+
+	class "Person"
+		local function setName(self, new, old, prop)
+			return print(("%s is changed from %s to %s"):format(prop, old, new))
+		end
+
+		property "Name" { Type = String, Default = "Anonymous", Handler = setName }
+
+		property "Age" { Type = Number, default = 99 }
+
+	endclass "Person"
+
+	o = Person()
+
+	-- Output : Name is changed from Anonymous to Kite
+	o.Name = "Kite"
+
+The code is more clear now, the **Handler** is used for the class to do inner jobs by itself, we'll see how object can handle the property changes with events at later.
+
+The **Handler** can be a function, also can be the class's object method name, so the method could be used to handle the property value changes like :
+
+	class "Person"
+
+		function DisplayInfo(self)
+			print(("Name : %s\nAge : %d"):format(self.Name, self.Age))
+		end
+
+		property "Name" { Type = String, Default = "Anonymous", Handler = "DisplayInfo" }
+
+		property "Age" { Type = Number, default = 99 }
+
+	endclass "Person"
+
+	o = Person()
+
+	-- Output : 
+	-- Name : Kite
+	-- Age : 99
+	o.Name = "Kite"
+
+When using the method name, the property would change it to the real method when the class finished definition, so `Handler = "DisplayInfo"` just means `Handler = DisplayInfo`, unlike `Set = "SetName"`, the **Handler** won't use child class's method. 
+
+Be aware the diff between the **Set** and the **Handler**, **Set** is used to set the property's value, **Handler** is used to handle the changes of the property value.
+
+
 Init table
 ----
 
@@ -447,7 +498,7 @@ It's weird, and sometimes, we may keep the informations in some table loaded fro
 	o.Name = info[1].Name
 	o.Age = info[1].Age
 
-It would be better if we can build an object on the info table. Normally, you can do it by give a constructor to the **Person** class to handle it, but when you have many classes, it's weird to write some similar code many times, you can do it with the init table system.
+It would be better if we can build an object from the info table. Normally, you can do it by give a constructor to the **Person** class to handle it, but when you have many classes, you can do it with the init table system.
 
 If the class has no constructor, an init table can be used when creating objects :
 
@@ -480,10 +531,10 @@ If the class has no constructor, an init table can be used when creating objects
 Anything in the init table would be passed into the object like :
 
 	for k, v in pairs(init) do
-		pcall(function(self, name, value) self[name] = value end, obj, k, v)
+		self[k] = v
 	end
 
- Normally, you can't use init table on a class with constructors, but we'll see how to make it works with the [[overload system|overload]] in a later chapter.
+ Normally, you can't use init table on a class with constructors, but we'll see how to make it works with the [[overload system|overload]].
 
 
 Event
@@ -500,39 +551,32 @@ The **event** keyword is used to declare an event with the event name. So, here 
 		-- Event
 		event "OnNameChanged"
 
-		-- Property
-		property "Name" {
-			Get = function(self)
-				return self.__Name or "Anonymous"
-			end,
+		local function setName(self, new, old, prop)
+			-- Fire the event with arguments
+			return self:OnNameChanged(old, new)
+		end
 
-			Set = function(self, name)
-				local oldName = self.Name
-
-				self.__Name = name
-
-				-- Fire the event with parameters
-				return self:OnNameChanged(oldName, self.Name)
-			end,
-
-			Type = System.String + nil,
-		}
+		property "Name" { Type = String, Default = "Anonymous", Handler = setName }
+		property "Age" { Type = Number, default = 99 }
 	endclass "Person"
 
 	o = Person()
 
-	o.OnNameChanged = function(self, old, new) print("The name is changed from " .. old .. " to " .. new) end
+	-- Define a handler for the event
+	function o:OnNameChanged(old, new)
+		print("The name is changed from " .. old .. " to " .. new)
+	end
 
 	-- Output : The name is changed from Anonymous to Ann
 	o.Name = "Ann"
 
-It looks like we just give the object a **OnNameChanged** method, and call it when needed. The truth is the **self.OnNameChanged** is an object created from **System.EventHandler** class. It's used to control all event handlers (functions), there are two event handler types :
+It looks like we just give the object a **OnNameChanged** method, and call it when needed. The truth is the **self.OnNameChanged** is an object. It's used to control all the object's event handlers (functions) for the event, there are two event handler types :
 
 * Stackable event handler
 
 * Normal event handler
 
-So, it's quick to use an example to show the different :
+So, let's use an example to show the different :
 
 	obj = Person()
 
@@ -622,28 +666,20 @@ It's not good to use the **EventHandler** directly, anytime access the object's 
 	Or just add a **Fire** method in your class like :
 
 		class "Person"
+
+			-- Event
 			event "OnNameChanged"
+
+			local function setName(self, new, old, prop)
+				-- Fire the event with arguments
+				return self:Fire("OnNameChanged", old, new)
+			end
+
+			property "Name" { Type = String, Default = "Anonymous", Handler = setName }
+			property "Age" { Type = Number, default = 99 }
 
 			-- Add the API as the object method
 			Fire = System.Reflector.FireObjectEvent
-
-			-- Property
-			property "Name" {
-				Get = function(self)
-					return self.__Name or "Anonymous"
-				end,
-
-				Set = function(self, name)
-					local oldName = self.Name
-
-					self.__Name = name
-
-					-- Fire the event with parameters
-					return self:Fire("OnNameChanged", oldName, self.Name)
-				end,
-
-				Type = System.String + nil,
-			}
 		endclass "Person"
 
 * Inherit from **System.Object**, then using the **Fire** method :
@@ -651,42 +687,32 @@ It's not good to use the **EventHandler** directly, anytime access the object's 
 		class "Person"
 			inherit "System.Object"  -- Explained later
 
-			-- Declare the event
+			-- Event
 			event "OnNameChanged"
 
-			property "Name" {
-				Get = function(self)
-					return self.__Name or "Anonymous"
-				end,
+			local function setName(self, new, old, prop)
+				-- Fire the event with arguments
+				return self:Fire("OnNameChanged", old, new)
+			end
 
-				Set = function(self, name)
-					local oldName = self.Name
-
-					if oldName ~= name then
-						self.__Name = name
-
-						-- Fire the event with parameters
-						return self:Fire("OnNameChanged", oldName, self.Name)
-					end
-				end,
-				Type = System.String + nil,
-			}
+			property "Name" { Type = String, Default = "Anonymous", Handler = setName }
+			property "Age" { Type = Number, default = 99 }
 
 		endclass "Person"
 
 The inheritance Systems is a powerful feature in the object-oriented program, it makes the class can using the features defined in its super class.
 
-Here, the **System.Object** class is a class that should be other classes's super class, contains many useful method, the **Fire** method is used to fire an event, it won't create the **EventHandler** object when not needed.
+Here, the **System.Object** class is a class that should be other classes's super class, contains some useful methods, the **Fire** method is used to fire an event, it won't create the **EventHandler** object when not needed.
 
-BTW. **__Events** field in the object is used to keep the event handlers, so don't use this field for other purpose.
+BTW. **__Events** field in the object is used to keep the event handler objects, so don't use this field for other purpose.
 
 
 Propety - Event
 ----
 
-In the previous example, we give a Set method for the **Name** property, compare the old and new value, then set it and fire the event when different, it's a common operation that we may do it on many properties, and that's weird we should write them down many times.
+In the previous example, we using the **Handler** to fire the **OnNameChanged** event, it's also a common action for many classes, and we can replace it by a property setting to save time.
 
-If we only want to know when the property's value is changed, we can just bind an **Event** to the property, so rewrite the previous example :
+We can just bind an **Event** to the property, like :
 
 	class "Person"
 		-- Declare the event
@@ -708,7 +734,7 @@ It's very simple, just using **Event** field point to the event's name. So, let'
 	-- Ouput : [Name] Anonymous -> Ann
 	o.Name = "Ann"
 
-From the result, you can see the parameters of the event, 1st is **new** value, 2nd is **old** value, 3rd is the property's name, so, in some case we can handle all property changes in one event :
+Like the **Handler**, from the result, you can see the parameters of the event, 1st is **new** value, 2nd is **old** value, 3rd is the property's name.In some case we can handle all property changes in one event :
 
 	class "Person"
 		-- Declare the event
@@ -732,8 +758,30 @@ From the result, you can see the parameters of the event, 1st is **new** value, 
 	-- Ouput : [Age] 1 -> 22
 	o.Age = 22
 
-And just remember, if the property has a **Set** method, the event won't be fired.
+We can see, the **Handler** is used by the class, and the **Property-Event Binding** is used by the object.
 
+By the way, we also can make class handle the property changes by **Event** system :
+
+	class "Person"
+		-- Declare the event
+		event "OnNameChanged"
+
+		-- Bind the event to the property
+		property "Name" { Type = System.String, Default = "Anonymous", Event = "OnNameChanged" }
+
+		local function OnNameChanged(self, new, old, prop)
+			print(("[%s] %s -> %s "):format(prop, old, new))
+		end
+
+		function Person(self)
+			-- Using stackable event handler
+			self.OnNameChanged = self.OnNameChanged + OnNameChanged
+		end
+	endclass "Person"
+
+Normally, if your class is created to be inherited by other classes, you should use the stackable event handler, so the child-classes can stack more event handler to it. The **Handler** is only good for final classes just to save memory and keep code clear.
+
+If the property has a **Set** method, the system would do nothing, so the event won't be fired, you should fire event by yourself.
 
 
 Meta-method
@@ -853,7 +901,7 @@ The **inherit** keyword can only be used in the class definition. In the previou
 
 * Like the object methods, override the metamethods is the same, take **__call** as example, **super.__call** can be used to retrieve the superclass's **__call** metamethod.
 
-* If the child class has no constructor, its super class's constructor would be used if existed.If the child has own constructor, the system won't call its super class's constructor, so the child class should call super's constructor itself, the reason will be discussed in the overload system in the later chapter.
+* If the child class has no constructor, its super class's constructor would be used if existed.If the child has it's own constructor, the system won't call its super class's constructor, so the child class should call super's constructor itself, the reason will be discussed in the [[overload system|overload]].
 
 		class "A"
 			function A(self, ...)
@@ -986,4 +1034,3 @@ The **inherit** keyword can only be used in the class definition. In the previou
 
 		-- Output : Member count for 'Ann' : 2
 		print("Member count for 'Ann' : " .. Member._GetMemberCount( "Ann" ))
-
