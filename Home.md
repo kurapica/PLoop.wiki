@@ -83,7 +83,3 @@ The [[class|class]] is used to start the definition of a class. In an object-ori
 The [[interface|interface]] is used to start the definition of an interface. Sometimes we may not know the true objects that our program will manipulate, or we want to manipulate objects from different classes, we only want to make sure the objects will have some features that our program needs, like objects have a **Name** property. So, the interface is bring in to provide such features. No objects can be created from an interface, the interface can be extended by classes or other interfaces.
 
 The [[Module|Module]] is used to start a standalone environment with version check, and make the development with the **PLoop** system more easily, like we don't need to write down full path of namespaces. This topic will be discussed at last.
-
----
-
-========================================================>**[[Namespace|namespace]]**
