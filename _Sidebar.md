@@ -6,9 +6,9 @@
 	* [[Class|class]]
 	* [[Interface|interface]]
 * **Advance**
-	* [[Redefine|redefine]]
-	* [[Overload|overload]]
-	* [[Attribute|attribute]]
+	* [[Redefine features|redefine]]
+	* [[Overload system |overload]]
+	* [[Attribute system|attribute]]
 	* [[Document|document]]
 * **Usable Features**
 	* [[System.Object|system_object]]
