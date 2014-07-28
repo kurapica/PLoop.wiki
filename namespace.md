@@ -84,3 +84,5 @@ So, here is a test :
 **Attributes** are classes, so `__Local__()` is used to create an attribute object(btw. the `__Local__` is an unique class, so the same object will be returned every time, it's used to save memory cost), the created object will be used to mark the features defined next to it. 
 
 There are many existed attributes used to provide specific settings. And you can create your own attribute classes as data descriptions and more. We'll see the system attributes at every part of the **PLoop** system.
+
+**[[NEXT ==> Enum]|enum]**
