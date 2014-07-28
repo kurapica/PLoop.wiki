@@ -6,3 +6,8 @@
 	* [[Class|class]]
 	* [[Interface|interface]]
 * **Advance**
+	* [[Redefine|redefine]]
+	* [[Overload|overload]]
+	* [[Attribute|attribute]]
+	* [[Document|document]]
+* **Usable Features**
