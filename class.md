@@ -1034,6 +1034,3 @@ The **inherit** keyword can only be used in the class definition. In the previou
 
 		-- Output : Member count for 'Ann' : 2
 		print("Member count for 'Ann' : " .. Member._GetMemberCount( "Ann" ))
-
----
-**[[Struct|struct]]** <=================================================> **[[Interface|interface]]**
