@@ -86,4 +86,4 @@ So, here is a test :
 There are many existed attributes used to provide specific settings. And you can create your own attribute classes as data descriptions and more. We'll see the system attributes at every part of the **PLoop** system.
 
 ---
-**[[Home <==|Home]]**                   **[[ ==> Enumeration|enum]]**
+**[[Home|Home]]**				**[[Enumeration|enum]]**
