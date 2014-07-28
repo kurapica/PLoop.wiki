@@ -74,6 +74,3 @@ Here is the full example :
 The enumeration values should be 2^n, and the system would provide auto values if no value is set or not correct, so the Week.SATURDAY is 64.
 
 So use the enum type as function to parse the value, will return multi-values of the combination.
-
----
-**[[Namespace|namespace]]** <==============================================> **[[Struct|struct]]**
