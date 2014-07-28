@@ -316,6 +316,3 @@ So, when a **HealthText** object is created, it will be stored into the **_IFHea
 	IFHealth._SetValue(10000)
 
 The text of the **HealthText** object would be refreshed to the new value.
-
----
-**[[Class|class]]** <=============================================> **[[Redefine features| redefine]]**
