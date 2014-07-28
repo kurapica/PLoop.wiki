@@ -1,13 +1,11 @@
 Redefine features
 ====
 
-For now, we introduced the namespace, enum, struct, class and interface. Let's dig deep to get some more details.
+Those class, enum, struct and interface features are all re-definable, here will show the rules :
 
-The first thing is about the type's redefinition.
+* Only features defined in the same namespace or the same private environment can be re-defined, so, if there is a class **System.Widget.Frame**, in your program, you import "System.Widget", and define a new class **Frame**, it won't re-define the **System.Widget.Frame**, but if you declare your program in **System.Widget** namespace, you can re-define it.
 
-* Only features defined in the same namespace or the same private environment can be redefined, so, if there is a class **System.Widget.Frame**, in your program, you import "System.Widget", and define a new class **Frame**, it won't redefine the **System.Widget.Frame**, but if you declare your program in **System.Widget** namespace, you can redefine it.
-
-* For Enum : redefine enums would clear all settings.
+* For Enum : re-define enums would clear all settings.
 
 		enum "EnumType" {
 			"First",
@@ -26,7 +24,7 @@ The first thing is about the type's redefinition.
 		-- Output : Third is not an enumeration value of EnumType.
 		print(EnumType.Third)
 
-* For Struct : redefine struct would clear all settings.
+* For Struct : re-define struct would clear all settings.
 
 		struct "Position"
 			x = System.Number
@@ -44,7 +42,7 @@ The first thing is about the type's redefinition.
 		-- Output : 1	2	nil
 		print(p.x, p.y, p.z)
 
-* For Class : redefine class wouldn't clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the class is okay.
+* For Class : re-define class wouldn't clear previous settings, it works like partial class. Object would receive new features. If you want add new method to it, just set the new method to the class is okay.
 
 		class "ClsA"
 			property "Name" { Type = System.String }
@@ -71,7 +69,7 @@ The first thing is about the type's redefinition.
 		o:Walk()
 
 
-＊ For Interface : redefine interface wouldn't clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the interface is okay.
+＊ For Interface : re-define interface wouldn't clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the interface is okay.
 
 		-- Follow previous example
 		interface "IFAge"
