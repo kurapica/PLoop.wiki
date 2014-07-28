@@ -454,6 +454,3 @@ Now we give the **Person** struct type a new method to add child :
 So, the methods are just copied to the datas.It's useful when you don't need some inheritance features.
 
 Those datas are just normal lua tables without metatable settings, so, the struct system is just used to help you created complex structure tables with a specific manner.
-
----
-**[[Enum|enum]]** <===========================================================> **[[Class|class]]**
