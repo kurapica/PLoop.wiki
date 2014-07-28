@@ -86,4 +86,4 @@ The [[Module|Module]] is used to start a standalone environment with version che
 
 ---
 
-=========================================================================>**[[Namespace|namespace]]**
+========================================================>**[[Namespace|namespace]]**
