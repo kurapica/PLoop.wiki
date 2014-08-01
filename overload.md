@@ -193,4 +193,6 @@ If you apply the whole struct object, the error message of the usage would be mo
 	o = TestPerson()
 
 	-- Error : Usage : TestPerson:SetInfo( name As System.String, [age As System.Number + nil = 0] )
-	o:SetInfo(true)
+	o:SetInfo()
+
+So, no matter the **Default** value is set, if not specific the **Type** can be nil, the match would be failed.
