@@ -16,7 +16,7 @@ So, example first :
 
 		__Arguments__{ Number } -- Only set age
 		function SetInfo(self, age)
-			-- Call the SetInfo directly
+			-- Call the SetInfo method directly
 			return SetInfo(self, "Anonymous", age)
 		end
 
@@ -31,7 +31,8 @@ So, example first :
 			self.Name = name
 			self.Age = age
 
-			return self:Display()
+			-- display informations
+			print(("[Person]%s (%d)"):format(self.Name, self.Age))
 		end
 
 		__Arguments__{  }  -- Receive nothing
@@ -39,6 +40,37 @@ So, example first :
 			return SetInfo(self, "Anonymous", 0)
 		end
 
+	endclass "Person"
+
+	o = Person()
+
+	-- Output : [Person]Oliva (0)
+	o:SetInfo("Oliva")
+
+	-- Output : [Person]Anonymous (23)
+	o:SetInfo(23)
+
+	-- Output : [Person]Ann (32)
+	o:SetInfo("Ann", 32)
+
+	-- Output : [Person]Anonymous (0)
+	o:SetInfo()
+
+	-- Error :
+	-- Usage : Person:SetInfo(  )
+	-- Usage : Person:SetInfo( System.String, System.Number )
+	-- Usage : Person:SetInfo( System.String )
+	-- Usage : Person:SetInfo( System.Number )
+	o:SetInfo(true, {}, -23, 14, o, "King")
+
+
+We can see, the **Person** class has two properties, and **"one"** methods. The **SetInfo** method has 4 function definition with different __Arguments__ settings. 
+
+So, `__Arguments__{ String, Number }` means the function only receive two arguments, first is string, and the second is a number.  And the `__Arguments__{  }` means the function will receive nothing. When call the object method, one definition that match the input arguments will be chosen , if not exist, an error would be raised to show the usages.
+
+Also we can give the **SetInfo** a function definition without `__Arguments__`, it'll be used when other definitions can't match the input arguments :
+
+	class "Person"
 		-- Default, receive any arguments that can't match the __Arguments__ settings
 		function SetInfo(self, ...)
 			local name, age
@@ -55,25 +87,7 @@ So, example first :
 
 			return SetInfo(self, name or "Anonymous", age or 0)
 		end
-
-		-- Just used to display informations
-		function Display(self)
-			print(("[Person]%s (%d)"):format(self.Name, self.Age))
-		end
 	endclass "Person"
-
-	o = Person()
-
-	-- Output : [Person]Oliva (0)
-	o:SetInfo("Oliva")
-
-
-	-- Output : [Person]Anonymous (23)
-	o:SetInfo(23)
-
-	-- Output : [Person]Ann (32)
-	o:SetInfo("Ann", 32)
-
 
 	-- Output : [Person]Anonymous (0)
 	o:SetInfo()
@@ -81,12 +95,102 @@ So, example first :
 	-- Output : [Person]King (14)
 	o:SetInfo(true, {}, -23, 14, o, "King")
 
-
-We can see, the **Person** class has two properties, and **two** methods. The **SetInfo** method has 5 function definition with different __Arguments__ settings. 
-
-So, `__Arguments__{ String, Number }` means the function only receive two arguments, first is string, and the second is a number.  And the `__Arguments__{  }` means the function will receive nothing. The function that without the `__Arguments__` setting is the default function for the overload method, and will be called when there is no argument match function existed.
+Normally, it's not encouraged to use the override system in lua coding. You can check the arguments in function definition by yourself. If your method won't be called frequently, you can use it to reduce validation coding.
 
 
-__Arguments__
+Init Table & Class Constructor
 ----
 
+In the [[Class|class]] part, the init table is used to help creating objects. But the init table mechanism  can't work when your class have a constructor, because the constructor can receive arguments to do the init jobs for the created object, so, the init table will be treated as the constructor's arguments.
+
+If you still need the init table works for your class, you must let the system know your class can still do the init jobs. There are three rule to achieve this :
+
+* The class can't have a constructor that without `__Arguments__`
+* The class can't have a constructor with `__Arguments__ { Table }` or `__Arguments__{ RawTable }`, this means the constructor take only one argument which type is table, so it can handle the init table.
+* The class must have one constructor with `__Arguments__{ }`, that should make the system know your class is prepared to receive the init table, the 0-args constructor will be called before the init table is used, you can use it to do some init job like binding some stackable event handlers.
+
+So, here is an example :
+
+	class "PersonWithInit"
+		import "System"
+
+		event "OnPropChanged"
+
+		property "Name" { Type = String , Event = "OnPropChanged" }
+		property "Age" { Type = Number, Event = "OnPropChanged" }
+
+		local function OnPropChanged(self, new, old, prop)
+			print(("[%s] %s -> %s"):format(prop, tostring(old), tostring(new)))
+		end
+
+		__Arguments__{ String, Number }
+		function PersonWithInit(self, name, age)
+			self.Name = name
+			self.Age = age
+
+			-- You can call other constructor with different arguments by using This
+			-- Normally 0-args constructor can be used as default constructor
+			This(self)
+		end
+
+		__Arguments__{ }
+	    function PersonWithInit(self)
+	    	self.OnPropChanged = self.OnPropChanged + OnPropChanged
+	    end
+	endclass "PersonWithInit"
+
+	-- Output : Nothing
+	Jury = PersonWithInit( "Jury", 21 )
+
+	-- Output : [Name] Jury -> Julian
+	Jury.Name = "Julian"
+
+	-- Output (The init table works after the constructor is called ) :
+	-- [Name]  -> Ann
+	-- [Age] 0 -> 23
+	Ann = PersonWithInit{ Name = "Ann", Age = 23 }
+
+	-- Output : [Age] 23 -> 24
+	Ann.Age = Ann.Age + 1
+
+If you want call other constructor in one constructor, you should use **This** to call the class's other constructor, or using **Super** to call the super class's constructor.
+
+
+__Arguments__ & Argument
+----
+
+When create a `__Arguments__` attribute, we should apply a list of argument settings, an argument setting is a struct object, the strut is defined like :
+
+	struct "Argument"
+		Name = System.String + nil
+		Type = System.Type + nil
+		Default = System.Any + nil
+		IsList = System.Boolean + nil
+	endstruct "Argument"
+
+* **Name** - The arg's name
+* **Type** - The arg value't type like `System.Number + System.String + nil`, if the value can be nil, the arg is optional, only optional args can be used after a optional arg.
+* **Default** - The arg's default value, just for the optional arg.
+* **IsList** - Can only be set to true on the last arg, `__Arguments__{ Number, { Type = String, IsList = true } }` means the function can receive many args, the first arg should be number, and else should be string.
+
+If you only want specified the **Type**, you don't need write down the whole strut object, just the **Type** value is okay, so we can use `__Arguments__ { Number, String }` instead of `__Arguments__ { { Type = Number }, { Type = String } } `.
+
+If you apply the whole struct object, the error message of the usage would be more complete:
+
+	class "TestPerson"
+		import "System"
+
+		__Arguments__	{ 
+					{ Name = "name", Type = String , Default = "Anonymous" },
+					{ Name = "age", Type = Number + nil , Default = 0 }, 
+				}
+		function SetInfo(self, ...)
+			-- body
+		end
+
+	endclass "TestPerson"
+
+	o = TestPerson()
+
+	-- Error : Usage : TestPerson:SetInfo( name As System.String, [age As System.Number + nil = 0] )
+	o:SetInfo(true)
