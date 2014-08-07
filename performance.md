@@ -73,3 +73,11 @@ And if we change the 20000 to 30000, here is the result :
 	Test Cost	18
 
 They are almost the same.
+
+
+The definition and the usage
+----
+
+The **PLoop** system only put heavy part on the class and other features' definition, it'll cost more memory usage and more time to define them, but after they are created, the usage of their objects would be the same like the other light-weight lua oop system except the **property** and **event** system.
+
+In the attribute system, we should see how to improve the performance and other interesting features of the **PLoop**.
