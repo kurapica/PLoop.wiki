@@ -3,9 +3,9 @@ Overload
 
 Overload means we can define many methods with same name and different arguments, the system works for methods(class, struct and interface), constructors(class) and meta-methods(class).
 
-First Lua didn't support overload, and we can't get argument informations from a function. So, an attribute is bring in to solve the problem - `System.__Arguments__`.
+First Lua didn't support overload, and we can't get argument informations from a function. An attribute is bring in to solve the problem - `System.__Arguments__`.
 
-So, example first :
+Take an example :
 
 	class "Person"
 
@@ -61,7 +61,7 @@ So, example first :
 	-- Usage : Person:SetInfo( System.String, System.Number )
 	-- Usage : Person:SetInfo( System.String )
 	-- Usage : Person:SetInfo( System.Number )
-	o:SetInfo(true, {}, -23, 14, o, "King")
+	o:SetInfo(true)
 
 
 We can see, the **Person** class has two properties, and **"one"** methods. The **SetInfo** method has 4 function definition with different __Arguments__ settings. 
@@ -95,18 +95,18 @@ Also we can give the **SetInfo** a function definition without `__Arguments__`, 
 	-- Output : [Person]King (14)
 	o:SetInfo(true, {}, -23, 14, o, "King")
 
-Normally, it's not encouraged to use the override system in lua coding. You can check the arguments in function definition by yourself. If your method won't be called frequently, you can use it to reduce validation coding.
+Normally, it's not encouraged to use the override system in lua coding. You can check the arguments in function definition by yourself. Only If your method won't be called frequently, you can use the overload system to avoid validation coding.
 
 
 Init Table & Class Constructor
 ----
 
-In the [[Class|class]] part, the init table is used to help creating objects. But the init table mechanism  can't work when your class have a constructor, because the constructor can receive arguments to do the init jobs for the created object, so, the init table will be treated as the constructor's arguments.
+In the [[Class|class]] part, the init table is used to help creating objects. But the init table mechanism  can't work when your class have a constructor, because the constructor can receive arguments to do the init jobs for the created object, the system won't know whether the table is used by the constructor or be used as the init table.
 
-If you still need the init table works for your class, you must let the system know your class can still do the init jobs. There are three rule to achieve this :
+If you still need the init table works for your class, you must let the system know the init table mechanism can still work. There are three rule to achieve this :
 
 * The class can't have a constructor that without `__Arguments__`
-* The class can't have a constructor with `__Arguments__ { Table }` or `__Arguments__{ RawTable }`, this means the constructor take only one argument which type is table, so it can handle the init table.
+* The class can't have a constructor with `__Arguments__` settings that can handle the init table like `__Arguments__{ Table }` or `__Arguments__{ Table, String + nil}`.
 * The class must have one constructor with `__Arguments__{ }`, that should make the system know your class is prepared to receive the init table, the 0-args constructor will be called before the init table is used, you can use it to do some init job like binding some stackable event handlers.
 
 So, here is an example :
@@ -128,8 +128,8 @@ So, here is an example :
 			self.Name = name
 			self.Age = age
 
-			-- You can call other constructor with different arguments by using This
-			-- Normally 0-args constructor can be used as default constructor
+			-- Like using 'Super' call super class's constructor
+			-- Using 'This' can call other constructor of the class with different arguments
 			This(self)
 		end
 
@@ -153,7 +153,7 @@ So, here is an example :
 	-- Output : [Age] 23 -> 24
 	Ann.Age = Ann.Age + 1
 
-If you want call other constructor in one constructor, you should use **This** to call the class's other constructor, or using **Super** to call the super class's constructor.
+If you want call other constructor in one constructor, you should use **This** to call the class's other constructor, or using **Super** to call the super class's constructor, just make sure you won't step into a endless loop. 
 
 
 __Arguments__ & Argument
@@ -184,7 +184,7 @@ If you apply the whole struct object, the error message of the usage would be mo
 					{ Name = "name", Type = String , Default = "Anonymous" },
 					{ Name = "age", Type = Number + nil , Default = 0 }, 
 				}
-		function SetInfo(self, ...)
+		function SetInfo(self, name, age)
 			-- body
 		end
 
@@ -195,4 +195,45 @@ If you apply the whole struct object, the error message of the usage would be mo
 	-- Error : Usage : TestPerson:SetInfo( name As System.String, [age As System.Number + nil = 0] )
 	o:SetInfo()
 
-So, no matter the **Default** value is set, if not specific the **Type** can be nil, the match would be failed.
+The **Default** value is useless if the **Type** value can't be nil.
+
+
+Required & Optional & Listable Arguments
+----
+
+Three are three types of the arguments :
+
+* Required - The **Type** is defined without `+ nil`, the argument require a value of the type.
+* Optional - The **Type** is defined with `+ nil`, the **Default** value(can be nil) would be used if no value passed in.
+* Listable - The **IsList** is true, the values passed in could be a list of the **Type**, if the **Type** is defined without `+nil`, there must be at least one value of the **Type**.
+
+Take an example :
+
+	-- The function can only be called like obj:SetInfo(1, "12")
+	__Arguments__{ Number, String }
+	function SetInfo(self, name, age)
+	end
+
+	-- The function can be called like obj:SetInfo(123) == obj:SetInfo(123, "Noname")
+	__Arguments__{ Number, { Type = String, Default = "Noname" }}
+	function SetInfo(self, name, age) end
+
+	-- The function can receive any object of Person class(at least 1)
+	-- Like obj:SetChildren( Person("A"), Person("B"))
+	__Arguments__{ { Type = Person, IsList = true } }
+	function SetChildren(self, ...) end
+
+	-- So the funciton is used to set name & age & chidlren in one method
+	-- It can be called like obj:SetInfo(12, "Ann", Person("A"), Person("B"))
+	-- Since the Listable argument can be nil, also obj:SetInfo(12, "Ann")
+	__Arguments__{ Number, String, { Type = Person + nil, IsList = true} }
+	function SetInfo(self, age, name, ...) end
+
+	-- Error : Usage : __Arguments__{ arg1[, arg2[, ...] ] } : arg3 can't be a list
+	__Arguments__{ Number, String + nil, { Type = Person + nil, IsList = true} }
+	function SetInfo(self, age, name, ...) end
+
+You can see how to use those arguments, there are also some rules :
+
+* Only **Optional** argument can be defined after **Optional** argument.
+* *Listable* argument can't be defined after **Optional** argument.So the last example failed.
