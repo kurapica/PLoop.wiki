@@ -138,6 +138,7 @@ The **Class C**'s object is a little faster than the **A_Prototype**'s object.
 The key is the `System.__Cache__` attribute, the attribute can be used to mark class, interface or their object method as auto-cached features.
 
 * If class is auto-cached, its object would store any object method that it accessed :
+
 		import "System"
 
 		System.__Cache__()
