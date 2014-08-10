@@ -138,51 +138,51 @@ The **Class C**'s object is a little faster than the **A_Prototype**'s object.
 The key is the `System.__Cache__` attribute, the attribute can be used to mark class, interface or their object method as auto-cached features.
 
 * If class is auto-cached, its object would store any object method that it accessed :
-	import "System"
+		import "System"
 
-	System.__Cache__()
-	class "A"
-		function MethodA(self) end
-	endclass "A"
+		System.__Cache__()
+		class "A"
+			function MethodA(self) end
+		endclass "A"
 
-	obj = A()
+		obj = A()
 
-	-- Output : nil	function: 00462B78	function: 00462B78
-	print( rawget(obj, "MethodA"), obj.MethodA, rawget(obj, "MethodA") )
+		-- Output : nil	function: 00462B78	function: 00462B78
+		print( rawget(obj, "MethodA"), obj.MethodA, rawget(obj, "MethodA") )
 
 * If object method is auto-cached, it'll be stored to the object when the object is created :
 
-	class "B"
-		import "System"
+		class "B"
+			import "System"
 
-		__Cache__()
-		function MethodB(self) end
-	endclass "B"
+			__Cache__()
+			function MethodB(self) end
+		endclass "B"
 
-	obj = B()
+		obj = B()
 
-	-- Output : function: 00463DB0
-	print( rawget(obj, "MethodB"))
+		-- Output : function: 00463DB0
+		print( rawget(obj, "MethodB"))
 
 * If the interface is auto-cached, all its object method would be marked as auto-cached :
 
-	import "System"
+		import "System"
 
-	System.__Cache__()
-	interface "IFC"
-		function MethodIFC(self)end
-	endinterface "IFC"
+		System.__Cache__()
+		interface "IFC"
+			function MethodIFC(self)end
+		endinterface "IFC"
 
-	class "C"
-		extend "IFC"
+		class "C"
+			extend "IFC"
 
-		function MethodC(self) end
-	endclass "C"
+			function MethodC(self) end
+		endclass "C"
 
-	obj = C()
+		obj = C()
 
-	-- Output : function: 006C9100	nil	function: 006019D8	nil
-	print( rawget(obj, "MethodIFC"), rawget(obj, "MethodC"), obj.MethodC, rawget(obj, "MethodC"))
+		-- Output : function: 006C9100	nil	function: 006019D8	nil
+		print( rawget(obj, "MethodIFC"), rawget(obj, "MethodC"), obj.MethodC, rawget(obj, "MethodC"))
 
 Store the methods in the object should increase the performance of your program, but it'll cause some trouble when re-define the class, the object wouldn't access the newest object method, since it can only find the old one in itself.
 
@@ -209,4 +209,3 @@ Store the methods in the object should increase the performance of your program,
 
 	-- Output : Hello Lua
 	obj:Hello()
-
