@@ -33,12 +33,12 @@ The class **C** is inherited form the class **B** which is inherited from **A**.
 
 	-- A test function
 	function Test(time, obj, weight)
-        	local start = os.time()
-        	for i = 1, time do
-            		obj:Test( weight )
-        	end
-        	print("Test Cost", os.time() - start)
-    	end
+		local start = os.time()
+		for i = 1, time do
+			obj:Test( weight )
+		end
+		print("Test Cost", os.time() - start)
+	end
 
 The **Test** function take the three arguments:
 
