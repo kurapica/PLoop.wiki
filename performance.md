@@ -185,7 +185,7 @@ The key is the `System.__Cache__` attribute, the attribute can be used to mark c
 		-- Output : function: 006C9100	nil	function: 006019D8	nil
 		print( rawget(obj, "MethodIFC"), rawget(obj, "MethodC"), obj.MethodC, rawget(obj, "MethodC"))
 
-Store the methods in the object should increase the performance of your program, but it'll cause some trouble when re-define the class, the object wouldn't access the newest object method, since it can only find the old one in itself.
+Store the methods in the object should increase the performance of your program, but it'll cause some trouble when re-define the class, the object won't get the newest object method, since it can only find the old one in itself.
 
 	import "System"
 
