@@ -1,4 +1,4 @@
-The Performance & **__Cache__**
+The Performance & `__Cache__`
 ====
 
 Unlike other light-weight lua oop system, the **PLoop** is a heavy one. The system give lots of features to help the developers to define class, interface, struct and enums. So a problem is how the performance of the system.
