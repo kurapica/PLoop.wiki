@@ -210,3 +210,5 @@ Store the methods in the object should increase the performance of your program,
 
 	-- Output : Hello Lua
 	obj:Hello()
+
+If a class is marked auto-cached, its child-classes would also be auto-cached, so you can create one root class to toggle the auto-cached ability for your whole system.
