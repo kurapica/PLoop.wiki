@@ -100,7 +100,7 @@ Because the **PLoop** object's `__index` meta-method should consider about **Met
 In the previous example, the **A_Prototype** cost 1 second, and **Class C** cost 4 second, and in the next example, the **Test** method's weight is 100, and the meta-method cost is too small to diff, we can see the results are almost the same.
 
 
-System.__Cache__
+`System.__Cache__`
 ----
 
 Now, we change the **Class A**'s definition like :
