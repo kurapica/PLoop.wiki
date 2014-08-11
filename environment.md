@@ -120,3 +120,34 @@ Here is the result :
 	Step 3	function: 0x7fbe2a76cbb0	function: 0x7fbe2a76cbb0
 
 We can see, the method can be accessed in both `A1` and `A2`, but it's not auto-cached. After the definition, the method will be auto-cached when we access it.
+
+
+NameSpace quick access
+----
+
+In the `_G`, after `import "System"`, we still need using `System.Number` to get the **Number** struct, but in the definition environment, we can access the **System** and the **Number** directly.
+
+
+	import "System"
+
+	-- Output : System
+	print(System)
+
+	-- Output : nil
+	print(Number)
+
+	-- Output : System.Number
+	print(System.Number)
+
+	class "A"
+		import "System"
+
+		-- Output : System
+		print(System)
+
+		-- Output : System.Number
+		print(Number)
+
+		-- Output : System.Number
+		print(System.Number)
+	endclass "A"
