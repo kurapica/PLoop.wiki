@@ -105,3 +105,45 @@ Those means :
 * AttributeTargets.Struct - The attribute works for struct.
 * AttributeTargets.Field - The attribute works for struct's field.
 * AttributeTargets.NameSpace - The attribute works for pure namespace(that's not class, enum, struct & interface).
+
+ALso, you can use `AttributeTargets.Interface + AttributeTargets.Class` to mark the attribute works for both interface & class.
+
+Now, we can define the `__DataField__` :
+
+	__AttributeUsage__{ AttributeTarget = AttributeTargets.Field }
+	class "__DataField__"
+		import "System"
+		inherit "__Attribute__"
+
+		property "Name" { Type = String }
+		property "Type" { Type = String }
+	endclass "__DataField__"
+
+
+Retrieve Attribute
+----
+
+For now, we have `__DataTable__`, `__DataField__` attributes and `Person` struct. We'll see how to retrieve attribute objects from the struct and it's fields.
+
+The `__Attribute__` class has several class methods to check or retrieve attributes :
+
+
+* _GetNameSpaceAttribute(target[, type]) - 
+* _GetEnumAttribute(target[, type]) - 
+* _GetStructAttribute(target[, type]) - 
+* _GetClassAttribute(target[, type]) - 
+* _GetInterfaceAttribute(target[, type]) - 
+* _GetFieldAttribute(target, field[, type]) - 
+* _GetEventAttribute(target, event[, type]) - 
+* _GetMethodAttribute(target, method[, type]) - 
+* _GetPropertyAttribute(target, prop[, type]) - 
+
+* _IsNameSpaceAttributeDefined(target[, type]) -
+* _IsEnumAttributeDefined(target[, type]) - 
+* _IsStructAttributeDefined(target[, type]) -  
+* _IsClassAttributeDefined(target[, type]) - 
+* _IsInterfaceAttributeDefined(target[, type]) - 
+* _IsFieldAttributeDefined(target, field[, type]) - 
+* _IsEventAttributeDefined(target, event[, type]) - 
+* _IsMethodAttributeDefined(target, method[, type]) - 
+* _IsPropertyAttributeDefined(target, prop[, type]) - 
