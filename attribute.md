@@ -1,7 +1,7 @@
 Attribute
 ====
 
-First of all, the **Attributes** are all classes, when we declare an attribute for our features, an attribute object is created to do the job.
+The **Attributes** are all classes, when we declare an attribute for our features, an attribute object is created to do the job.
 
 The **Attributes** are used to describe the features, and some system **Attributes** can be used to modify the behavior of those features.
 
@@ -127,23 +127,22 @@ For now, we have `__DataTable__`, `__DataField__` attributes and `Person` struct
 
 The `__Attribute__` class has several class methods to check or retrieve attributes :
 
+* _GetNameSpaceAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** namespace
+* _GetEnumAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** enum
+* _GetStructAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
+* _GetClassAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** class
+* _GetInterfaceAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
+* _GetFieldAttribute(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
+* _GetEventAttribute(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
+* _GetMethodAttribute(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
+* _GetPropertyAttribute(target, prop[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's property with name **prop**(string)
 
-* _GetNameSpaceAttribute(target[, type]) - 
-* _GetEnumAttribute(target[, type]) - 
-* _GetStructAttribute(target[, type]) - 
-* _GetClassAttribute(target[, type]) - 
-* _GetInterfaceAttribute(target[, type]) - 
-* _GetFieldAttribute(target, field[, type]) - 
-* _GetEventAttribute(target, event[, type]) - 
-* _GetMethodAttribute(target, method[, type]) - 
-* _GetPropertyAttribute(target, prop[, type]) - 
-
-* _IsNameSpaceAttributeDefined(target[, type]) -
-* _IsEnumAttributeDefined(target[, type]) - 
-* _IsStructAttributeDefined(target[, type]) -  
-* _IsClassAttributeDefined(target[, type]) - 
-* _IsInterfaceAttributeDefined(target[, type]) - 
-* _IsFieldAttributeDefined(target, field[, type]) - 
-* _IsEventAttributeDefined(target, event[, type]) - 
-* _IsMethodAttributeDefined(target, method[, type]) - 
-* _IsPropertyAttributeDefined(target, prop[, type]) - 
+* _IsNameSpaceAttributeDefined(target[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
+* _IsEnumAttributeDefined(target[, type]) -  Whether the **target** enumhas attribute of type(nil mean any)
+* _IsStructAttributeDefined(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
+* _IsClassAttributeDefined(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
+* _IsInterfaceAttributeDefined(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
+* _IsFieldAttributeDefined(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
+* _IsEventAttributeDefined(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
+* _IsMethodAttributeDefined(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
+* _IsPropertyAttributeDefined(target, prop[, type]) - Whether the **target**'s **prop**erty(string) has attribute of type(nil mean any)
