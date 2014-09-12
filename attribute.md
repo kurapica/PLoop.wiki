@@ -65,4 +65,43 @@ We can directly say the class **A** has an attribute `__Cache__`, but for class 
 Attribute Usage
 ----
 
-You can't provide `__Arguments__` attribute on a class, or `__Flags__` on a struct. 
+You can't provide `__Arguments__` attribute on a class, or `__Flags__` on a struct. And for the `__DataTable__` attribute, we can define it like :
+
+	__AttributeUsage__{ AttributeTarget = AttributeTargets.Struct }
+	class "__DataTable__"
+		import "System"
+		inherit "__Attribute__"
+
+		property "Name" { Type = String }
+	endclass "__DataTable__"
+
+The `__AttributeUsage__` attribute is used to describe the usage of other attributes.It's `AttributeTarget` property is used to mark which type of features that the attribute can be applied on. The property's type is **System.AttributeTargets** which defined like :
+
+	__Flags__()
+	enum "AttributeTargets" {
+		All = 0,
+		Class,
+		Constructor,
+		Enum,
+		Event,
+		Interface,
+		Method,
+		Property,
+		Struct,
+		Field,
+		NameSpace,
+	} 
+
+Those means :
+
+* AttributeTargets.All - The attribute works for all features.
+* AttributeTargets.Class - The attribute works for class.
+* AttributeTargets.Constructor - The attribute works for class & struct's constructor(Only used for system attribute).
+* AttributeTargets.Enum - The attribute works for enum.
+* AttributeTargets.Event - The attribute works for class & interface's event.
+* AttributeTargets.Interface - The attribute works for interface.
+* AttributeTargets.Method - The attribute works for class, interface & struct's method.
+* AttributeTargets.Property - The attribute works for class & interface's property.
+* AttributeTargets.Struct - The attribute works for struct.
+* AttributeTargets.Field - The attribute works for struct's field.
+* AttributeTargets.NameSpace - The attribute works for pure namespace(that's not class, enum, struct & interface).
