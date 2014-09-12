@@ -127,22 +127,22 @@ For now, we have `__DataTable__`, `__DataField__` attributes and `Person` struct
 
 The `__Attribute__` class has several class methods to check or retrieve attributes :
 
-* _GetNameSpaceAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** namespace
-* _GetEnumAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** enum
-* _GetStructAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
-* _GetClassAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** class
-* _GetInterfaceAttribute(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
-* _GetFieldAttribute(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
-* _GetEventAttribute(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
-* _GetMethodAttribute(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
-* _GetPropertyAttribute(target, property[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **property**(string)
+* **_GetNameSpaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** namespace
+* **_GetEnumAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** enum
+* **_GetStructAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
+* **_GetClassAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** class
+* **_GetInterfaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
+* **_GetFieldAttribute**(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
+* **_GetEventAttribute**(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
+* **_GetMethodAttribute**(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
+* **_GetPropertyAttribute**(target, property[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **property**(string)
 
-* _IsNameSpaceAttributeDefined(target[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
-* _IsEnumAttributeDefined(target[, type]) -  Whether the **target** enumhas attribute of type(nil mean any)
-* _IsStructAttributeDefined(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
-* _IsClassAttributeDefined(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
-* _IsInterfaceAttributeDefined(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
-* _IsFieldAttributeDefined(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
-* _IsEventAttributeDefined(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
-* _IsMethodAttributeDefined(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
-* _IsPropertyAttributeDefined(target, property[, type]) - Whether the **target**'s **property**(string) has attribute of type(nil mean any)
+* **_IsNameSpaceAttributeDefined**(target[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
+* **_IsEnumAttributeDefined**(target[, type]) -  Whether the **target** enumhas attribute of type(nil mean any)
+* **_IsStructAttributeDefined**(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
+* **_IsClassAttributeDefined**(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
+* **_IsInterfaceAttributeDefined**(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
+* **_IsFieldAttributeDefined**(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
+* **_IsEventAttributeDefined**(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
+* **_IsMethodAttributeDefined**(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
+* **_IsPropertyAttributeDefined**(target, property[, type]) - Whether the **target**'s **property**(string) has attribute of type(nil mean any)
