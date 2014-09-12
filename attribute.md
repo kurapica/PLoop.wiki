@@ -157,7 +157,6 @@ Now, we can get the `__DataTable__` attribute from the struct :
 
 And for the members :
 
-
 	for _, member in ipairs( System.Reflector.GetStructMembers(Person) ) do
 		local attr = __Attribute__._GetMemberAttribute( Person, member, __DataField__ )
 
@@ -167,3 +166,5 @@ And for the members :
 		-- Age	NUMBER(3, 0)
 		print(attr.Field, attr.Type)
 	end
+
+The **System.Reflector** is an interface contains many useful functions to retrieve inner information of features, the **GetStructMembers** function is used to retrieve all member names of the struct. More about the **System.Reflector** will be discussed later.
