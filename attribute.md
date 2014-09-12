@@ -88,7 +88,7 @@ The `__AttributeUsage__` attribute is used to describe the usage of other attrib
 		Method,
 		Property,
 		Struct,
-		Field,
+		Member,
 		NameSpace,
 	} 
 
@@ -103,14 +103,14 @@ Those means :
 * AttributeTargets.Method - The attribute works for class, interface & struct's method.
 * AttributeTargets.Property - The attribute works for class & interface's property.
 * AttributeTargets.Struct - The attribute works for struct.
-* AttributeTargets.Field - The attribute works for struct's field.
+* AttributeTargets.Member- The attribute works for struct's member.
 * AttributeTargets.NameSpace - The attribute works for pure namespace(that's not class, enum, struct & interface).
 
 ALso, you can use `AttributeTargets.Interface + AttributeTargets.Class` to mark the attribute works for both interface & class.
 
 Now, we can define the `__DataField__` :
 
-	__AttributeUsage__{ AttributeTarget = AttributeTargets.Field }
+	__AttributeUsage__{ AttributeTarget = AttributeTargets.Member }
 	class "__DataField__"
 		import "System"
 		inherit "__Attribute__"
@@ -132,7 +132,7 @@ The `__Attribute__` class has several class methods to check or retrieve attribu
 * **_GetStructAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
 * **_GetClassAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** class
 * **_GetInterfaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
-* **_GetFieldAttribute**(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
+* **_GetMemberAttribute**(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
 * **_GetEventAttribute**(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
 * **_GetMethodAttribute**(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
 * **_GetPropertyAttribute**(target, property[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **property**(string)
@@ -142,7 +142,28 @@ The `__Attribute__` class has several class methods to check or retrieve attribu
 * **_IsStructAttributeDefined**(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
 * **_IsClassAttributeDefined**(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
 * **_IsInterfaceAttributeDefined**(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
-* **_IsFieldAttributeDefined**(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
+* **_IsMemberAttributeDefined**(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
 * **_IsEventAttributeDefined**(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
 * **_IsMethodAttributeDefined**(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
 * **_IsPropertyAttributeDefined**(target, property[, type]) - Whether the **target**'s **property**(string) has attribute of type(nil mean any)
+
+
+Now, we can get the `__DataTable__` attribute from the struct :
+
+	local attr = __Attribute__._GetStructAttribute( Person, __DataTable__ )
+
+	-- Output : Person
+	print(attr.Name)
+
+And for the members :
+
+
+	for _, member in ipairs( System.Reflector.GetStructMembers(Person) ) do
+		local attr = __Attribute__._GetMemberAttribute( Person, member, __DataField__ )
+
+		-- Output :
+		-- GUID 	VARCHAR2(36)
+		-- UserName	VARCHAR2(30)
+		-- Age	NUMBER(3, 0)
+		print(attr.Field, attr.Type)
+	end
