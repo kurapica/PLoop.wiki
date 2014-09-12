@@ -8,10 +8,48 @@ The **Attributes** are used to describe the features, and some system **Attribut
 An **Attribute** class must inherited from `System.__Attribute__`, the class provide the basic mechanism to apply attributes to features.
 
 
-Define a Custom Attribute
+Custom Attribute
+----
+
+In the previous chapters, I show many system attributes that used to alter features' behaviors, like `__Arguments__` used to bring in overload system for methods and constructors, `__Flags__` used to mark the enum type as binary values.
+
+For custom attribute, you can't modify any features, the custom attributes are just used to provide information about those features.
+
+Here is a struct type :
+
+	struct "Person"
+		ID = Number
+		Name = String
+		Age = Number
+	endstruct "Person"
+
+We may want to bind it to a data table like **Person(GUID : VARCHAR2(36), UserName : VARCHAR2(30), Age : NUMBER(3, 0))**, it's simple to just write a **PersonManager** class to do jobs like get data, update data and etc. But if we have many data tables and many struct types, it's not clever to define many classes for each data table and its struct type, and if we know how to link the struct type and the data table, we can make one class to control all.
+
+Let's re-define the **Person** struct :
+
+	__DataTable__{ Name = "Person" }
+	struct "Person"
+		__DataField__{ Field = "GUID ", Type = "VARCHAR2(36)" }
+		ID = Number
+
+		__DataField__{ Field = "UserName", Type = "VARCHAR2(30)" }
+		Name = String
+
+		__DataField__{ Field = "Age", Type = "NUMBER(3, 0)" }
+		Age = Number
+	endstruct "Person"
+
+It's very clear now, the **Person** struct is linked to **Person** data table, and the **ID** field is linked to **GUID** in the data table with the type **VARCHAR2(36)**.
+
+I'll show how to retrieve custom attribute from the struct and it's fields, first let's focus on how to define a custom attribute.
+
+
+Name
 ----
 
 You may notice, all attribute classes used before are started with `__` and end with `__`, it's not required, it's used to make sure those attribute classes look different from simple function calls.
+
+Here take an example :
 
 	__Cache__()
 	class "A"
@@ -23,5 +61,8 @@ You may notice, all attribute classes used before are started with `__` and end 
 
 We can directly say the class **A** has an attribute `__Cache__`, but for class **B**, the `Cache()` looks just like a normal function call. In some editor like sublime-text, we can make the different more clearly with some color schema settings.
 
-***
 
+Attribute Usage
+----
+
+You can't provide `__Arguments__` attribute on a class, or `__Flags__` on a struct. 
