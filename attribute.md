@@ -168,3 +168,17 @@ And for the members :
 	end
 
 The **System.Reflector** is an interface contains many useful functions to retrieve inner information of features, the **GetStructMembers** function is used to retrieve all member names of the struct. More about the **System.Reflector** will be discussed later.
+
+
+Normal Custom Attribute
+----
+
+There are some rules you should follow to create custom attributes easily.
+
+* Using Properties to store information.
+* No Constructor.
+* Only create attribute object with init-table format `__Attr__{ prop1 = value1, prop2 = value2 }`
+
+Normally, the custom attributes are only used to store information about the target features, it's just enough that only defining custom attributes.
+
+Also you can move to [[Custom Attribute Advance|attribute_advance]] to find more about the custom attributes.
