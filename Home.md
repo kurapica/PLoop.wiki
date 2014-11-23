@@ -15,11 +15,15 @@ PLoop provide an object-oriented program system with a special sugar syntax syst
 The PLoop system is designed for Lua 5.1. For Lua 5.2, with no **getfenv**, **setfenv** and not **debug** lib, the syntax is a little different, you can find it in [[PLoop syntax||ploop-syntax]].
 
 
+Install
+====
+
+Download the zip-file, extract it and rename it to PLoop, move it in your **LUA_PATH** folder.
 
 How to use
 ====
 
-Use loadfile or require to load the **PLoop.lua** file in the folder. Then you can try the below code:
+Use `require "PLoop"` to load the system. Then you can try the below code:
 
 	do
 		-- Start the class's definition
