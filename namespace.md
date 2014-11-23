@@ -10,21 +10,16 @@ A full path looks like **System.Forms.EditBox**, a combination of words separate
 
 import
 ----
-The **import** function is used to store the target namespace into current environment, the 1st paramter is a string that contains the full path of the target namespace, so we can share the classes and other features in many lua files(environments), the 2nd paramter is a boolean value, if true, then all the sub-namespace of the target namespace will be saved to the current environment too.
+The **import** function is used to store the target namespace into current environment, the paramter is a string that contains the full path of the target namespace, so we can share the classes and other features in many lua files(environments), and all the sub-namespace of the target namespace will be saved to the current environment too.
 
-    import (name[, all])
+    import (name)
 
-
-If you already load the PLoop.lua, you can try some example :
+If you already load the PLoop, you can try some example :
 
 	import "System"  -- Short for import( "System" ), just want make it looks like a keyword
 
 	print( System )          -- Output : System
 	print( System.Object )   -- Output : System.Object
-	print( Object )          -- Output : nil
-
-	import ( "System", true )
-
 	print( Object )          -- Output : System.Object
 
 The **System** is a root namespace defined in the PLoop.lua file, some basic features are defined in the namespace, such like **System.Object**, could be used as the super class of other classes(Unlike other oop system, there is no default super class in **PLoop**).
