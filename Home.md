@@ -12,7 +12,7 @@ PLoop provide an object-oriented program system with a special sugar syntax syst
 * Attribute system used to give descriptions for every parts of the system: enum, struct, class, interface, method, property, event. Those are useful for frameworks and adding system features in a good manner.
 * Overload system used to apply several definitions for class's constructor, method or meta-method with the same name, will make the config features easily to be defined.
 
-The PLoop system is designed for Lua 5.1. For Lua 5.2, with no **getfenv**, **setfenv** and not **debug** lib, the syntax is a little different, you can find it in [[PLoop syntax||ploop-syntax]].
+The PLoop system is designed for Lua 5.1. For Lua 5.2, with no **getfenv**, **setfenv** and not **debug** lib, the syntax is a little different, you can find it in [[PLoop syntax||ploop_syntax]].
 
 
 Install
