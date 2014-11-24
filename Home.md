@@ -25,6 +25,8 @@ How to use
 
 Use `require "PLoop"` to load the system. Then you can try the below code:
 
+	require "PLoop"
+
 	do
 		-- Start the class's definition
 		class "MyClass"
