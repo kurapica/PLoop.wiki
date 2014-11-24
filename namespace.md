@@ -14,17 +14,21 @@ The **import** function is used to store the target namespace into current envir
 
     import (name)
 
-If you already load the PLoop, you can try some example :
+Here is the example :
 
-	import "System"  -- Short for import( "System" ), just want make it looks like a keyword
+	require "PLoop"
 
-	print( System )          -- Output : System
+	print( System )          -- Output : System, the System can be accessed directly
+	print( Object )          -- Output : nil
+
+	import "System"          -- Short for import( "System" ), just want make it looks like a keyword
+
 	print( System.Object )   -- Output : System.Object
 	print( Object )          -- Output : System.Object
 
-The **System** is a root namespace defined in the PLoop.lua file, some basic features are defined in the namespace, such like **System.Object**, could be used as the super class of other classes(Unlike other oop system, there is no default super class in **PLoop**).
+The **System** is a root namespace defined in the PLoop, some basic features are defined in the namespace, such like **System.Object**, could be used as the super class of other classes(Unlike other oop system, there is no default super class in **PLoop**).
 
-Also you can see, **Object** is a sub-namespace in **System**, we can access it just like a field in the **System**.
+And you can see, **Object** is a sub-namespace in **System**, we can access it just like a field in the **System**.
 
 
 namespace
