@@ -5,7 +5,7 @@ enum is used to define new value types with enumerated values.
 
 First, an example is used to show how to create a new enum type :
 
-	-- Define a enum data type
+	-- Define an enum data type
 	enum "Week" {
 		"Sunday",
 		Monday = "Monday",
