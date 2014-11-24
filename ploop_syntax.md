@@ -1,0 +1,271 @@
+Normal Syntax
+====
+
+First is the syntax to define enum, struct, interface, class in Lua 5.1 :
+
+	require "PLoop"
+
+	-- Define enum
+	enum "Result" {
+		"East",
+		"South",
+		"West",
+		"North",
+	}
+
+	-- Define struct
+	struct "MinMax"
+		-- Define Members
+		min = System.Number
+		max = System.Number
+
+		-- Define Validator
+		function MinMax(self)
+			assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+		end
+	endstruct "MinMax"
+
+	-- Define interface
+	interface "IFPerson"
+		-- Define event
+		event "OnPropertyChanged"
+
+		-- Define property
+		property "Name" { Type = System.String, Event = "OnPropertyChanged" }
+		property "AGe" { Type = System.Number, Event = "OnPropertyChanged" }
+
+		-- Define method
+		function Greet(self, target)
+			print(("Hello %s, I'm %s."):format(target.Name, self.Name))
+		end
+
+		-- Define Initializer
+		function IFPerson(self)
+			print("Person Added : " .. self.Name)
+		end
+	endinterface "IFPerson"
+
+	-- Define class
+	class "Student"
+		inherit "System.Object"
+		extend "IFPerson"
+
+		-- Define event
+		event "OnScoreChanged"
+
+		-- Define property
+		property Score { Type = System.Number, Event = "OnScoreChanged" }
+
+		-- Define method
+		function CheckScore(self)
+			if self.Score >= 60 then
+				print(self.Name .. " Pass")
+			else
+				print(self.Name .. " Fail")
+			end
+		end
+
+		-- Define Constructor
+		function Student(self)
+			self.OnScoreChanged = self.OnScoreChanged + print
+		end
+	endclass "Student"
+
+The syntax that define the enum is so simple, so there are no other definition formats for it. 
+
+For the struct, interface & class, their definition is controlled by using lua environment. It's started from one keyword : struct | interface | class, stop by another keyword : endstruct | endinterface | endclass.
+
+There are few disadvantages :
+
+* No closure allowed, when you define them in a function, the definition environment can't access the local variables that defined in the function, so no closure is allowed.
+* In Lua 5.2, the environment is controlled by `_ENV`, if there is no debug lib, `getfenv` and `setfenv` can't be created, the normal syntax can't be used.
+* In some custom lua environment, there are no `getfenv` and `setfenv`, the normal syntax also can't be used.
+
+So, the PLoop also provide other definition syntax.
+
+
+Definition Function
+====
+
+It's easy to use function as definition body, it's very simple, like :
+
+	-- Define struct
+	struct "MinMax" (function(_ENV)
+		-- Define Members
+		min = System.Number
+		max = System.Number
+
+		-- Define Validator
+		function MinMax(self)
+			assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+		end
+	end)
+
+	-- Define interface
+	interface "IFPerson" (function(_ENV)
+		-- Define event
+		event "OnPropertyChanged"
+
+		-- Define property
+		property "Name" { Type = System.String, Event = "OnPropertyChanged" }
+		property "AGe" { Type = System.Number, Event = "OnPropertyChanged" }
+
+		-- Define method
+		function Greet(self, target)
+			print(("Hello %s, I'm %s."):format(target.Name, self.Name))
+		end
+
+		-- Define Initializer
+		function IFPerson(self)
+			print("Person Added : " .. self.Name)
+		end
+	end)
+
+	-- Define class
+	class "Student" (function(_ENV)
+		inherit "System.Object"
+		extend "IFPerson"
+
+		-- Define event
+		event "OnScoreChanged"
+
+		-- Define property
+		property Score { Type = System.Number, Event = "OnScoreChanged" }
+
+		-- Define method
+		function CheckScore(self)
+			if self.Score >= 60 then
+				print(self.Name .. " Pass")
+			else
+				print(self.Name .. " Fail")
+			end
+		end
+
+		-- Define Constructor
+		function Student(self)
+			self.OnScoreChanged = self.OnScoreChanged + print
+		end
+	end)
+
+The function has one parameter `_ENV`, it's used in Lua 5.2 to change the function's environment to the definition environment, the parameter name must be `_ENV`. 
+
+The format also can be used in Lua 5.1, in this case, the parameter can be ignored, but to make sure your code can be run in both lua 5.1 & lua 5.2, just keep it.
+
+The definition can also be a string, so, we can re-write the definition like :
+
+	-- Define struct
+	struct "MinMax" [[
+		-- Define Members
+		min = System.Number
+		max = System.Number
+
+		-- Define Validator
+		function MinMax(self)
+			assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+		end
+	]]
+
+	-- Define interface
+	interface "IFPerson" [[
+		-- Define event
+		event "OnPropertyChanged"
+
+		-- Define property
+		property "Name" { Type = System.String, Event = "OnPropertyChanged" }
+		property "AGe" { Type = System.Number, Event = "OnPropertyChanged" }
+
+		-- Define method
+		function Greet(self, target)
+			print(("Hello %s, I'm %s."):format(target.Name, self.Name))
+		end
+
+		-- Define Initializer
+		function IFPerson(self)
+			print("Person Added : " .. self.Name)
+		end
+	]]
+
+	-- Define class
+	class "Student" [[
+		inherit "System.Object"
+		extend "IFPerson"
+
+		-- Define event
+		event "OnScoreChanged"
+
+		-- Define property
+		property Score { Type = System.Number, Event = "OnScoreChanged" }
+
+		-- Define method
+		function CheckScore(self)
+			if self.Score >= 60 then
+				print(self.Name .. " Pass")
+			else
+				print(self.Name .. " Fail")
+			end
+		end
+
+		-- Define Constructor
+		function Student(self)
+			self.OnScoreChanged = self.OnScoreChanged + print
+		end
+	]]
+
+
+Definition Table
+====
+
+It's a little complex to use table as the definition. So let's see it one by one.
+
+
+struct
+----
+
+There are three type of struct : 
+
+* Member struct, the field with type settings like `System.Number` or `System.Number + System.String + nil` will be treated as struct member if the key is a string, the function whose key is number or the name of the struct will be used as the struct's validator, any other functions with string key will be used as struct's method.Since there is no means to give order for struct members, an attribute `System.__StructOrder__` is bring in to give order for those members, so the system can know MinMax(1, 3) means { min = 1, max = 3 }.
+
+	__StructOrder__ "min" "max"
+	struct "MinMax" {
+		min = System.Number,
+		max = System.Number,
+
+		function (self)
+			assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+		end,
+	}
+
+* Custom struct, custom struct means data that not tables, so it only need a validator definition and maybe a default value, don't give it a member type setting, that would change it's type to member struct. So, in the example, we define a struct ColorValue with default value 1 and a validator.
+
+	-- Custom struct
+	struct "ColorValue" {
+		1,	-- Default value
+		function (self)
+			assert(type(self) == "number", "%s must be a number.")
+			assert(self >= 0 and self <= 1, "%s must in [0-1].")
+		end
+	}
+
+	-- Example
+	__StructOrder__ "r" "g" "b"
+	struct "Color" {
+		r = ColorValue,
+		g = ColorValue,
+		b = ColorValue,
+	}
+
+	v = Color(1, 0.8, nil)
+	print(v.r, v.g, v.b)	-- 1	0.8	1
+
+* Array struct, we must use the `System.__StructType__` to declare the struct is a array struct, then give it a member type setting, the member key can be "type", "element" or anything else, it doesn't matter.
+
+	__StructType__ "Array"
+	struct "Strings" {
+		type = String,
+		function (self)
+			print(tostring(#self) .. " string contains in")
+		end
+	}
+
+	-- Output: 3 string contains in
+	v = Strings{"Test", "Another", "Final"}
