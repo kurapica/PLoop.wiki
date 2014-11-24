@@ -225,47 +225,47 @@ There are three type of struct :
 
 * Member struct, the field with type settings like `System.Number` or `System.Number + System.String + nil` will be treated as struct member if the key is a string, the function whose key is number or the name of the struct will be used as the struct's validator, any other functions with string key will be used as struct's method.Since there is no means to give order for struct members, an attribute `System.__StructOrder__` is bring in to give order for those members, so the system can know MinMax(1, 3) means { min = 1, max = 3 }.
 
-	__StructOrder__ "min" "max"
-	struct "MinMax" {
-		min = System.Number,
-		max = System.Number,
+		__StructOrder__ "min" "max"
+		struct "MinMax" {
+			min = System.Number,
+			max = System.Number,
 
-		function (self)
-			assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
-		end,
-	}
+			function (self)
+				assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+			end,
+		}
 
 * Custom struct, custom struct means data that not tables, so it only need a validator definition and maybe a default value, don't give it a member type setting, that would change it's type to member struct. So, in the example, we define a struct ColorValue with default value 1 and a validator.
 
-	-- Custom struct
-	struct "ColorValue" {
-		1,	-- Default value
-		function (self)
-			assert(type(self) == "number", "%s must be a number.")
-			assert(self >= 0 and self <= 1, "%s must in [0-1].")
-		end
-	}
+		-- Custom struct
+		struct "ColorValue" {
+			1,	-- Default value
+			function (self)
+				assert(type(self) == "number", "%s must be a number.")
+				assert(self >= 0 and self <= 1, "%s must in [0-1].")
+			end
+		}
 
-	-- Example
-	__StructOrder__ "r" "g" "b"
-	struct "Color" {
-		r = ColorValue,
-		g = ColorValue,
-		b = ColorValue,
-	}
+		-- Example
+		__StructOrder__ "r" "g" "b"
+		struct "Color" {
+			r = ColorValue,
+			g = ColorValue,
+			b = ColorValue,
+		}
 
-	v = Color(1, 0.8, nil)
-	print(v.r, v.g, v.b)	-- 1	0.8	1
+		v = Color(1, 0.8, nil)
+		print(v.r, v.g, v.b)	-- 1	0.8	1
 
 * Array struct, we must use the `System.__StructType__` to declare the struct is a array struct, then give it a member type setting, the member key can be "type", "element" or anything else, it doesn't matter.
 
-	__StructType__ "Array"
-	struct "Strings" {
-		type = String,
-		function (self)
-			print(tostring(#self) .. " string contains in")
-		end
-	}
+		__StructType__ "Array"
+		struct "Strings" {
+			type = String,
+			function (self)
+				print(tostring(#self) .. " string contains in")
+			end
+		}
 
-	-- Output: 3 string contains in
-	v = Strings{"Test", "Another", "Final"}
+		-- Output: 3 string contains in
+		v = Strings{"Test", "Another", "Final"}
