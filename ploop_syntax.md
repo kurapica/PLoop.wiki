@@ -269,3 +269,11 @@ There are three type of struct :
 
 		-- Output: 3 string contains in
 		v = Strings{"Test", "Another", "Final"}
+
+
+
+Interface & class
+----
+
+It's almost the same about the interface and class's table definition, so we put it in the same place.
+
