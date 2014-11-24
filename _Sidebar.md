@@ -6,6 +6,7 @@
 	* [[Class|class]]
 	* [[Interface|interface]]
 * **Advance**
+	* [[PLoop Syntax|ploop_syntax]]
 	* [[Redefine features|redefine]]
 	* [[Overload system |overload]]
 	* [[Definition Environment |environment]]
