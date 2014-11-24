@@ -5,8 +5,6 @@ enum is used to define new value types with enumerated values.
 
 First, an example is used to show how to create a new enum type :
 
-	import "System"
-
 	-- Define a enum data type
 	enum "Week" {
 		"Sunday",
@@ -50,7 +48,7 @@ Here is the full example :
 
 	import "System"
 
-	System.__Flags__()
+	__Flags__()
 	enum "Week" {
 		SUNDAY = 1,
 		MONDAY = 2,
