@@ -340,4 +340,15 @@ So, re-code the IFPerson & Student :
 		end
 	}
 
+You can give many tables at once for one class/interface :
+
+	class "Student" { System.Object, IFPerson }
+	{
+		-- Define event
+		"OnScoreChanged",
+
+		-- Define property
+		Score = { Type = System.Number, Event = "OnScoreChanged" },
+	}
+
 Using table to define features is simple, but can't apply attribute settings, so using function as definition is the best way.
