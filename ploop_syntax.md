@@ -84,7 +84,7 @@ There are few disadvantages :
 So, the PLoop also provide other definition syntax.
 
 
-Definition Function
+Function As Definition
 ====
 
 It's easy to use function as definition body, it's very simple, like :
@@ -212,7 +212,7 @@ The definition can also be a string, so, we can re-write the definition like :
 	]]
 
 
-Definition Table
+Table As Definition
 ====
 
 It's a little complex to use table as the definition. So let's see it one by one.
@@ -275,5 +275,67 @@ There are three type of struct :
 Interface & class
 ----
 
-It's almost the same about the interface and class's table definition, so we put it in the same place.
+It's almost the same about the interface and class's table definition, we put them in the same place.
 
+* If the is number :
+	* If the key is number and the value is class, the class would be used as the super class(only for class.
+	* If the key is number and the value is interface, the interface is extended by the class/interface.
+	* If the key is number and the value is string, the value will be treated as the class/interface's event name.
+	* If the key is number and the value is function, the function will be used as the class's constructor or the interface's initializer.
+
+* If the key is string :
+	* If the value is type settings like `System.Number`, `System.Number + nil`, this will be treated as property definition : `property "key" { type = value }`
+	* If the value is a table, this will be treated as property definition : `property "key" value
+	* If the value is function :
+		* If the key is the name of the class/interface, it'll be used as constructor/initializer.
+		* If the key is the meta-method's name like `__call`, `__index`, it'll be used as the class's meta-methods.
+		* If the key is `Dispose`, it'll be used as the class/interface's dispose method.
+		* Otherwise, the key-value will be treated as the class/interface's method.
+	* Any other value the key will be treated as the event's name.
+
+So, re-code the IFPerson & Student :
+
+	-- Define interface
+	interface "IFPerson" {
+		-- Define event
+		"OnPropertyChanged",
+
+		-- Define property
+		Name = { Type = System.String, Event = "OnPropertyChanged" },
+		Age = { Type = System.Number, Event = "OnPropertyChanged" },
+
+		-- Define method
+		Greet = function (self, target)
+			print(("Hello %s, I'm %s."):format(target.Name, self.Name))
+		end,
+
+		-- Define Initializer
+		function (self)
+			print("Person Added : " .. self.Name)
+		end
+	}
+	-- Define class
+	class "Student" {
+		System.Object,
+		IFPerson,
+
+		-- Define event
+		"OnScoreChanged",
+
+		-- Define property
+		Score = { Type = System.Number, Event = "OnScoreChanged" },
+
+		-- Define method
+		CheckScore = function (self)
+			if self.Score >= 60 then
+				print(self.Name .. " Pass")
+			else
+				print(self.Name .. " Fail")
+			end
+		end,
+
+		-- Define Constructor
+		function (self)
+			self.OnScoreChanged = self.OnScoreChanged + print
+		end
+	}
