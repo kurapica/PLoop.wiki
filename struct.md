@@ -263,9 +263,10 @@ The **"array"** is an enumeration value of **System.StructType**, there are thre
 Custom Struct
 ----
 
-Custom struct are data types with no-table values, like number, string and etc. So if we want created an numeric type for positive integer, we can do it like :
+Custom struct are data types with no-table values, like number, string and etc. When there are no member settings, the struct would treated as custom struct.
 
-	__StructType__ "Custom"
+So if we want created an numeric type for positive integer, we can do it like :
+
 	__Default__( 1 )
 	struct "PositiveInteger"
 		function PositiveInteger(value)
@@ -295,7 +296,6 @@ Like field in member struct definition, `__Default__` can be used to set default
 
 If the validator return a value, the value would be used as the final value, or the original value would be used :
 
-	__StructType__ "Custom"
 	struct "UniqueObj"
 		unique = newproxy()
 
