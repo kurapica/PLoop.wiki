@@ -339,3 +339,5 @@ So, re-code the IFPerson & Student :
 			self.OnScoreChanged = self.OnScoreChanged + print
 		end
 	}
+
+Using table to define features is simple, but can't apply attribute settings, so using function as definition is the best way.
