@@ -42,7 +42,7 @@ Calling an object's method is like sending a message to the object, so the objec
 
 	endclass "Person"
 
-Any global functions that defined in the class definition with name not start with "_" are the methods of the class's objects. The object methods should have **self** as the first parameter to receive the object.
+Any global functions that defined in the class definition are the methods of the class's objects. The object methods should have **self** as the first parameter to receive the object.
 
 Here two methods are defined for the **Person**'s objects. **GetName** used to get the person's name, and **SetName** used to set the person's name. The objects are lua tables with special metatable settings, so the name value are stored in the person object itself in the field **__Name**, also you can use a special table to store the name value like :
 
@@ -107,18 +107,36 @@ So, here we can use it like :
 
 One class can have many constructors with different parameter settings, and so the object methods, those features will be introduced in the [[Overload system|overload]].
 
-
 Class Method
 ----
 
-Any global functions defined in the class's definition with name start with "_" are class methods, can't be used by the class's objects, as example, we can use a class method to count the persons :
+When define an object method, we can access it by the class or the class' object like :
+
+	obj = Person( "Kurapica" )
+
+	-- Output : Hi Kurapica
+	-- Equals to obj.GetName(obj)
+	print( "Hi " .. obj:GetName() )
+
+	-- Output : Hi Kurapica
+	print( "Hi " .. Person.GetName(obj) )
+
+You can get any object method from the class itself.That's very useful when define it's child-classes. But those object methods must receive an object of the class as it's first parameter.
+
+In some condition, the methods should only be used by the class, the class's object can't access them, they are called class methods.
+
+To define a class method, we should use `System.__Static__` attribute to describe the method is a static method.
+
+As an example, we can use a class method to count the persons :
+
+	import "System"
 
 	class "Person"
 
 		_PersonCount = 0
 
 		-- Class Method
-		function _GetPersonCount()
+		__Static__() function _GetPersonCount()
 			return _PersonCount
 		end
 
@@ -144,6 +162,9 @@ Any global functions defined in the class's definition with name start with "_" 
 	obj = Person("B")
 	obj = Person("C")
 
+	-- Output : nil
+	print(obj._GetPersonCount)
+
 	-- Output : Person Count : 3
 	print("Person Count : " .. Person._GetPersonCount())
 
@@ -154,23 +175,21 @@ Notice a global variable **_PersonCount** is used to count the persons, it's pri
 Property
 ----
 
-Properties are used to access the object's state, like **name**, **age** for a person. Normally, we can do this just using the lua table's field, but that lack the value validation and we can't track how and when the states are changed. So, the property system is bring in like the other oop system.
+Properties are used to access the object's state, like **name**, **age** for a person. Normally, we can do this just using the lua table's field, but that lack the value validation and we can't track how and when the states are changed. So, the property system was bring in like other oop systems.
 
 As an example, we could define a **Name** property for the **Person** class, so the object don't need to use **GetName** and **SetName** to do the job.
 
 To avoid conflict, we use a new namespace for a new **Person** class, when learn the class's re-definition, you'll know why.
 
 	namespace "TestNS"
+	import "System"
 
 	-- Keep the previous class away
 	Person = nil
 
 	class "Person"
-		import "System"
-
 		property "Name" { Type = String }
 		property "Age" { Type = Number }
-
 	endclass "Person"
 
 	o = Person()
@@ -299,7 +318,7 @@ Some authors may like using **GetName** and **SetName** methods, and if you do, 
 			return self.__Name
 		end
 
-		-- It's setName not SetName, both ok
+		-- setName or SetName, both ok
 		function setName(self, name)
 			if type(name) == "string" and name ~= self.Name then
 				print("Name is changed from " .. self.Name .. " to " .. name)
@@ -475,6 +494,44 @@ The **Handler** can be a function, also can be the class's object method name, s
 When using the method name, the property would change it to the real method when the class finished definition, so `Handler = "DisplayInfo"` just means `Handler = DisplayInfo`, unlike `Set = "SetName"`, the **Handler** won't use child class's method. 
 
 Be aware the diff between the **Set** and the **Handler**, **Set** is used to set the property's value, **Handler** is used to handle the changes of the property value.
+
+
+Static Property
+----
+
+Like the static method, static properties can also be defined, normally they are read-only global const values, but also can be read & write for some special purpose.
+
+	require "PLoop"
+
+	import "System"
+
+	class "A"
+		__Static__()
+		 property "Name" {
+			Default = "Test",
+			Type = String,
+			Handler = function (cls, new, old, prop)
+				print(("%s.%s is changed from %s to %s"):format(tostring(cls), prop, old, new))
+			end,
+		}
+
+		__Static__()
+		property "ClassName" {
+			Default = "A",
+			Set = false,
+		}
+	endclass "A"
+
+	-- Output : A.Name is changed from Test to 123
+	A.Name = "123"
+
+	-- Output : A
+	print(A.ClassName)
+
+	-- Error : ClassName can't be written.
+	A.ClassName = 123
+
+So, to define a read-only property, you only need to define the `default` value and set the `Set` to false.
 
 
 Init table
