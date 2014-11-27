@@ -506,8 +506,7 @@ Like the static method, static properties can also be defined, normally they are
 	import "System"
 
 	class "A"
-		__Static__()
-		 property "Name" {
+		__Static__() property "Name" {
 			Default = "Test",
 			Type = String,
 			Handler = function (cls, new, old, prop)
@@ -515,8 +514,7 @@ Like the static method, static properties can also be defined, normally they are
 			end,
 		}
 
-		__Static__()
-		property "ClassName" {
+		__Static__() property "ClassName" {
 			Default = "A",
 			Set = false,
 		}
