@@ -54,8 +54,6 @@ Define an interface is just like define a class with little different :
 
 * Defining events, properties, object methods are the same like Defining them in the class.
 
-* Global method start with "_" are interface methods, can only be called by the interface itself.
-
 * Global method whose name is the interface name, is the initializer ,will receive object that created from the classes that extend from the interface without any other paramters, the initializer will be called by the system when the object is first created and already inited by the constructors of the class, also after the init-table is applied, so the initializer can be used to manage objects with same behaviors based on the object's settings.
 
 		interface "IFProperty"
