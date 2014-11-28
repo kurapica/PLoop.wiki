@@ -277,11 +277,11 @@ Interface & class
 
 It's almost the same about the interface and class's table definition, we put them in the same place.
 
-* If the is number :
-	* If the key is number and the value is class, the class would be used as the super class(only for class.
-	* If the key is number and the value is interface, the interface is extended by the class/interface.
-	* If the key is number and the value is string, the value will be treated as the class/interface's event name.
-	* If the key is number and the value is function, the function will be used as the class's constructor or the interface's initializer.
+* If the key is number :
+	* If the value is class, the class would be used as the super class(only for class.
+	* If the value is interface, the interface is extended by the class/interface.
+	* If the value is string, the value will be treated as the class/interface's event name.
+	* If the value is function, the function will be used as the class's constructor or the interface's initializer.
 
 * If the key is string :
 	* If the value is type settings like `System.Number`, `System.Number + nil`, this will be treated as property definition : `property "key" { type = value }`
