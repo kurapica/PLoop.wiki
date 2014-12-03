@@ -69,7 +69,7 @@ Those class, enum, struct and interface features are all re-definable, here will
 		o:Walk()
 
 
-＊ For Interface : re-define interface wouldn't clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the interface is okay.
+* For Interface : re-define interface wouldn't clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the interface is okay.
 
 		-- Follow previous example
 		interface "IFAge"
