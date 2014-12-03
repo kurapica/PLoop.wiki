@@ -267,6 +267,8 @@ Custom struct are data types with no-table values, like number, string and etc. 
 
 So if we want created an numeric type for positive integer, we can do it like :
 
+	import "System"
+
 	__Default__( 1 )
 	struct "PositiveInteger"
 		function PositiveInteger(value)
