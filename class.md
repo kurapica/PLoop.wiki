@@ -838,6 +838,21 @@ Normally, if your class is created to be inherited by other classes, you should 
 
 If the property has a **Set** method, the system would do nothing, so the event won't be fired, you should fire event by yourself.
 
+If the bind-event doesn't existed, the class will create the event to make life easier :
+
+	require "PLoop"
+
+	import "System"
+
+	class "Person"
+		property "Name" { Type = String, Event = "OnNameChanged" }
+	endclass "Person"
+
+	obj = Person{ Name = "King", OnNameChanged = print }
+
+	-- Output : table: 0088F1C8	Ann	King	Name
+	obj.Name = "Ann" 
+
 
 Meta-method
 ----
