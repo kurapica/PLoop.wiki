@@ -247,7 +247,7 @@ We can declare an **array** struct for those types with `System.__StructType__` 
 
 	import "System"
 
-	System.__StructType__( "array" )
+	__StructType__( "array" )
 	struct "StringTable"
 		element = System.String
 	endstruct "StringTable"
