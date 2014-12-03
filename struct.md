@@ -384,7 +384,7 @@ Also a validator is added to generate the relationship for person objects, here 
 Here the validator is used to build the relationships.
 
 
-Struct Method
+Struct Member Method
 ----
 
 The last part about the struct is the struct methods. Any functions that defined in the struct definition, if the name is not the struct's name, will be treated as the struct methods, and those methods will be copyed to the data when created or validated, and won't work for custom strut data.
@@ -456,3 +456,40 @@ Now we give the **Person** struct type a new method to add child :
 So, the methods are just copied to the datas.It's useful when you don't need some inheritance features.
 
 Those datas are just normal lua tables without metatable settings, so, the struct system is just used to help you created complex structure tables with a specific manner.
+
+
+Struct Static Method
+----
+
+We also can define static method for the struct, those methods can only be accessed by the struct itself, and won't be copied to its data tables.
+
+
+	import "System"
+
+	struct "Person"
+		-- Member
+		name = String
+
+		-- Method
+		person_Count = 0
+
+		__Static__() function GetCount()
+			return person_Count
+		end
+
+		-- Validator
+		function Person(self)
+			person_Count = person_Count + 1
+		end
+	endstruct "Person"
+
+	o = Person("King")
+	o = Person("Ann")
+
+	-- Output : nil
+	print(o.GetCount)
+
+	-- Output : 2
+	print(Person.GetCount())
+
+Here, we use an attribute `__Static__` to describe the method is a static method of the struct. We'll see how the attribute can be used in class & interface.
