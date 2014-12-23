@@ -257,11 +257,10 @@ There are three type of struct :
 		v = Color(1, 0.8, nil)
 		print(v.r, v.g, v.b)	-- 1	0.8	1
 
-* Array struct, we must use the `System.__StructType__` to declare the struct is a array struct, then give it a member type setting, the member key can be "type", "element" or anything else, it doesn't matter.
+* Array struct, if there is only one type defintion with number index, the struct would be treated as array struct, so just define array struct like:
 
-		__StructType__ "Array"
 		struct "Strings" {
-			type = String,
+			String,
 			function (self)
 				print(tostring(#self) .. " string contains in")
 			end
