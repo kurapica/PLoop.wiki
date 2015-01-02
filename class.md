@@ -608,7 +608,7 @@ The **event** keyword is used to declare an event with the event name. So, here 
 
 		local function setName(self, new, old, prop)
 			-- Fire the event with arguments
-			return self:OnNameChanged(old, new)
+			return OnNameChanged(self, old, new)
 		end
 
 		property "Name" { Type = String, Default = "Anonymous", Handler = setName }
@@ -625,7 +625,7 @@ The **event** keyword is used to declare an event with the event name. So, here 
 	-- Output : The name is changed from Anonymous to Ann
 	o.Name = "Ann"
 
-It looks like we just give the object a **OnNameChanged** method, and call it when needed. The truth is the **self.OnNameChanged** is an object. It's used to control all the object's event handlers (functions) for the event, there are two event handler types :
+So we define an event by **event** keyword, and use it to raise the event with object and parameters.BTW, the **self.OnNameChanged** is an object and not function. It's used to control all the object's event handlers (functions) for the event, there are two event handler types :
 
 * Stackable event handler
 
@@ -707,57 +707,6 @@ So, we can get detail from the example :
 
 * Any handler return true will stop the calling operation, any handlers after it won't be called.
 
-
-It's not good to use the **EventHandler** directly, anytime access the object's **EventHandler**, the object will create the **EventHandler** when not existed. So, fire an event without any handlers will be a greate waste of memory. There are two ways to solve it :
-
-* Using **System.Reflector.FireObjectEvent** API, for the previous example :
-
-		self:OnNameChanged(oldName, self.Name)
-
-		-- Change to
-
-		System.Reflector.FireObjectEvent(self, "OnNameChanged", oldName, self.Name)
-
-	Or just add a **Fire** method in your class like :
-
-		class "Person"
-
-			-- Event
-			event "OnNameChanged"
-
-			local function setName(self, new, old, prop)
-				-- Fire the event with arguments
-				return self:Fire("OnNameChanged", old, new)
-			end
-
-			property "Name" { Type = String, Default = "Anonymous", Handler = setName }
-			property "Age" { Type = Number, default = 99 }
-
-			-- Add the API as the object method
-			Fire = System.Reflector.FireObjectEvent
-		endclass "Person"
-
-* Inherit from **System.Object**, then using the **Fire** method :
-
-		class "Person"
-			inherit "System.Object"  -- Explained later
-
-			-- Event
-			event "OnNameChanged"
-
-			local function setName(self, new, old, prop)
-				-- Fire the event with arguments
-				return self:Fire("OnNameChanged", old, new)
-			end
-
-			property "Name" { Type = String, Default = "Anonymous", Handler = setName }
-			property "Age" { Type = Number, default = 99 }
-
-		endclass "Person"
-
-The inheritance Systems is a powerful feature in the object-oriented program, it makes the class can using the features defined in its super class.
-
-Here, the **System.Object** class is a class that should be other classes's super class, contains some useful methods, the **Fire** method is used to fire an event, it won't create the **EventHandler** object when not needed.
 
 BTW. **__Events** field in the object is used to keep the event handler objects, so don't use this field for other purpose.
 
