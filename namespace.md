@@ -51,7 +51,7 @@ The namespace system is used to share features like classes, if you don't declar
 
 sub-namespace
 ----
-The enum, struct, class and interface are all namespaces, the namespace in the definition is themselves. 
+The enum, struct, class and interface are all namespaces, the namespace in their definition is themselves. 
 
 	namespace "Test"
 
