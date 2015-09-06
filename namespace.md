@@ -48,7 +48,7 @@ Here a simple example :
 
 The namespace system is used to share features like classes, if you don't declare a namespace for the environment, those features that defined later will be private.
 
-System.__Locale__
+`System.__Locale__`
 ----
 Well, in some condition, we declared the namespace, and won't want to save some private features into it, sadly, the **local** keyword can't be used to mark features like classes. The attribute `System.__Locale__` is bring in to mark local features for class, interface, struct, enum and method, those marked features will be only used by the environment where they are defined.
 
