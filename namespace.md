@@ -62,4 +62,6 @@ The enum, struct, class and interface are all namespaces, the namespace in their
 
 	print(A.B)		-- Output : Test.A.B
 
+The class B is defined in class A's definition, so it's contained in namespace **Test.A**.
+
 The enum can't have sub-namespace.
