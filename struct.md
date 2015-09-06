@@ -1,7 +1,7 @@
 struct
 ====
 
-The main purpose of the struct system is used to create and validate values, for lua, the values can be boolean, number, string, function, userdata, thread and table.
+The main purpose of the struct system is used to validate values, for lua, the values can be boolean, number, string, function, userdata, thread and table.
 
 And in the **System** namespace, each basic data type have a **custom** struct type defined for it :
 
@@ -14,6 +14,11 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 * System.Table  - means the value should match : type(value) == "table"
 * System.RawTable  - means the value should match : type(value) == "table" and getmetatable(value) == nil
 * System.Any - Any value except nil
+* System.Callable - The value must be function or object that with __call meta-method.
+* System.Class - The value must be class type.
+* System.Interface - The value must be interface type.
+* System.Struct - The value must be strut type.
+* System.Enum - The value must be enum type.
 
 Those are the **basic** struct types, take the **System.Number** as an example to show how to use :
 
@@ -25,7 +30,7 @@ Those are the **basic** struct types, take the **System.Number** as an example t
 	-- Error : [Number] must be a number, got string.
 	print( System.Number( '123' ))
 
-All structs can be used to validate values. ( Normally, you only need to declare where and what type is needed, the validation will be done by the system, like the object property's type.)
+All structs can be used to validate values. ( Normally, you only need to declare where and what type is needed, the validation will be done by the system, like set a value to an object's property with type settings.)
 
 
 Member Struct
@@ -85,13 +90,22 @@ In the struct's definition, there is no need to use `import "System"` to import 
 		y = Number
 	endstruct "Position"
 
+Or
+
+	import "System"
+
+	struct "Position"
+		x = Number
+		y = Number
+	endstruct "Position"
+
 The struct is the first type that defined with those special syntax, so here is an explanation :
 
-* PLoop is designed based on controlling lua environment, so all type definitions can be tracked by the PLoop system.
+* PLoop is designed based on controlling lua environment, so all definitions can be tracked by the PLoop system.
 
 * The struct keyword start the declaration, and also changed the current lua environment to a private table for the struct type's definition
 
-* The private environment can access any global features in the outside environment (mostly _G) , also has a cache system to increase performance, so normally you don't need to care how the track system working.
+* The private environment can access any global features in the outside environment (mostly _G) , also has a cache system to increase performance, so normally you don't need to care how the system working.
 
 * The private environment can access any root namespaces such like **System** directly, also can access any sub-namespaces of the namespaces that imported, so **Number** can be accessed just by import the **System**.
 
@@ -116,9 +130,9 @@ The struct is the first type that defined with those special syntax, so here is 
 		-- nil, a is defined in the private environment, you can't get it outside the definition
 		print(a)
 
-* endstruct is used to finished the defintion of the struct, and turn back the original lua environment, so the **struct ... enstruct** works just like define **function ... end** to keep all code in one piece.
+* endstruct is used to finished the defintion of the struct, and turn back to the original lua environment, so the **struct ... enstruct** works just like define **function ... end** to keep all code in one piece.
 
-* The struct can be redefined any times(we'll see how to disable it in later), each time a new private environment will be used to make sure the previous defintion won't affect the new one :
+* The struct can be redefined any times(we'll see how to disable it in the later topic), each time a new private environment will be used to make sure the previous defintion won't affect the new one :
 
 
 		struct "Position"
@@ -204,7 +218,7 @@ You can define a function with the struct's name, the function should be treated
 	print(("{%d - %d} - %d"):format(pos.x, pos.y, pos.r))
 
 
-The validator will receive the struct object as its first parameter to do the validation or initialization job.
+The validator will receive the struct object as its first parameter to do the validation job.
 
 Take a struct with two members : **min**, **max**, the **min** value can't be greater than the **max** value, so we should write :
 
@@ -233,7 +247,7 @@ In the error message, there are two "%s." used to represent the value, and will 
 
 So, you can quickly find where the error happened.
 
-Remember, when a value is passed to the validator, it has already passed the type checking, so no need to check it again in your the validator.
+Remember, when a value is passed to the validator, it has already passed the type checking, so no need to check it again in your validator.
 
 
 Array Struct
@@ -312,7 +326,7 @@ If the validator return a value, the value would be used as the final value, or 
 	-- Output : userdata: 0x7fafe370a268
 	print(UniqueObj(2))
 
-So, for the **System.Boolean** data type, no matter what value is passed in, only true/false will be return back.
+AlSo, for the **System.Boolean** data type, no matter what value is passed in, only true/false will be return back.
 
 
 A complex example
@@ -493,3 +507,5 @@ We also can define static method for the struct, those methods can only be acces
 	print(Person.GetCount())
 
 Here, we use an attribute `__Static__` to describe the method is a static method of the struct. We'll see how the attribute can be used in class & interface.
+
+**Attributes** are classes, `__Static__()` is used to create an object before the method definition, this'll mark the method is a static one.
