@@ -16,7 +16,7 @@ The **import** function is used to store the target namespace into current envir
 
 Here is the example :
 
-	require "PLoop"
+	require "PLoop"          -- Load the PLoop, won't write it again in other examples
 
 	print( System )          -- Output : System, the System can be accessed directly
 	print( Object )          -- Output : nil
@@ -48,38 +48,18 @@ Here a simple example :
 
 The namespace system is used to share features like classes, if you don't declare a namespace for the environment, those features that defined later will be private.
 
-`System.__Locale__`
+
+sub-namespace
 ----
-Well, in some condition, we declared the namespace, and won't want to save some private features into it, sadly, the **local** keyword can't be used to mark features like classes. The attribute `System.__Locale__` is bring in to mark local features for class, interface, struct, enum and method, those marked features will be only used by the environment where they are defined.
+The enum, struct, class and interface are all namespaces, the namespace in the definition is themselves. 
 
-So, here is a test :
+	namespace "Test"
 
-	do
-		-- make a standalone environment
-		setfenv(1, setmetatable({}, { __index = _G }))
+	class "A"
+		class "B"
+		endclass "B"
+	endclass "A"
 
-		namespace "MySpace.Example"
+	print(A.B)		-- Output : Test.A.B
 
-		import("System", true)
-
-		-- Define non-local class
-		class "NonLocalClass"
-		endclass "NonLocalClass"
-
-		-- Define a local class with the attribute
-		__Local__()
-		class "LocalClass"
-		endclass "LocalClass"
-	end
-
-	import "MySpace.Example"
-
-	-- Output : MySpace.Example.NonLocalClass
-	print(Example.NonLocalClass)
-
-	-- Output : nil
-	print(Example.LocalClass)
-
-**Attributes** are classes, so `__Local__()` is used to create an attribute object(btw. the `__Local__` is an unique class, so the same object will be returned every time, it's used to save memory cost), the created object will be used to mark the features defined next to it. 
-
-There are many existed attributes used to provide specific settings. And you can create your own attribute classes as data descriptions and more. You can find the system attributes at every part of the **PLoop** system.
+The enum can't have sub-namespace.
