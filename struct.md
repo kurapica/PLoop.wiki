@@ -19,6 +19,8 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 * System.Interface - The value must be interface type.
 * System.Struct - The value must be strut type.
 * System.Enum - The value must be enum type.
+* System.AnyType - The value must be a enum, struct, class or interface type.
+* nil - nil pass all type check, since there is no need to check.
 
 Those are the **basic** struct types, take the **System.Number** as an example to show how to use :
 
@@ -64,7 +66,8 @@ So, we can test the custom struct now :
 	print(("%d - %d"):format(pos.x, pos.y))
 
 	-- If member value is not set, the member type's default value is used
-	-- y's type is System.Number, so 0 will be the value for the y
+	-- y's type is System.Number, System.Number provide a default value - 0
+	-- so 0 will be the value for the y
 	pos = Position {x = 111}
 
 	-- Output : 111 - 0
@@ -156,25 +159,38 @@ The struct is the first type that defined with those special syntax, so here is 
 	If the redefine code using the same private environment, and **x** has a value 123, then `x = System.Number` won't be tracked by the system, so **x** won't be treated as a struct's field. Each time using a new private environment will keep the problem out the way.
 
 
-Nil Type
+Nil & `__Require__`
 ----
 
 In the previous example, the **x** and **y** field can't be nil (default value is used), we can redefine it to make the field accept nil value :
 
-	struct "Position"
-		x = System.Number + nil
-		y = System.Number + nil
-	endstruct "Position"
+	struct "Location"
+		name = System.String
+		x = System.Number
+		y = System.Number
+	endstruct "Location"
 
-	pos = Position {x = 111}
+	pos = Location {x = 111}
 
-	-- Output : 111 - nil
-	print(("%s - %s"):format(pos.x, tostring(pos.y)))
+	-- Output : nil
+	print(pos.name)
 
-	-- Error : Usage : Position([x, y]) - x must be a number, got string.(Optional)
-	pos = Position ('X', 'Y')
+The System.String doesn't provide a default value like the System.Number, so the **name** field is nil after the validation. 
 
-Normally, the type part can be a combination of lots types seperated by '+', **nil** used to mark the value can be nil, so *System.Number + System.String + nil* means the value can be number or string or nil.
+Normally, the enum type and struct type may provide a default value, and the user know how to use them, there is no need to require the field can't be nil.
+
+But if your really want people put some value in it, you can use an attribute `System.__Require__` to declare the field can't be nil :
+
+	import "System"
+
+	struct "Location"
+		__Require__() name = String
+		x = Number
+		y = Number
+	endstruct "Location"
+
+	-- Error : Usage : Location(name, x, y) - name can't be nil.
+	pos = Location {x = 111}
 
 
 Default field value
@@ -273,6 +289,18 @@ It's looks like the **member** struct, but the field name **element** has no mea
 
 The **"array"** is an enumeration value of **System.StructType**, there are three types, **"custom"**, **"member"** and **"array"**, **"custom"** is used for special values that not table like **System.Number** used for number, if no struct type is specified by `__StructType__`, **"member"** is the default type.
 
+There are two specific definition for array struct :
+
+	struct "StringTable"
+		[1] = System.String
+	endstruct "StringTable"
+
+Or
+
+	struct "StringTable" { System.String }
+
+So, the last format will be the easiest to be used.
+
 
 Custom Struct
 ----
@@ -310,6 +338,8 @@ So if we want created an numeric type for positive integer, we can do it like :
 
 Like field in member struct definition, `__Default__` can be used to set default value for the data type, only custom struct can have a default value.
 
+BTW. `__Default__` can also be used on a enum type to give it a default value.
+
 If the validator return a value, the value would be used as the final value, or the original value would be used :
 
 	struct "UniqueObj"
@@ -337,11 +367,9 @@ Now, let's defined a special struct type :
 	struct "Person"
 		import "System"
 
-		__StructType__( "array" )
-		struct "Children"
-			ele = Person
-		endstruct "Children"
+		struct "Children" { Person }
 
+		__Default__ "male"
 		enum "Gender" {
 			"male",
 			"female",
@@ -349,9 +377,9 @@ Now, let's defined a special struct type :
 
 		name = String
 		gender = Gender
-		father = Person + nil
-		mother = Person + nil
-		children = Children + nil
+		father = Person
+		mother = Person
+		children = Children
 
 		-- generate the relationship
 		function Person(self)
@@ -408,11 +436,9 @@ Now we give the **Person** struct type a new method to add child :
 	struct "Person"
 		import "System"
 
-		__StructType__( "array" )
-		struct "Children"
-			ele = Person
-		endstruct "Children"
+		struct "Children" { Person }
 
+		__Default__ "male"
 		enum "Gender" {
 			"male",
 			"female",
@@ -420,9 +446,9 @@ Now we give the **Person** struct type a new method to add child :
 
 		name = String
 		gender = Gender
-		father = Person + nil
-		mother = Person + nil
-		children = Children + nil
+		father = Person
+		mother = Person
+		children = Children
 
 		-- generate the relationship
 		function Person(self)
