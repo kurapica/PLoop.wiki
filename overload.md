@@ -106,7 +106,7 @@ In the [[Class|class]] part, the init table is used to help creating objects. Bu
 If you still need the init table works for your class, you must let the system know the init table mechanism can still work. There are three rule to achieve this :
 
 * The class can't have a constructor that without `__Arguments__`
-* The class can't have a constructor with `__Arguments__` settings that can handle the init table like `__Arguments__{ Table }` or `__Arguments__{ Table, String + nil}`.
+* The class can't have a constructor with `__Arguments__` settings that can handle the init table like `__Arguments__{ Table }` .
 * The class must have one constructor with `__Arguments__{ }`, that should make the system know your class is prepared to receive the init table, the 0-args constructor will be called before the init table is used, you can use it to do some init job like binding some stackable event handlers.
 
 So, here is an example :
@@ -162,16 +162,18 @@ __Arguments__ & Argument
 When create a `__Arguments__` attribute, we should apply a list of argument settings, an argument setting is a struct object, the strut is defined like :
 
 	struct "Argument"
-		Name = System.String + nil
-		Type = System.Type + nil
-		Default = System.Any + nil
-		IsList = System.Boolean + nil
+		Type = AnyType
+		Nilable = Boolean
+		Default = Any
+		Name = String
+		IsList = Boolean
 	endstruct "Argument"
 
-* **Name** - The arg's name
-* **Type** - The arg value't type like `System.Number + System.String + nil`, if the value can be nil, the arg is optional, only optional args can be used after a optional arg.
+* **Type** - The arg value't type like `System.Number`.
+* **Nilable** - true if the arg is optinal, if one arg is optional, the args behind it must be optional.
 * **Default** - The arg's default value, just for the optional arg.
-* **IsList** - Can only be set to true on the last arg, `__Arguments__{ Number, { Type = String, IsList = true } }` means the function can receive many args, the first arg should be number, and else should be string.
+* **Name** - The arg's name
+* **IsList** - Can only be set to true on the last arg, `__Arguments__{ Number, { Type = String, IsList = true } }` means the function can receive many args, the first arg should be number, and else should be string, if the arg is optional, there can be 0 to many parameters, if the arg isn't optional, there must be at least 1 parameter for it.
 
 If you only want specified the **Type**, you don't need write down the whole strut object, just the **Type** value is okay, so we can use `__Arguments__ { Number, String }` instead of `__Arguments__ { { Type = Number }, { Type = String } } `.
 
@@ -182,7 +184,7 @@ If you apply the whole struct object, the error message of the usage would be mo
 
 		__Arguments__	{ 
 					{ Name = "name", Type = String , Default = "Anonymous" },
-					{ Name = "age", Type = Number + nil , Default = 0 }, 
+					{ Name = "age", Type = Number, Nilable = true, Default = 0 }, 
 				}
 		function SetInfo(self, name, age)
 			-- body
@@ -197,15 +199,17 @@ If you apply the whole struct object, the error message of the usage would be mo
 
 The **Default** value is useless if the **Type** value can't be nil.
 
+Also, you can use `Argument(String, true, "Noname", "name")` instead of `{ Name = "name", Type = String , Default = "Noname", Nilable = true }`. It would be more easy to use since you don't need to remember the fields.
+
 
 Required & Optional & Listable Arguments
 ----
 
 Three are three types of the arguments :
 
-* Required - The **Type** is defined without `+ nil`, the argument require a value of the type.
-* Optional - The **Type** is defined with `+ nil`, the **Default** value(can be nil) would be used if no value passed in.
-* Listable - The **IsList** is true, the values passed in could be a list of the **Type**, if the **Type** is defined without `+nil`, there must be at least one value of the **Type**.
+* Required - The **Nilable** is false or nil, the argument require a value of the type.
+* Optional - The **Nilable** is true, the **Default** value(can be nil) would be used if no value passed in.
+* Listable - The **IsList** is true, the values passed in could be a list of the **Type**, if the **Type** is defined without **Nilable**, there must be at least one value of the **Type**.
 
 Take an example :
 
@@ -215,8 +219,8 @@ Take an example :
 	end
 
 	-- The function can be called like obj:SetInfo(123) == obj:SetInfo(123, "Noname")
-	__Arguments__{ Number, { Type = String, Default = "Noname" }}
-	function SetInfo(self, name, age) end
+	__Arguments__{ Number, { Type = String, Nilable = true, Default = "Noname" }}
+	function SetInfo(self, age, name) end
 
 	-- The function can receive any object of Person class(at least 1)
 	-- Like obj:SetChildren( Person("A"), Person("B"))
@@ -226,11 +230,12 @@ Take an example :
 	-- So the funciton is used to set name & age & chidlren in one method
 	-- It can be called like obj:SetInfo(12, "Ann", Person("A"), Person("B"))
 	-- Since the Listable argument can be nil, also obj:SetInfo(12, "Ann")
-	__Arguments__{ Number, String, { Type = Person + nil, IsList = true} }
+	__Arguments__{ Number, String, { Type = Person, Nilable = true, IsList = true} }
 	function SetInfo(self, age, name, ...) end
 
+	-- You can't use list arg behind the optional arg, since the system can't check who is who
 	-- Error : Usage : __Arguments__{ arg1[, arg2[, ...] ] } : arg3 can't be a list
-	__Arguments__{ Number, String + nil, { Type = Person + nil, IsList = true} }
+	__Arguments__{ Number, Argument(String, true), { Type = Person, Nilable = true, IsList = true} }
 	function SetInfo(self, age, name, ...) end
 
 You can see how to use those arguments, there are also some rules :
