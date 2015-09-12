@@ -74,6 +74,8 @@ Now, we can used it like :
 	-- The class can access any object methods as its field
 	print( "Hi " .. Person.GetName(obj) )
 
+You can use it, but is not good when there are too many fields need to be stored, just let the object table store them, when dispose the object, all data will be collected by the lua's garbage collect system.
+
 
 Constructor
 ----
@@ -106,6 +108,7 @@ So, here we can use it like :
 	print( "Hi " .. obj:GetName() )
 
 One class can have many constructors with different parameter settings, and so the object methods, those features will be introduced in the [[Overload system|overload]].
+
 
 Class Method
 ----
@@ -194,8 +197,8 @@ To avoid conflict, we use a new namespace for a new **Person** class, when learn
 
 	o = Person()
 
-	-- Output : string	""
-	print(type(o.Name), ('%q'):format(o.Name))
+	-- Output : nil
+	print(type(o.Name))
 
 	-- Output : 0
 	print(o.Age)
@@ -215,9 +218,9 @@ To define a **property**, line started with **property** keyword, then the prope
 
 Normally, a property need a type to declare what value it can contains, for the **Name** property, it can only accept string values, so, in the table, we set `Type = String`, also can be `type = String`, the **Type** key is case ignored, no matter you use `type = String` or 'TYPE = String`. Then, when we run `o.Name = 123`, the value is not a string, it failed.
 
-In the code `print(type(o.Name), ('%q'):format(o.Name))` and `print(o.Age)`, we can see, the **Name** and **Age** has default values, since the **Name** property can only accept string values, the system'll give it a default value - the empty string, for the **Age** property, only number can be accepted, so the default value is 0, and if it only accept boolean values, the default value is false.
+In the code `print(type(o.Name))` and `print(o.Age)`, we can see, the **Name** is nil and the **Age** has a default value, the basic struct only **System.Number** has default value - 0, **System.Boolean** has default value - false, so the **Name** is nil and the **Age** is 0.
 
-Also you can set the default value what you like :
+You can set the default value what you like :
 
 	class "Person"
 		import "System"
@@ -803,6 +806,32 @@ If the bind-event doesn't existed, the class will create the event to make life 
 	obj.Name = "Ann" 
 
 
+Property Default value factory
+----
+
+If give the property's default a function, and the property's type can't accept the function, the function would be used as the default value factory.
+
+When you access the property of the object or the type, and the value is not set, the default value factory would be used to create the property's value, it would accept the object or the type as it's only argument. And it's return value would be used as the property's value.
+
+If a property is read-only and without get method, the default value factory also can be used to create the only value:
+
+	class "A"
+		property "Data" { Set = false, Default = function(self) return {} end }
+	endclass "A"
+
+	o = A()
+
+	o.Data.Name = "Ann"
+
+	-- Ann
+	print(o.Data.Name)
+
+	-- Error : Data can't be written.
+	o.Data = {}
+
+It's lazy value, may be used to save cost on object creation.
+
+
 Meta-method
 ----
 
@@ -955,27 +984,23 @@ The **inherit** keyword can only be used in the class definition. In the previou
 			property "Name" { Type = System.String, Event = "OnNameChanged" }
 
 			property "GUID" {
-				Field = "__GUID", Type = System.String,
+				Type = System.String,
 
-				Get = function(self)
+				Default = function(self)
 					-- Create a guid if not set
-					if not self.__GUID then
-						math.randomseed(os.time())
+					math.randomseed(os.time())
 
-						local guid = ""
+					local guid = ""
 
-						for i = 1, 8 do
-							guid = guid .. ("%04X"):format(math.random(0xffff))
+					for i = 1, 8 do
+						guid = guid .. ("%04X"):format(math.random(0xffff))
 
-							if i > 1 and i < 6 then
-								guid = guid .. "-"
-							end
+						if i > 1 and i < 6 then
+							guid = guid .. "-"
 						end
-
-						self.__GUID = guid
 					end
 
-					return self.__GUID
+					return guid
 				end,
 			}
 		endclass "Person"
