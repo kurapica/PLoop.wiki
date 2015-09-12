@@ -6,8 +6,10 @@ The main purpose of the struct system is used to validate values, for lua, the v
 And in the **System** namespace, each basic data type have a **custom** struct type defined for it :
 
 * System.Boolean - The value should be mapped to true or false, no validation, default **false**
-* System.String  - means the value should match : type(value) == "string", default **""**
+* System.BooleanNil - The value should be mapped to true or false, no default value.
+* System.String  - means the value should match : type(value) == "string"
 * System.Number  - means the value should match : type(value) == "number", default **0**
+* System.NumberNil  - means the value should match : type(value) == "number" no default value
 * System.Function  - means the value should match : type(value) == "function"
 * System.Userdata  - means the value should match : type(value) == "userdata"
 * System.Thread  - means the value should match : type(value) == "thread"
