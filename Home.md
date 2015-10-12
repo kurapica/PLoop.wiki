@@ -1,7 +1,7 @@
 Pure lua object-oriented program system
 ====
 
-PLoop provide an object-oriented program system with a special sugar syntax system. Several features contains in it:
+PLoop provide an object-oriented program system with a special syntax system. Several features contains in it:
 
 * [[Namespace|namespace]] system used to contains custom types.
 * [[Enum|enum]] system used to define enumeration value types.
