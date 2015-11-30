@@ -15,7 +15,7 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 * System.Thread  - means the value should match : type(value) == "thread"
 * System.Table  - means the value should match : type(value) == "table"
 * System.RawTable  - means the value should match : type(value) == "table" and getmetatable(value) == nil
-* System.Any - Any value except nil
+* System.Any - Any value
 * System.Callable - The value must be function or object that with __call meta-method.
 * System.Class - The value must be class type.
 * System.Interface - The value must be interface type.
