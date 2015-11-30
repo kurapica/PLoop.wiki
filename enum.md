@@ -3,7 +3,7 @@ enum
 
 enum is used to define new value types with enumerated values.
 
-First, an example is used to show how to create a new enum type :
+Take an example to show how to create a new enum type :
 
 	-- Define an enum data type
 	enum "Week" {
@@ -23,7 +23,7 @@ First, an example is used to show how to create a new enum type :
 
 	print( Week.wedNesday )	-- 3
 
-	-- Call the enum as a function, parse the value to the text
+	-- Call the enum as a function, parse the value to the key
 	-- Output : 'WEDNESDAY'
 	print( Week( 3 ) )
 
@@ -36,7 +36,7 @@ The **name** is a common string word, **enum(name)** should return a function to
 
 In the **table**, for each key-value pairs, if the key is **string**, the key would be used as the value's name, if the key is a number and the value is a string, the value should be used as the value's name, so the 'Sunday' is the value's name in the enum **Week**.
 
-So, you can get the value of an enumeration like a case ignored field, and get the enumeration from the value like a function call, it's a simple value type.
+So, you can get the value of an enumeration like a case ignored field, and get the enumeration from the value like a function call, it's just a simple value type.
 
 
 System.__Flags__
