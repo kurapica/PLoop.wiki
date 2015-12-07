@@ -9,7 +9,6 @@
 	* [[PLoop Syntax|ploop_syntax]]
 	* [[Redefine features|redefine]]
 	* [[Overload system |overload]]
-	* [[Definition Environment |environment]]
 	* [[Attribute system|attribute]]
 		* [[Custom Attribute Advance|attribute_advance]]
 	* [[Reflector system|reflector]]
