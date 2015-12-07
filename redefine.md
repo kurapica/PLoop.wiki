@@ -142,3 +142,33 @@ Here is the rules :
     * If the value is a function, if the key is the name of the type, the function would be used as constructor or initializer.
     * If the value is true, the key would be treated as an event of the type.
     * Otherwise, error would be thrown out.
+
+Using table to define types are very simple, but that's hard to using attribute on it's features like methods.By using the assignment, it won't be a problem now.
+
+
+	import "System"
+
+	class "Person" {
+		Name = String,
+		Age = Number,
+	}
+
+	__Arguments__{ Person }
+	function Person:Greet(per)
+		print( ("Hi %s, my name's %s."):format(per.Name, self.Name) )
+	end
+
+	__Arguments__{ String }
+	function Person:Greet(name)
+		print( ("Hi %s, my name's %s."):format(name, self.Name) )
+	end
+
+We give the Person class an override method - Greet :
+
+	per = Person{ Name = "Ann" }
+
+	-- Hi King, my name's Ann.
+	per:Greet( Person{ Name = "King"} )
+
+	-- Hi Jane, my name's Ann.
+	per:Greet( "Jane" )
