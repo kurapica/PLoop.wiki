@@ -223,7 +223,8 @@ struct
 
 There are three type of struct : 
 
-* Member struct, the field with type settings like `System.Number` or `System.Number + System.String + nil` will be treated as struct member if the key is a string, the function whose key is number or the name of the struct will be used as the struct's validator, any other functions with string key will be used as struct's method.Since there is no means to give order for struct members, an attribute `System.__StructOrder__` is bring in to give order for those members, so the system can know MinMax(1, 3) means { min = 1, max = 3 }.
+* Member struct, the field with type settings like `System.Number` will be treated as struct member if the key is a string, the function whose key is number or the name of the struct will be used as the struct's validator, any other functions with string key will be used as struct's method.
+	Since there is no means to give order for struct members, an attribute `System.__StructOrder__` can be used to give order for those members, so the system can know MinMax(1, 3) means { min = 1, max = 3 }.
 
 		__StructOrder__ "min" "max"
 		struct "MinMax" {
@@ -274,16 +275,16 @@ There are three type of struct :
 Interface & class
 ----
 
-It's almost the same about the interface and class's table definition, we put them in the same place.
+It's almost the same about the interface and class's table definition.
 
 * If the key is number :
-	* If the value is class, the class would be used as the super class(only for class.
+	* If the value is class, the class would be used as the super class(only for class).
 	* If the value is interface, the interface is extended by the class/interface.
 	* If the value is string, the value will be treated as the class/interface's event name.
 	* If the value is function, the function will be used as the class's constructor or the interface's initializer.
 
 * If the key is string :
-	* If the value is type settings like `System.Number`, `System.Number + nil`, this will be treated as property definition : `property "key" { type = value }`
+	* If the value is type settings like `System.Number`, this will be treated as property definition : `property "key" { type = value }`
 	* If the value is a table, this will be treated as property definition : `property "key" value
 	* If the value is function :
 		* If the key is the name of the class/interface, it'll be used as constructor/initializer.
@@ -338,16 +339,3 @@ So, re-code the IFPerson & Student :
 			self.OnScoreChanged = self.OnScoreChanged + print
 		end
 	}
-
-You can give many tables at once for one class/interface :
-
-	class "Student" { System.Object, IFPerson }
-	{
-		-- Define event
-		"OnScoreChanged",
-
-		-- Define property
-		Score = { Type = System.Number, Event = "OnScoreChanged" },
-	}
-
-Using table to define features is simple, but can't apply attribute settings, so using function as definition is the best way.
