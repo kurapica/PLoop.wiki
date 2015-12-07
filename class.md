@@ -896,7 +896,7 @@ The format is
 
 	inherit "superclass path"
 
-The **inherit** keyword can only be used in the class definition. In the previous example, the **Person** class inherit from **System.Object** class, so it can use the **Fire** method. One class can only have one super class.
+The **inherit** keyword can only be used in the class definition. One class can only have one super class.
 
 * In many scene, the class should override its superclass's method, and also want to use the origin method in it. The key features is, in the class definition, a var named **Super** can be used as the superclass, so here is an example :
 
@@ -949,7 +949,7 @@ The **inherit** keyword can only be used in the class definition. In the previou
 
 * Like the object methods, override the metamethods is the same, take **__call** as example, **super.__call** can be used to retrieve the superclass's **__call** metamethod.
 
-* If the child class has no constructor, its super class's constructor would be used if existed.If the child has it's own constructor, the system won't call its super class's constructor, so the child class should call super's constructor itself, the reason will be discussed in the [[overload system|overload]].
+* If the child class has no constructor, its super class's constructor would be used if existed.If the child has it's own constructor, the system won't call its super class's constructor, so the child class should call super's constructor itself.
 
 		class "A"
 			function A(self, ...)
