@@ -1,4 +1,4 @@
-Custom Attribute Advance
+__AttributeUsage__
 ====
 
 More about the `__AttributeUsage__`, first let's see what properties defined in it (System.Reflector.GetProperties can be used to retrieve properties defined in class & interface) :
