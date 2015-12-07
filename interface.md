@@ -265,12 +265,11 @@ Take the game as an example, to display the health points of the player, we may 
 		_IFHealthObjs = {}
 
 		-- Object method, need override
-		__Require__()
-		function SetValue(self, value)
+		__Require__() function SetValue(self, value)
 		end
 
 		-- Interface method
-		function _SetValue(value)
+		__Static__() function _SetValue(value)
 			-- Refresh all objects's value
 			for _, obj in ipairs(_IFHealthObjs) do
 				obj:SetValue(value)
