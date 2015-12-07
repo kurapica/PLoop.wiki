@@ -1,11 +1,13 @@
 Redefine features
 ====
 
-Those class, enum, struct and interface features are all re-definable, here will show the rules :
+Those class, enum, struct and interface features are all re-definable if they are not sealed, here are the rules :
+
+* If feature defined with `System.__Sealed__` attribute, it's sealed and can't be re-defined.
 
 * Only features defined in the same namespace or the same private environment can be re-defined, so, if there is a class **System.Widget.Frame**, in your program, you import "System.Widget", and define a new class **Frame**, it won't re-define the **System.Widget.Frame**, but if you declare your program in **System.Widget** namespace, you can re-define it.
 
-* For Enum : re-define enums would clear all settings.
+* For Enum : re-define enums **would** clear all settings.
 
 		enum "EnumType" {
 			"First",
@@ -24,7 +26,7 @@ Those class, enum, struct and interface features are all re-definable, here will
 		-- Output : Third is not an enumeration value of EnumType.
 		print(EnumType.Third)
 
-* For Struct : re-define struct would clear all settings.
+* For Struct : re-define struct **would** clear all settings.
 
 		struct "Position"
 			x = System.Number
@@ -42,7 +44,7 @@ Those class, enum, struct and interface features are all re-definable, here will
 		-- Output : 1	2	nil
 		print(p.x, p.y, p.z)
 
-* For Class : re-define class wouldn't clear previous settings, it works like partial class. Object would receive new features. If you want add new method to it, just set the new method to the class is okay.
+* For Class : re-define class **wouldn't** clear previous settings, it works like partial class. Object would receive new features. If you want add new method to it, just set the new method to the class is okay.
 
 		class "ClsA"
 			property "Name" { Type = System.String }
@@ -69,7 +71,7 @@ Those class, enum, struct and interface features are all re-definable, here will
 		o:Walk()
 
 
-* For Interface : re-define interface wouldn't clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the interface is okay.
+* For Interface : re-define interface **wouldn't** clear previous settings. Object would receive new features. If you want add new method to it, just set the new method to the interface is okay.
 
 		-- Follow previous example
 		interface "IFAge"
@@ -92,3 +94,51 @@ Those class, enum, struct and interface features are all re-definable, here will
 
 		-- Output : Oliva is 123 older.
 		o:HowOld()
+
+
+Redefine features by using assignment
+====
+
+You also can be re-define types by simple assignment.
+
+ 		class "ClsB" {}
+
+		-- Property
+		ClsB.Name = System.String
+		ClsB.Age = { Type = System.Number, Default = 1 }
+
+		-- Method
+		function ClsB:Intro()
+				print(("My name is %s, I'm %d old"):format(self.Name, self.Age))
+		end
+
+		-- Example
+		ob = ClsB{ Name = "Ann", Age = 14 }
+
+		-- My name is Ann, I'm 14 old
+		ob:Intro()
+
+
+Here is the rules :
+
+* If the data type is sealed, you can only add features to it, changing features are not allowed.
+
+		import "System"
+
+		__Sealed__()
+ 		class "ClsC" {}
+
+ 		ClsC.Name = String
+
+ 		-- Error : ClsC.Name is sealed, can't be overridden.
+ 		ClsC.Name = Number
+
+* For **struct**, only string key and function value can be accepted, if the key is the name of the struct, the function would be used as the validator, else if would be used as struct methods. You can use `System.__Static__` attribute to mark it as static method.
+
+* For **interface** and **class**, only string key can be accepted :
+    * If the string key is the class's static property, the system would try to assign it to the property.
+    * If the value is a data type like enum, struct, class or interface, it would be treated as property definition.
+    * If the value is a table, it would be treated as property definition.
+    * If the value is a function, if the key is the name of the type, the function would be used as constructor or initializer.
+    * If the value is true, the key would be treated as an event of the type.
+    * Otherwise, error would be thrown out.
