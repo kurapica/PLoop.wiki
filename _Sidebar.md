@@ -10,7 +10,6 @@
 	* [[Redefine features|redefine]]
 	* [[Overload system |overload]]
 	* [[Definition Environment |environment]]
-	* [[The Performance|performance]]
 	* [[Attribute system|attribute]]
 		* [[Custom Attribute Advance|attribute_advance]]
 	* [[Reflector system|reflector]]
