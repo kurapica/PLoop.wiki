@@ -216,7 +216,7 @@ To avoid conflict, we use a new namespace for a new **Person** class, when learn
 
 To define a **property**, line started with **property** keyword, then the property's name, the end is a table contains the definitions.
 
-Normally, a property need a type to declare what value it can contains, for the **Name** property, it can only accept string values, so, in the table, we set `Type = String`, also can be `type = String`, the **Type** key is case ignored, no matter you use `type = String` or 'TYPE = String`. Then, when we run `o.Name = 123`, the value is not a string, it failed.
+Normally, a property need a type to declare what value it can contains, for the **Name** property, it can only accept string values, so, in the table, we set `Type = String`, also can be `type = String`, the **Type** key is case ignored, no matter you use `type = String` or `TYPE = String`. Then, when we run `o.Name = 123`, the value is not a string, it failed.
 
 In the code `print(type(o.Name))` and `print(o.Age)`, we can see, the **Name** is nil and the **Age** has a default value, the basic struct only **System.Number** has default value - 0, **System.Boolean** has default value - false, so the **Name** is nil and the **Age** is 0.
 
@@ -809,7 +809,7 @@ If the bind-event doesn't existed, the class will create the event to make life 
 Property Default value factory
 ----
 
-If give the property's default a function, and the property's type can't accept the function, the function would be used as the default value factory.
+If give the property's default a function,the function would be used as the default value factory.
 
 When you access the property of the object or the type, and the value is not set, the default value factory would be used to create the property's value, it would accept the object or the type as it's only argument. And it's return value would be used as the property's value.
 
