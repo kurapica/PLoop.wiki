@@ -11,14 +11,14 @@ An **Attribute** class must inherited from `System.__Attribute__`, the class pro
 Custom Attribute
 ----
 
-In the previous chapters, I show many system attributes that used to alter features' behaviors, like `__Arguments__` used to bring in overload system for methods and constructors, `__Flags__` used to mark the enum type as binary values.
+In the previous chapters, I show many system attributes that used to alter feature's behaviors, like `__Arguments__` used to bring in overload system for methods and constructors, `__Flags__` used to mark the enum type as binary values.
 
-For custom attribute, you can't modify any features, the custom attributes are just used to provide information about those features.
+For the custom attribute, you can't modify any features, the custom attributes are just used to provide information about those features.
 
 Here is a struct type :
 
 	struct "Person"
-		ID = Number
+		ID = String
 		Name = String
 		Age = Number
 	endstruct "Person"
@@ -30,7 +30,7 @@ Let's re-define the **Person** struct :
 	__DataTable__{ Name = "Person" }
 	struct "Person"
 		__DataField__{ Field = "GUID ", Type = "VARCHAR2(36)" }
-		ID = Number
+		ID = String
 
 		__DataField__{ Field = "UserName", Type = "VARCHAR2(30)" }
 		Name = String
@@ -39,9 +39,9 @@ Let's re-define the **Person** struct :
 		Age = Number
 	endstruct "Person"
 
-It's very clear now, the **Person** struct is linked to **Person** data table, and the **ID** field is linked to **GUID** in the data table with the type **VARCHAR2(36)**.
+It's clear now, the **Person** struct is linked to **Person** data table, and the **ID** field is linked to **GUID** in the data table with the type **VARCHAR2(36)**.
 
-I'll show how to retrieve custom attribute from the struct and it's fields, first let's focus on how to define a custom attribute.
+Before show how to retrieve custom attribute from the struct and it's fields, let's focus on how to define a custom attribute.
 
 
 Name
@@ -65,15 +65,16 @@ We can directly say the class **A** has an attribute `__Cache__`, but for class 
 Attribute Usage
 ----
 
-You can't provide `__Arguments__` attribute on a class, or `__Flags__` on a struct. And for the `__DataTable__` attribute, we can define it like :
+You can't provide `__Arguments__` attribute on a class, or `__Flags__` on a struct. The rule is applied by using `System. __AttributeUsage__` attribute.
+
+For the `__DataTable__` attribute, we can define it like :
+
+	import "System"
 
 	__AttributeUsage__{ AttributeTarget = AttributeTargets.Struct }
-	class "__DataTable__"
-		import "System"
-		inherit "__Attribute__"
-
-		property "Name" { Type = String }
-	endclass "__DataTable__"
+	class "__DataTable__" { __Attribute__,
+		Name = String,
+	}
 
 The `__AttributeUsage__` attribute is used to describe the usage of other attributes.It's `AttributeTarget` property is used to mark which type of features that the attribute can be applied on. The property's type is **System.AttributeTargets** which defined like :
 
@@ -110,14 +111,13 @@ ALso, you can use `AttributeTargets.Interface + AttributeTargets.Class` to mark 
 
 Now, we can define the `__DataField__` :
 
-	__AttributeUsage__{ AttributeTarget = AttributeTargets.Member }
-	class "__DataField__"
-		import "System"
-		inherit "__Attribute__"
+	import "System"
 
-		property "Name" { Type = String }
-		property "Type" { Type = String }
-	endclass "__DataField__"
+	__AttributeUsage__{ AttributeTarget = AttributeTargets.Member }
+	class "__DataField__" { __Attribute__,
+		Name = String ,
+		Type = String ,
+	}
 
 
 Retrieve Attribute
@@ -157,7 +157,7 @@ Now, we can get the `__DataTable__` attribute from the struct :
 
 And for the members :
 
-	for _, member in ipairs( System.Reflector.GetStructMembers(Person) ) do
+	for _, member in System.Reflector.GetStructMembers(Person) do
 		local attr = __Attribute__._GetMemberAttribute( Person, member, __DataField__ )
 
 		-- Output :
@@ -168,17 +168,3 @@ And for the members :
 	end
 
 The **System.Reflector** is an interface contains many useful functions to retrieve inner information of features, the **GetStructMembers** function is used to retrieve all member names of the struct. More about the **System.Reflector** will be discussed later.
-
-
-Normal Custom Attribute
-----
-
-There are some rules you should follow to create custom attributes easily.
-
-* Using Properties to store information.
-* No Constructor.
-* Only create attribute object with init-table format `__Attr__{ prop1 = value1, prop2 = value2 }`
-
-Normally, the custom attributes are only used to store information about the target features, it's just enough that only defining custom attributes.
-
-Also you can move to [[Custom Attribute Advance|attribute_advance]] to find more about the custom attributes.
