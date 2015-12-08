@@ -127,30 +127,30 @@ For now, we have `__DataTable__`, `__DataField__` attributes and `Person` struct
 
 The `__Attribute__` class has several class methods to check or retrieve attributes :
 
-* **_GetNameSpaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** namespace
-* **_GetEnumAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** enum
-* **_GetStructAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
+* **GetNameSpaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** namespace
+* **GetEnumAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** enum
+* **GetStructAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
 * **_GetClassAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** class
-* **_GetInterfaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
-* **_GetMemberAttribute**(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
-* **_GetEventAttribute**(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
-* **_GetMethodAttribute**(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
-* **_GetPropertyAttribute**(target, property[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **property**(string)
+* **GetInterfaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
+* **GetMemberAttribute**(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
+* **GetEventAttribute**(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
+* **GetMethodAttribute**(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
+* **GetPropertyAttribute**(target, property[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **property**(string)
 
-* **_IsNameSpaceAttributeDefined**(target[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
-* **_IsEnumAttributeDefined**(target[, type]) -  Whether the **target** enumhas attribute of type(nil mean any)
-* **_IsStructAttributeDefined**(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
-* **_IsClassAttributeDefined**(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
-* **_IsInterfaceAttributeDefined**(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
-* **_IsMemberAttributeDefined**(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
-* **_IsEventAttributeDefined**(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
-* **_IsMethodAttributeDefined**(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
-* **_IsPropertyAttributeDefined**(target, property[, type]) - Whether the **target**'s **property**(string) has attribute of type(nil mean any)
+* **IsNameSpaceAttributeDefined**(target[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
+* **IsEnumAttributeDefined**(target[, type]) -  Whether the **target** enumhas attribute of type(nil mean any)
+* **IsStructAttributeDefined**(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
+* **IsClassAttributeDefined**(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
+* **IsInterfaceAttributeDefined**(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
+* **IsMemberAttributeDefined**(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
+* **IsEventAttributeDefined**(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
+* **IsMethodAttributeDefined**(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
+* **IsPropertyAttributeDefined**(target, property[, type]) - Whether the **target**'s **property**(string) has attribute of type(nil mean any)
 
 
 Now, we can get the `__DataTable__` attribute from the struct :
 
-	local attr = __Attribute__._GetStructAttribute( Person, __DataTable__ )
+	local attr = __Attribute__.GetStructAttribute( Person, __DataTable__ )
 
 	-- Output : Person
 	print(attr.Name)
@@ -158,7 +158,7 @@ Now, we can get the `__DataTable__` attribute from the struct :
 And for the members :
 
 	for _, member in System.Reflector.GetStructMembers(Person) do
-		local attr = __Attribute__._GetMemberAttribute( Person, member, __DataField__ )
+		local attr = __Attribute__.GetMemberAttribute( Person, member, __DataField__ )
 
 		-- Output :
 		-- GUID 	VARCHAR2(36)
