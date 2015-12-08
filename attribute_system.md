@@ -1,5 +1,25 @@
 Here is a full list of the system attributes :
 
+`__Abstract__`
+====
+
+Mark the class as abstract class, can't be used to create objects.
+
+* Target : class
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Abstract__ ()`
+* Example : 
+
+		import "System"
+
+		__Abstract__()
+		class "A" {}
+
+		-- Error : The class is abstract, can't be used to create objects.
+		o = A()
+
+
 `__Arguments__`
 ====
 
@@ -10,10 +30,6 @@ See the detail in [[Overload system |overload]].
 ====
 
 The root attribute class, you shouldn't not use it.
-
-* Target : all
-* Inherited : false
-* Allow Multiple : false
 
 
 `__AttributeUsage__`
@@ -51,6 +67,37 @@ Specifies the usage for attribute classes.
 		class "__Default__" (function(_ENV)
 			inherit "__Attribute__"
 		end)
+
+`__Cache__`
+====
+
+Mark the class so its objects will cache any methods they accessed, mark the method so the objects will cache the method when they are created, if using on an interface, all object methods defined in it would be marked with `__Cache__` attribute .
+
+* Target : class, interface, method
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Cache__( )` 
+* Example :
+
+		import "System"
+
+		-- Example
+		__Cache__()
+		class "A" {}
+
+		function A:Test()
+		end
+
+		o = A()
+
+		-- nil
+		print(rawget(o, "Test"))
+
+		o:Test()
+
+		-- function: 0x00043f70
+		print(rawget(o, "Test"))
+
 
 
 `__Delegate__`
@@ -146,6 +193,27 @@ Mark the enum type as flags type. So, the enum value can be combined with '+'.
 		print(Reflector.ValidateFlags(E.A, 8))
 
 
+｀__InitTable__｀
+====
+
+Used to mark the class can use init table like: obj = cls(...) { Age = 123 }. You must diff this from the init-table mechanism. The attribute only give the class a defined `__call` meta-method, so the object can receive a table of it's property settings.
+
+* Target : class
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__InitTable__()`
+* Example :
+
+		import "System"
+
+		__InitTable__() class "A" {
+			Name = String,
+			Age = Number
+		}
+
+		o = A() { Name = "Ann", Age = 123 }
+
+
 `__NameSpace__`
 ====
 
@@ -189,6 +257,14 @@ Mark the feature to be sealed, and can't be re-defined again
 		class "A"
 
 
+
+`__StructType__` & `__StructOrder__`
+====
+
+See [[PLoop Syntax|ploop_syntax]]
+
+
+
 `__Unique__`
 ====
 
@@ -207,4 +283,3 @@ Only one unique object can be created of the marked class. Normally used on the 
 
 		-- true
 		print(A() == A())
-
