@@ -193,7 +193,7 @@ Mark the enum type as flags type. So, the enum value can be combined with '+'.
 		print(Reflector.ValidateFlags(E.A, 8))
 
 
-｀__InitTable__｀
+`__InitTable__`
 ====
 
 Used to mark the class can use init table like: obj = cls(...) { Age = 123 }. You must diff this from the init-table mechanism. The attribute only give the class a defined `__call` meta-method, so the object can receive a table of it's property settings.
