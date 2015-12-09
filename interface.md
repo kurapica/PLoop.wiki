@@ -313,3 +313,22 @@ So, when a **HealthText** object is created, it will be stored into the **_IFHea
 	IFHealth._SetValue(10000)
 
 The text of the **HealthText** object would be refreshed to the new value.
+
+
+require
+====
+
+In some condition, the interface may require the object that extended it meet some requirement. Using the **require** keyword in the interface's definition, will force the interface|class must be extend|inherit from another interface|class. 
+
+		class "Person" { Name = System.String }
+
+		interface "IPerson" (function (_ENV)
+			require "Person" -- so we know the object must have the Name property
+
+			function Greet(self)
+				print("Hi, I'm " .. self.Name)
+			end
+		end)
+
+		-- Usage: extend (IPerson) : B should be sub-class of Person.
+		class "B" { IPerson }
