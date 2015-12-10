@@ -21,7 +21,7 @@ Class, Interface, Struct, Enum
 
 The parameters:
 
-* target - the class
+* target - the class|interface|struct|enum
 * targetType - System.AttributeTargets.Class|System.AttributeTargets.Interface|System.AttributeTargets.Struct|System.AttributeTargets.Enum
 * owner - nil
 * name - nil
@@ -42,8 +42,8 @@ The method's return value is useless. Normally you can register the target to so
 
 		__Super__.Super = Class
 
-		function __Super__:ApplyAttribute(cls, targetType)
-			class ( cls ) { self.Super }
+		function __Super__:ApplyAttribute(target, targetType)
+			class ( target ) { self.Super }
 		end
 
 		-- Test
@@ -54,3 +54,16 @@ The method's return value is useless. Normally you can register the target to so
 		__Super__{ Super = A }
 		class "C" { B }
 
+
+
+Method, Constructor
+====
+
+The parameters:
+
+* target - the method|constructor function
+* targetType - System.AttributeTargets.Method|System.AttributeTargets.Constructor
+* owner - the class|interface|struct that own the target
+* name - the method's name|"Constructor"
+
+The 
