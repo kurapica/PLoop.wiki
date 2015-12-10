@@ -163,7 +163,7 @@ Used to set a default value for features like custom struct, enum, struct member
 
 			import "System"
 
-			class "A"
+			class "A" {}
 
 			__Default__ "Anonymous"
 			A.Name = String
@@ -287,6 +287,43 @@ Mark the enum type as flags type. So, the enum value can be combined with '+'.
 		print(Reflector.ValidateFlags(E.A, 8))
 
 
+`__Getter__`
+====
+
+Used to set the get mode of the property. 
+
+* Target : property
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Getter__( mode )` or `__Getter__ { Getter = mode }`
+* Getter mode's value is a flag enum :
+
+	namespace "System"
+
+	__Default__( "Origin" )
+	__Flags__()
+	enum "Getter" {
+		Origin = 0,    -- default get value
+		"Clone",       -- clone when get value
+		"DeepClone",   -- deep clone when get value
+	}
+
+* Example :
+
+		import "System"
+
+		class "A" {}
+
+		-- Clone the set value and keep it as weak
+		__Getter__( Getter.Clone )
+		A.Info = Table
+
+		local o = A{ Info = {} }
+
+		-- table: 0x0066c250	table: 0x0066c2b0
+		print(o.Info, o.Info)
+
+
 `__Handler__`
 ====
 
@@ -328,6 +365,30 @@ Used to mark the class can use init table like: obj = cls(...) { Age = 123 }. Yo
 		}
 
 		o = A() { Name = "Ann", Age = 123 }
+
+
+`__Local__`
+====
+
+Used to mark the features like class, struct, interface, enum and method as local. You can make local features since the environment has a namespace settings.
+
+* Target : class, interface, enum, struct, method
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Local__()`
+* Example :
+
+		import "System"
+
+		namespace "Test"
+
+		__Local__()
+		class "A" {}
+
+		class "B" {}
+
+		-- A	Test.B
+		print(A, B)
 
 
 `__NameSpace__`
@@ -446,6 +507,74 @@ Mark the feature to be sealed, and can't be re-defined again
 `__Setter__`
 ====
 
+Used to set the assign mode of the property. 
+
+* Target : property
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Setter__( mode )` or `__Setter__ { Setter = mode }`
+* Assign mode's value is a flag enum :
+
+	namespace "System"
+
+	__Default__( "Assign" )
+	__Flags__()
+	enum "Setter" {
+		Assign = 0,     -- set directly, default for property
+		"Clone",        -- Clone struct or object of System.ICloneable
+		"DeepClone",    -- Deep clone struct
+		"Retain",       -- Dispose old object
+		"Weak",         -- Weak value
+	}
+
+* Example :
+
+		import "System"
+
+		class "A" {}
+
+		-- Clone the set value and keep it as weak
+		__Setter__( Setter.DeepClone + Setter.Weak )
+		A.Info = Table
+
+		local info = {}
+
+		local o = A()
+
+		o.Info = info
+
+		-- table: 0x00568b38	false
+		print( o.Info, o.Info == info )
+
+		collectgarbage()
+
+		-- nil
+		print(o.Info)
+
+
+`__Static__`
+
+====
+
+Used to mark the property or method as static. 
+
+* Target : property, method
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Static__( )`
+* Example :
+
+		import "System"
+
+		class "A" {}
+
+		__Static__()
+		A.Count = Number
+
+		A.Count = A.Count + 100
+
+		-- 100
+		print(A.Count)
 
 
 
