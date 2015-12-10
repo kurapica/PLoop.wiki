@@ -99,6 +99,78 @@ Mark the class so its objects will cache any methods they accessed, mark the met
 		print(rawget(o, "Test"))
 
 
+`__Default__`
+====
+
+Used to set a default value for features like custom struct, enum, struct member, property.
+
+* Target : struct, enum, member, property
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Default__ ( value )`
+* Example :
+	* Set the default value for custom struct.
+
+			import "System"
+
+			__Default__ ( 1 )
+			struct "NatureNumber" {
+				function (value)
+					assert(type(value) == "number", "%s must be number.")
+					assert(value > 0, "%s must be greater than 0.")
+					assert(math.floor(value) == value, "%s must integer.")
+				end
+			}
+
+			class "A" { Age = NatureNumber }
+
+			-- 1
+			print( A().Age )
+
+	* Set the default value for enum.
+
+			import "System"
+
+			__Default__ ( "male" )
+			enum "Gender" {
+				"male",
+				"female",
+			}
+
+			class "A" { Gender = Gender }
+
+			-- male
+			print( A().Gender )
+
+	* Set the default value for the member struct's member.
+
+			import "System"
+
+			struct "Pos" (function (_ENV)
+				__Default__ ( 0 )
+				x = Number
+
+				__Default__ ( 0 )
+				y = Number
+			end)
+
+			o = Pos()
+
+			-- 0-0
+			print(o.x .. "-" .. o.y)
+
+	* Set the default value or default value factory for the property.
+
+			import "System"
+
+			class "A"
+
+			__Default__ "Anonymous"
+			A.Name = String
+
+			-- Anonymous
+			print( A().Name )
+
 
 `__Delegate__`
 ====
@@ -128,6 +200,28 @@ Wrap the method/event call in a delegate function.
 
 		print("go on")
 
+
+`__Event__`
+====
+
+Used to bind an event to the property.
+
+* Target : property
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Event__( event )`
+* Example :
+
+		import "System"
+
+		class "A" {}
+
+		__Event__ "OnPropertyChanged" 
+		A.Name = String
+
+		-- Equals to
+
+		A.Name = { Type = String, Event = "OnPropertyChanged"}
 
 
 `__Final__`
@@ -193,6 +287,28 @@ Mark the enum type as flags type. So, the enum value can be combined with '+'.
 		print(Reflector.ValidateFlags(E.A, 8))
 
 
+`__Handler__`
+====
+
+Used to bind an handler(method name or function) to the property.
+
+* Target : property
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Handler__( 'method name' )` or `__Handler__( fund )`
+* Example :
+		import "System"
+
+		class "A" {}
+
+		__Handler__( print )
+		A.Name = String
+
+		-- Equals to
+
+		A.Name = { Type = String, Handler = print}
+
+
 `__InitTable__`
 ====
 
@@ -237,6 +353,76 @@ Used to set the namespace to the target directly without changing the namespace 
 		print(B)
 
 
+`__Optional__`
+====
+
+Whether the method or property is optional to be override.
+
+* Target : property, method
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Optional__()`
+
+Mark the properties and methods of the interface be optional, will do nothing when define classes that extend it. Only used with System.Reflector.IsOptionalMethod | System.Reflector.IsOptionalProperty to generate some information about the interface.
+
+See more in [[Reflector system|reflector]].
+
+
+`__Require__`
+====
+
+Whether the method or property is required to be override, or a member of a struct is required, or set the required class|interface for an interface.
+
+* Target : property, method, member, interface
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Require__()` or `__Require__( interface )`
+* Example:
+	* The `__Require__` attribute can be used on interface's property or method, so the class that extend it or it's child-interface must have definition of those features.
+
+			import "System"
+
+			-- Interface
+			interface "IA" {}
+
+			__Require__()
+			IA.Name = {}
+
+			__Require__()
+			IA.Greet = function() end
+
+			-- Error : A lack declaration of :
+			--         IA - [Method]Greet [Property]Name
+			class "A" { IA }
+
+
+	* When used on a struct's member, the data must have the the member value to pass the struct's validation.
+
+			import "System"
+
+			struct "A" (function (_ENV)
+				__Require__()
+				Name = String
+				Age = Number
+			end)
+
+			-- Error : Usage : A(Name, Age) - Name can't be nil.
+			o = A()
+
+
+	* When used on an interface, equals to use **require** keyword in the interface's definition, but the **require** can use string name of the features stored in the environment, the `__Require__` must use a real class or interface, or full path to the class or interface.
+
+			import "System"
+
+			class "A" { Name = String }
+
+			__Require__( A )
+			interface "IA" { }
+
+			-- Error : Usage: extend (IA) : B should be sub-class of A.
+			class "B" { IA }
+
+
 `__Sealed__`
 ====
 
@@ -257,12 +443,46 @@ Mark the feature to be sealed, and can't be re-defined again
 		class "A"
 
 
+`__Setter__`
+====
+
+
+
 
 `__StructType__` & `__StructOrder__`
 ====
 
 See [[PLoop Syntax|ploop_syntax]]
 
+
+`__Synthesize__`
+====
+
+Used to generate property accessors automatically, `__Synthesize__` has a static property *NameCase*, it's value can be "Camel" (generate method like setName) or "Pascal" (generate method like SetName), default "Pascal".
+
+* Target : property
+* Inherited : false
+* Allow Multiple : false
+* Usage : `__Synthesize__()`
+* Example :
+
+		import "System"
+
+		class "A" {}
+
+		-- In one project, you only need to use it once.
+		__Synthesize__.NameCase = "Camel"
+
+		__Synthesize__()
+		A.Name = String
+
+		o = A()
+
+		-- setName and getName is generated for property Name
+		o:setName("Ann")
+
+		-- Ann
+		print(o.Name)
 
 
 `__Unique__`
