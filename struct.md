@@ -542,7 +542,7 @@ Here, we use an attribute `__Static__` to describe the method is a static method
 New member definition
 ====
 
-From r137, a new definition format for struct member is bring in.
+From r137, a new definition format for struct member is supported.
 
 
 		import "System"
