@@ -3,7 +3,7 @@ Overload
 
 Overload means we can define many methods with same name and different arguments, the system works for methods(class, struct and interface), constructors(class) and meta-methods(class).
 
-First Lua didn't support overload, and we can't get argument informations from a function. An attribute is bring in to solve the problem - `System.__Arguments__`.
+Lua didn't support overload, and we can't get argument informations from a lua function. An attribute is added to solve the problem - `System.__Arguments__`.
 
 Take an example :
 
@@ -68,34 +68,35 @@ We can see, the **Person** class has two properties, and **"one"** methods. The 
 
 So, `__Arguments__{ String, Number }` means the function only receive two arguments, first is string, and the second is a number.  And the `__Arguments__{  }` means the function will receive nothing. When call the object method, one definition that match the input arguments will be chosen , if not exist, an error would be raised to show the usages.
 
-Also we can give the **SetInfo** a function definition without `__Arguments__`, it'll be used when other definitions can't match the input arguments :
-
-	class "Person"
-		-- Default, receive any arguments that can't match the __Arguments__ settings
-		function SetInfo(self, ...)
-			local name, age
-
-			for i = 1, select('#', ...) do
-				local value = select(i, ...)
-
-				if type(value) == "string" then
-					name = name or value
-				elseif type(value) == "number" and value > 0 then
-					age = age or value
-				end
-			end
-
-			return SetInfo(self, name or "Anonymous", age or 0)
-		end
-	endclass "Person"
-
-	-- Output : [Person]Anonymous (0)
-	o:SetInfo()
-
-	-- Output : [Person]King (14)
-	o:SetInfo(true, {}, -23, 14, o, "King")
-
 Normally, it's not encouraged to use the override system in lua coding. You can check the arguments in function definition by yourself. Only If your method won't be called frequently, you can use the overload system to avoid validation coding.
+
+_WARNING_ : Don't use overload method and normal method with same name in one class|interface|struct, it'll overwrite the previous one. If you want receive all, you can define method with `__Arguments__{ Argument( System.Any, true, nil, nil, true) }`. But when your class's overload methods don't match the arguments, the overload system would try to use the same name methods that defined in it's super class or extended interfaces.
+
+
+		import "System"
+
+		class "A" { }
+
+		__Arguments__{ String }
+		function A:SetInfo(name)
+			print("Set Name ", name)
+		end
+
+		class "B" { A }
+
+		__Arguments__{ Number }
+		function A:SetInfo(age)
+			print("Set Age ", age)
+		end
+
+		o = B()
+
+		-- Set Name 	Ann
+		o:SetInfo("Ann")
+
+		-- Set Age 	12
+		o:SetInfo(12)
+
 
 
 Init Table & Class Constructor
@@ -134,9 +135,9 @@ So, here is an example :
 		end
 
 		__Arguments__{ }
-	    function PersonWithInit(self)
-	    	self.OnPropChanged = self.OnPropChanged + OnPropChanged
-	    end
+		function PersonWithInit(self)
+			self.OnPropChanged = self.OnPropChanged + OnPropChanged
+		end
 	endclass "PersonWithInit"
 
 	-- Output : Nothing
@@ -153,7 +154,7 @@ So, here is an example :
 	-- Output : [Age] 23 -> 24
 	Ann.Age = Ann.Age + 1
 
-If you want call other constructor in one constructor, you should use **This** to call the class's other constructor, or using **Super** to call the super class's constructor, just make sure you won't step into a endless loop. 
+If you want call other constructor in one constructor, you should use **This** to call the class's other constructor, or using **Super** to call the super class's constructor, just make sure you won't step into an endless loop. 
 
 
 __Arguments__ & Argument
