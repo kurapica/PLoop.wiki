@@ -99,7 +99,7 @@ Those class, enum, struct and interface features are all re-definable if they ar
 Redefine features by using assignment
 ====
 
-You also can be re-define types by simple assignment.
+You also can redefine types by simple assignment.
 
  		class "ClsB" {}
 
@@ -172,3 +172,5 @@ We give the Person class an override method - Greet :
 
 	-- Hi Jane, my name's Ann.
 	per:Greet( "Jane" )
+
+The overload system can be used with the assignment.
