@@ -81,7 +81,7 @@ There are few disadvantages :
 * In Lua 5.2, the environment is controlled by `_ENV`, if there is no debug lib, `getfenv` and `setfenv` can't be created, the normal syntax can't be used.
 * In some custom lua environment, there are no `getfenv` and `setfenv`, the normal syntax also can't be used.
 
-So, the PLoop also provide other definition syntax.
+So, PLoop also provides other definition syntax.
 
 
 Function As Definition
@@ -223,13 +223,23 @@ struct
 
 There are three type of struct : 
 
-* Member struct, the field with type settings like `System.Number` will be treated as struct member if the key is a string, the function whose key is number or the name of the struct will be used as the struct's validator, any other functions with string key will be used as struct's method.
+* Member struct, the field with type settings like `System.Number` or table will be treated as struct member if the key is a string, the function whose key is number or the name of the struct will be used as the struct's validator, any other functions with string key will be used as struct's method.
 	Since there is no means to give order for struct members, an attribute `System.__StructOrder__` can be used to give order for those members, so the system can know MinMax(1, 3) means { min = 1, max = 3 }.
 
 		__StructOrder__ "min" "max"
 		struct "MinMax" {
 			min = System.Number,
 			max = System.Number,
+
+			function (self)
+				assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+			end,
+		}
+
+		__StructOrder__ "min" "max"
+		struct "MinMax" {
+			min = { Type = System.Number, Require = true },
+			max = { Type = System.Number, Require = true },
 
 			function (self)
 				assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
@@ -278,7 +288,7 @@ Interface & class
 It's almost the same about the interface and class's table definition.
 
 * If the key is number :
-	* If the value is class, the class would be used as the super class(only for class).
+	* If the value is class, it would be the super class for target class or required class for interface.
 	* If the value is interface, the interface is extended by the class/interface.
 	* If the value is string, the value will be treated as the class/interface's event name.
 	* If the value is function, the function will be used as the class's constructor or the interface's initializer.
