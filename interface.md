@@ -318,7 +318,7 @@ The text of the **HealthText** object would be refreshed to the new value.
 require
 ====
 
-In some condition, the interface may require the object that extended it meet some requirement. Using the **require** keyword in the interface's definition, will force the interface|class must be extend|inherit from another interface|class. 
+In some condition, the interface may require the class that extended it must be child-class of a class, so the interface will know what the basic features the object may have. By using the **require** keyword in the interface's definition:
 
 		class "Person" { Name = System.String }
 
