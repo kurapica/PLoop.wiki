@@ -537,3 +537,29 @@ We also can define static method for the struct, those methods can only be acces
 Here, we use an attribute `__Static__` to describe the method is a static method of the struct. We'll see how the attribute can be used in class & interface.
 
 **Attributes** are classes, `__Static__()` is used to create an object before the method definition, this'll mark the method is a static one.
+
+
+New member definition
+====
+
+From r137, a new definition format for struct member is bring in.
+
+
+		import "System"
+
+		struct "Person"
+			member "Name" { Type = String, Require = true }
+			member "Age" { Type = Number, Default = 1 }
+		endstruct "Person"
+
+		o = Person("Ann")
+
+		-- 1
+		print(o.Age)
+
+		-- Error : Usage : Person(Name, Age) - Name can't be nil.
+		o = Person()
+
+Using *member* to start the member definition, in the information table, _Type_ means the value's type, _Require_ means whether the member is required and can't be nil, _Default_ means it's default value.
+
+If using _Require_ and _Default_ together, the _Default_ would be ignored. You can also use _type_, _require_, _default_ for it, case ignored.
