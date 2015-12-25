@@ -246,6 +246,20 @@ There are three type of struct :
 			end,
 		}
 
+	From r139 version, a new format is added to reduce the usage or `__StructOrder__` :
+
+		struct "MinMax" {
+			{ Name = "min", Type = System.Number, Require = true },
+			{ Name = "max", Type = System.Number, Require = true },
+
+			function (self)
+				assert(self.min <= self.max, "%s.min can't be greater than %s.max.")
+			end,
+		}
+
+	So the system now know the member's orders, things like *Name*, *Type*, *Require* and *Default* in the member info-table are case ignored.
+
+
 * Custom struct, custom struct means data that not tables, so it only need a validator definition and maybe a default value, don't give it a member type setting, that would change it's type to member struct. So, in the example, we define a struct ColorValue with default value 1 and a validator.
 
 		-- Custom struct
