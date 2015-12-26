@@ -432,12 +432,12 @@ See more in [[Reflector system|reflector]].
 `__Require__`
 ====
 
-Whether the method or property is required to be override, or a member of a struct is required, or set the required class|interface for an interface.
+Whether the method or property is required to be override, or a member of a struct is required, or set the required class for an interface.
 
 * Target : property, method, member, interface
 * Inherited : false
 * Allow Multiple : false
-* Usage : `__Require__()` or `__Require__( interface )`
+* Usage : `__Require__()` or `__Require__( class )`
 * Example:
 	* The `__Require__` attribute can be used on interface's property or method, so the class that extend it or it's child-interface must have definition of those features.
 
