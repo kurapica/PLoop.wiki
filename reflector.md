@@ -9,7 +9,7 @@ BeginDefinition(unknown)
 Begin the definition of target namespace, stop cache refresh
 
 _Param_:
-	* unknown :  
+* unknown :  
 
 _Return_:
 
@@ -19,8 +19,8 @@ BlockEvent(object, unknown)
 Block event for object
 
 _Param_:
-	* object :  
-	* unknown :  
+* object :  
+* unknown :  
 
 _Return_:
 
@@ -35,11 +35,11 @@ Clone(obj, [deep])
 Clone the object if possible
 
 _Param_:
-	* obj :  
-	* deep :  (boolean)(optional)
+* obj :  
+* deep :  (boolean)(optional)
 
 _Return_:
-	*  (object)
+*  (object)
 
 EndDefinition(unknown)
 ----
@@ -47,7 +47,7 @@ EndDefinition(unknown)
 End the definition of target namespace, refresh the cache
 
 _Param_:
-	* unknown :  
+* unknown :  
 
 _Return_:
 
@@ -57,9 +57,9 @@ FireObjectEvent(object, event, unknown)
 Fire an object's event, to trigger the object's event handlers
 
 _Param_:
-	* object :  
-	* event :  
-	* unknown :  
+* object :  
+* event :  
+* unknown :  
 
 _Return_:
 
@@ -69,11 +69,11 @@ GetAllEvents(unknown, [result])
 Get all the events of the class
 
 _Param_:
-	* unknown :  
-	* result :  (optional)
+* unknown :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -86,11 +86,11 @@ GetAllExtendInterfaces(object, [result])
 Get all the extend interfaces of the class|interface
 
 _Param_:
-	* object :  
-	* result :  (optional)
+* object :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -103,11 +103,11 @@ GetAllMethods(object, [result])
 Get all the methods of the class|interface
 
 _Param_:
-	* object :  
-	* result :  (optional)
+* object :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -120,11 +120,11 @@ GetAllProperties(object, [result])
 Get all the properties of the class|interface
 
 _Param_:
-	* object :  
-	* result :  (optional)
+* object :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -137,11 +137,11 @@ GetCurrentNameSpace([env, rawOnly])
 Get the namespace used by the environment
 
 _Param_:
-	* env :  (table)(optional)
-	* rawOnly :  (boolean)(optional)
+* env :  (table)(optional)
+* rawOnly :  (boolean)(optional)
 
 _Return_:
-	*  (namespace)
+*  (namespace)
 
 GetDefaultValue(ns, [part])
 ----
@@ -149,11 +149,11 @@ GetDefaultValue(ns, [part])
 Get the default value of the target['s part]
 
 _Param_:
-	* ns :  
-	* part :  (optional)
+* ns :  
+* part :  (optional)
 
 _Return_:
-	*  (object)
+*  (object)
 
 GetDocument(owner, [name, targetType])
 ----
@@ -161,12 +161,12 @@ GetDocument(owner, [name, targetType])
 Get the document
 
 _Param_:
-	* owner :  
-	* name :  (optional)
-	* targetType :  (System.AttributeTargets)(optional)
+* owner :  
+* name :  (optional)
+* targetType :  (System.AttributeTargets)(optional)
 
 _Return_:
-	*  (string)
+*  (string)
 
 GetEnums(enum, [result])
 ----
@@ -174,11 +174,11 @@ GetEnums(enum, [result])
 Get the enumeration keys of the enum
 
 _Param_:
-	* enum :  (enum)
-	* result :  (optional)
+* enum :  (enum)
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -191,11 +191,11 @@ GetEvents(unknown, [result])
 Get the events of the class|interface
 
 _Param_:
-	* unknown :  
-	* result :  (optional)
+* unknown :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -208,11 +208,11 @@ GetExtendInterfaces(object, [result])
 Get the extend interfaces of the class|interface
 
 _Param_:
-	* object :  
-	* result :  (optional)
+* object :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -225,11 +225,11 @@ GetMethods(object, [result])
 Get the methods of the class|interface
 
 _Param_:
-	* object :  
-	* result :  (optional)
+* object :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -242,10 +242,10 @@ GetNameSpaceForName(name)
 Get the namespace by the name
 
 _Param_:
-	* name :  (string)
+* name :  (string)
 
 _Return_:
-	*  (namespace)
+*  (namespace)
 
 _Usage_:
 
@@ -258,10 +258,10 @@ GetNameSpaceFullName(namespace)
 Get the full name of the namespace
 
 _Param_:
-	* namespace :  
+* namespace :  
 
 _Return_:
-	*  (string)
+*  (string)
 
 _Usage_:
 
@@ -274,10 +274,10 @@ GetNameSpaceName(namespace)
 Get the name of the namespace
 
 _Param_:
-	* namespace :  
+* namespace :  
 
 _Return_:
-	*  (string)
+*  (string)
 
 _Usage_:
 
@@ -290,10 +290,10 @@ GetNameSpaceType(name)
 Get the type of the namespace
 
 _Param_:
-	* name :  (namespace|string)
+* name :  (namespace|string)
 
 _Return_:
-	*  (string)
+*  (string)
 
 _Usage_:
 
@@ -306,10 +306,10 @@ GetObjectClass(object)
 Get the class type of the object
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (class)
+*  (class)
 
 _Usage_:
 
@@ -322,11 +322,11 @@ GetProperties(object, [result])
 Get the properties of the class|interface
 
 _Param_:
-	* object :  
-	* result :  (optional)
+* object :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -339,11 +339,11 @@ GetPropertyType(owner, name)
 Get the property type of the property
 
 _Param_:
-	* owner :  (class|interface)
-	* name :  (string)
+* owner :  (class|interface)
+* name :  (string)
 
 _Return_:
-	*  (System.Type)
+*  (System.Type)
 
 _Usage_:
 
@@ -356,10 +356,10 @@ GetStructArrayElement(struct)
 Get the array element types of the struct
 
 _Param_:
-	* struct :  (struct)
+* struct :  (struct)
 
 _Return_:
-	*  (System.Type)
+*  (System.Type)
 
 GetStructMember(struct, member)
 ----
@@ -367,13 +367,13 @@ GetStructMember(struct, member)
 Get the member's type of the struct
 
 _Param_:
-	* struct :  (struct)
-	* member :  (string)
+* struct :  (struct)
+* member :  (string)
 
 _Return_:
-	*  (System.Type)
-	*  (System.Any)
-	*  (System.Boolean)
+*  (System.Type)
+*  (System.Any)
+*  (System.Boolean)
 
 _Usage_:
 
@@ -386,11 +386,11 @@ GetStructMembers(struct, [result])
 Get the parts of the struct type
 
 _Param_:
-	* struct :  (struct)
-	* result :  (optional)
+* struct :  (struct)
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -403,10 +403,10 @@ GetStructType(struct)
 Get the type of the struct type
 
 _Param_:
-	* struct :  (struct)
+* struct :  (struct)
 
 _Return_:
-	*  (string)
+*  (string)
 
 GetSubNamespace(namespace, [result])
 ----
@@ -414,11 +414,11 @@ GetSubNamespace(namespace, [result])
 Get the sub namespace of the namespace
 
 _Param_:
-	* namespace :  
-	* result :  (optional)
+* namespace :  
+* result :  (optional)
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -431,10 +431,10 @@ GetSuperClass(class)
 Get the superclass of the class
 
 _Param_:
-	* class :  
+* class :  
 
 _Return_:
-	*  (class)
+*  (class)
 
 _Usage_:
 
@@ -447,11 +447,11 @@ GetValidatedValue(oType, value)
 Get validated value for the type
 
 _Param_:
-	* oType :  
-	* value :  
+* oType :  
+* value :  
 
 _Return_:
-	*  
+*  
 
 HasEvent(owner, event)
 ----
@@ -459,11 +459,11 @@ HasEvent(owner, event)
 Check if the class|interface has that event
 
 _Param_:
-	* owner :  (class|interface)
-	* event :  (string)
+* owner :  (class|interface)
+* event :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -476,11 +476,11 @@ HasProperty(owner, name)
 whether the property is existed
 
 _Param_:
-	* owner :  (class|interface)
-	* name :  (string)
+* owner :  (class|interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -493,11 +493,11 @@ HasStructMember(struct, member)
 Whether the struct has the query member
 
 _Param_:
-	* struct :  (struct)
-	* member :  (string)
+* struct :  (struct)
+* member :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsAbstractClass(class)
 ----
@@ -505,10 +505,10 @@ IsAbstractClass(class)
 Whether the class is an abstract class
 
 _Param_:
-	* class :  (class)
+* class :  (class)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsAutoCache(object, [name])
 ----
@@ -516,11 +516,11 @@ IsAutoCache(object, [name])
 Whether the class|interface|method is auto-cached
 
 _Param_:
-	* object :  
-	* name :  (string)(optional)
+* object :  
+* name :  (string)(optional)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -533,10 +533,10 @@ IsCallable(obj)
 Whether the object is callable(function or table with __call meta-method)
 
 _Param_:
-	* obj :  
+* obj :  
 
 _Return_:
-	*  
+*  
 
 IsClass(object)
 ----
@@ -544,10 +544,10 @@ IsClass(object)
 Check if the namespace is a class
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -560,10 +560,10 @@ IsEnum(object)
 Check if the namespace is an enum
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -576,11 +576,11 @@ IsEqual(obj1, obj2)
 Whether the two objects are objects with same settings
 
 _Param_:
-	* obj1 :  
-	* obj2 :  
+* obj1 :  
+* obj2 :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsEventBlocked(object, event)
 ----
@@ -588,11 +588,11 @@ IsEventBlocked(object, event)
 Whether the event is blocked for object
 
 _Param_:
-	* object :  
-	* event :  
+* object :  
+* event :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -605,11 +605,11 @@ IsExtendedInterface(object, interface)
 Check if the class|interface is extended from the interface
 
 _Param_:
-	* object :  (interface|class)
-	* interface :  (interface)
+* object :  (interface|class)
+* interface :  (interface)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -622,11 +622,11 @@ IsFinal(object, [name])
 Check if the class|interface is final
 
 _Param_:
-	* object :  
-	* name :  (optional)
+* object :  
+* name :  (optional)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -639,10 +639,10 @@ IsFlagsEnum(object)
 Whether the enum is flags or not
 
 _Param_:
-	* object :  (enum)
+* object :  (enum)
 
 _Return_:
-	* boolean :  
+* boolean :  
 
 _Usage_:
 
@@ -655,10 +655,10 @@ IsInterface(object)
 Check if the namespace is an interface
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -671,10 +671,10 @@ IsNameSpace(object)
 Check if the object is a NameSpace
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -687,11 +687,11 @@ IsOptionalMethod(owner, name)
 Whether the method is optional to be overwrited
 
 _Param_:
-	* owner :  (interface)
-	* name :  (string)
+* owner :  (interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsOptionalProperty(owner, name)
 ----
@@ -699,11 +699,11 @@ IsOptionalProperty(owner, name)
 Whether the property is optional to be overwrited
 
 _Param_:
-	* owner :  (interface)
-	* name :  (string)
+* owner :  (interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsPropertyReadable(owner, name)
 ----
@@ -711,11 +711,11 @@ IsPropertyReadable(owner, name)
 whether the property is readable
 
 _Param_:
-	* owner :  (class|interface)
-	* name :  (string)
+* owner :  (class|interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -728,11 +728,11 @@ IsPropertyWritable(owner, name)
 whether the property is writable
 
 _Param_:
-	* owner :  (class|interface)
-	* name :  (string)
+* owner :  (class|interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -745,11 +745,11 @@ IsRequiredMember(struct, member)
 Whether the member of the struct is required.
 
 _Param_:
-	* struct :  (struct)
-	* member :  (string)
+* struct :  (struct)
+* member :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsRequiredMethod(owner, name)
 ----
@@ -757,11 +757,11 @@ IsRequiredMethod(owner, name)
 Whether the method is required to be overwrited
 
 _Param_:
-	* owner :  (interface)
-	* name :  (string)
+* owner :  (interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsRequiredProperty(owner, name)
 ----
@@ -769,11 +769,11 @@ IsRequiredProperty(owner, name)
 Whether the property is required to be overwrited
 
 _Param_:
-	* owner :  (interface)
-	* name :  (string)
+* owner :  (interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsSealed(object)
 ----
@@ -781,10 +781,10 @@ IsSealed(object)
 Check if the feature is sealed, can't be re-defined
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -797,11 +797,11 @@ IsStaticMethod(owner, name)
 Whether the method is static
 
 _Param_:
-	* owner :  (interface)
-	* name :  (string)
+* owner :  (interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsStaticProperty(owner, name)
 ----
@@ -809,11 +809,11 @@ IsStaticProperty(owner, name)
 Whether the property is static
 
 _Param_:
-	* owner :  (interface)
-	* name :  (string)
+* owner :  (interface)
+* name :  (string)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 IsStruct(object)
 ----
@@ -821,10 +821,10 @@ IsStruct(object)
 Check if the namespace is a struct
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -837,11 +837,11 @@ IsSuperClass(class, superclass)
 Check if this class is inherited from the target class
 
 _Param_:
-	* class :  (class)
-	* superclass :  (class)
+* class :  (class)
+* superclass :  (class)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -854,10 +854,10 @@ IsUniqueClass(object)
 Check if the class is unique, can only have one object
 
 _Param_:
-	* object :  
+* object :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -870,11 +870,11 @@ ObjectIsClass(object, class)
 Check if this object is an instance of the class
 
 _Param_:
-	* object :  
-	* class :  
+* object :  
+* class :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -887,11 +887,11 @@ ObjectIsInterface(object, interface)
 Check if this object is an instance of the interface
 
 _Param_:
-	* object :  
-	* interface :  
+* object :  
+* interface :  
 
 _Return_:
-	*  (boolean)
+*  (boolean)
 
 _Usage_:
 
@@ -904,8 +904,8 @@ SetCurrentNameSpace(ns, [env])
 set the namespace used by the environment
 
 _Param_:
-	* ns :  (namespace|string|nil)
-	* env :  (table)(optional)
+* ns :  (namespace|string|nil)
+* env :  (table)(optional)
 
 _Return_:
 
@@ -915,11 +915,11 @@ ThreadCall(func, unknown)
 Call the function in a thread from the thread pool of the system
 
 _Param_:
-	* func :  
-	* unknown :  
+* func :  
+* unknown :  
 
 _Return_:
-	*  
+*  
 
 UnBlockEvent(object, unknown)
 ----
@@ -927,8 +927,8 @@ UnBlockEvent(object, unknown)
 Un-Block event for object
 
 _Param_:
-	* object :  
-	* unknown :  
+* object :  
+* unknown :  
 
 _Return_:
 
@@ -943,14 +943,14 @@ Validate(oType, value, name, prefix, stacklevel)
 Validating the value to the given type.
 
 _Param_:
-	* oType :  
-	* value :  
-	* name :  
-	* prefix :  
-	* stacklevel :  
+* oType :  
+* value :  
+* name :  
+* prefix :  
+* stacklevel :  
 
 _Return_:
-	*  
+*  
 
 _Usage_:
 
@@ -963,8 +963,10 @@ ValidateFlags(checkValue, targetValue)
 Whether the value is contains on the target value
 
 _Param_:
-	* checkValue :  (number)
-	* targetValue :  (number)
+* checkValue :  (number)
+* targetValue :  (number)
 
 _Return_:
-	*  (boolean)
+*  (boolean)
+
+[Finished in 0.1s]
