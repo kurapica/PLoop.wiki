@@ -246,7 +246,7 @@ There are three type of struct :
 			end,
 		}
 
-	From r139 version, a new format is added to reduce the usage or `__StructOrder__` :
+	From r139 version, a new format is added to remove the usage or `__StructOrder__` :
 
 		struct "MinMax" {
 			{ Name = "min", Type = System.Number, Require = true },
