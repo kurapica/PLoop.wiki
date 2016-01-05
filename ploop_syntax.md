@@ -299,7 +299,7 @@ There are three type of struct :
 Interface & class
 ----
 
-It's almost the same about the interface and class's table definition.
+It's almost the same about the interface and class's table definition. Warning: For class, _Super_ and _This_ can't be used within the table definition.
 
 * If the key is number :
 	* If the value is class, it would be the super class for target class or required class for interface.
@@ -363,3 +363,4 @@ So, re-code the IFPerson & Student :
 			self.OnScoreChanged = self.OnScoreChanged + print
 		end
 	}
+
