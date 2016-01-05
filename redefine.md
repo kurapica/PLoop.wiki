@@ -133,7 +133,33 @@ Here is the rules :
  		-- Error : ClsC.Name is sealed, can't be overridden.
  		ClsC.Name = Number
 
-* For **struct**, only string key and function value can be accepted, if the key is the name of the struct, the function would be used as the validator, else if would be used as struct methods. You can use `System.__Static__` attribute to mark it as static method.
+* For **struct** :
+    * If the key is number or can be converted to number or the name of the struct and the value is a function, the value would be the struct's validator.
+    * If the key is number or can be converted to number, if the value is a type, the struct would be converted to a array struct and the element's type is set by the value, if the value is a table, the table would be used as member information if it contains _name_ field, any other value would be used as the custom struct's default value.
+    * If the key is string and can't be converted to number, if the value is function it would be used as the struct's methods(can use `System.__Static__` to mark it as static method), if the value is a table or type, it would be used as the member struct's memeber.
+
+        struct "Pos" {}
+        Pos.x = { Type = Number, Require = true }
+        Pos.y = { Type = Number, Require = true }
+        Pos.Pos = function(value)
+            value.r = math.sqrt(value.x ^ 2 + value.y ^2)
+        end
+
+        -- 5
+        print( Pos(3, 4).r )
+
+        -- false   Usage : Pos(x, y) - x can't be nil.
+        print( pcall ( Pos ))
+
+        struct "Length" {}
+        Length[1] = 0
+
+        struct "Record" {}
+        Record.Name = String
+        Record.Length = Length
+
+        -- 0
+        print(Record().Length)
 
 * For **interface** and **class**, only string key can be accepted :
     * If the string key is the class's static property, the system would try to assign it to the property.
