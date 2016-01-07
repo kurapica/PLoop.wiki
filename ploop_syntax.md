@@ -301,7 +301,7 @@ Interface & class
 
 It's almost the same about the interface and class's table definition. 
 
-Warning: For class, _Super_ and _This_ can't be used within the table definition, since the class is not defined when the table is created, we'll see how to do it in [[Redefine features|redefine]].
+Tips: if _setfenv_ can be used in the lua environment, the table would be defined in a type definition environment, so you can use things like _Super_ & _This_ for constructor, but this can't be done in lua environment without setfenv, so just avoid to use _Super_ & _This_ in the table definition, we'll see how to do it in the [[Redefine features|redefine]].
 
 * If the key is number :
 	* If the value is class, it would be the super class for target class or required class for interface.
