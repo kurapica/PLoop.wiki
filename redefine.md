@@ -201,3 +201,9 @@ We give the Person class an override method - Greet :
 	per:Greet( "Jane" )
 
 The overload system can be used with the assignment.
+
+
+Super & This
+====
+
+When define a class's constructor, you can use _Super_ and _This_ to call the super class or other constructor to do the jobs. But _Super and _This_ can only be used in the 
