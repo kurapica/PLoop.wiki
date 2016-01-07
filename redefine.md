@@ -206,4 +206,37 @@ The overload system can be used with the assignment.
 Super & This
 ====
 
-When define a class's constructor, you can use _Super_ and _This_ to call the super class or other constructor to do the jobs. But _Super and _This_ can only be used in the 
+When define a class's constructor, you can use _Super_ and _This_ to call the super class or other constructor to do the jobs. But _Super and _This_ can only be used in the class's definition environment, so when you define class with table and assignment, you can't use _Super_ and _This_.
+
+So if you have a class *A*, you can use *A.Super* and *A.This* to get it done :
+
+
+			import "System"
+
+			class "A" {}
+
+			function A:A(...)
+				print("[A]", ...)
+			end
+
+			class "B" { A }
+
+			__Arguments__{ String }
+			function B:B(name)
+				B.Super(self, "Name", name)
+			end
+
+			__Arguments__{ Number }
+			function B:B(age)
+				B.Super(self, "Age", age)
+			end
+
+			__Arguments__{ String, Number }
+			function B:B(name, age)
+				B.This(self, name)
+				B.This(self, age)
+			end
+
+			-- [A]	Name	Ann
+			-- [A]	Age	12
+			o = B("Ann", 12)
