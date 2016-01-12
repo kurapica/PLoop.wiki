@@ -71,9 +71,9 @@ Specifies the usage for attribute classes.
 `__Cache__`
 ====
 
-Mark the class so its objects will cache any methods they accessed, mark the method so the objects will cache the method when they are created, if using on an interface, all object methods defined in it would be marked with `__Cache__` attribute .
+Mark the class so its objects will cache any methods they accessed.
 
-* Target : class, interface, method
+* Target : class
 * Inherited : false
 * Allow Multiple : false
 * Usage : `__Cache__( )` 
