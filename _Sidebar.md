@@ -35,7 +35,7 @@
 			*[`__Unique__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__unique__)
 		* [[Custom Attribute Advance|attribute_advance]]
 	* [[Anonymous features|anonymous]]
-	*[[Serialization|serialization]]
+	* [[Serialization|serialization]]
 	* [[Reflector system|reflector]]
 	* [[Document|document]]
 * **Usable Features**
