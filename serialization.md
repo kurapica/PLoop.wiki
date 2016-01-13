@@ -238,14 +238,36 @@ The class also should have an overloaded constructor that only accept the Serial
 			end
 		end)
 
-		King = Person("King", 55)
+		__Serializable__()
+		class "Student"(function (_ENV)
+			inherit "Person"
 
-		data = Serialization.Serialize( StringFormatProvider(), King)
+			property "Score" { Type = Number }
 
-		-- {__PLoop_ObjectType="Test.Person",age=55,name="King"}
+			function Serialize(self, info)
+				info:SetValue("score", self.Score, Number)
+
+				-- Call the Super's Serialize
+				Super.Serialize(self, info)
+			end
+
+			__Arguments__{ SerializationInfo }
+			function Student(self, info)
+				Super(self, info)
+
+				self.Score = info:GetValue("score", Number)
+			end
+		end)
+
+		Ann = Student("Ann", 16)
+		Ann.Score = 81
+
+		data = Serialization.Serialize( StringFormatProvider(), Ann)
+
+		-- {__PLoop_ObjectType="Test.Student",name="Ann",age=16,score=81}
 		print(data)
 
 		p = Serialization.Deserialize( StringFormatProvider(), data)
 
-		-- Test.Person	King	55
-		print( getmetatable(p), p.Name, p.Age)
+		-- Test.Student	Ann	16	81
+		print( getmetatable(p), p.Name, p.Age, p.Score)
