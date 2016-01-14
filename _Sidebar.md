@@ -26,7 +26,6 @@
 			*[`__InitTable__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__initTable__)
 			*[`__Local__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__local__)
 			*[`__NameSpace__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__nameSpace__)
-			*[`__Optional__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__optional__)
 			*[`__Require__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__require__)
 			*[`__Sealed__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__sealed__)
 			*[`__Setter__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__setter__)
