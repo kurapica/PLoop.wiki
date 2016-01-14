@@ -414,25 +414,11 @@ Used to set the namespace to the target directly without changing the namespace 
 		print(B)
 
 
-`__Optional__`
-====
-
-Whether the method or property is optional to be override.
-
-* Target : property, method
-* Inherited : false
-* Allow Multiple : false
-* Usage : `__Optional__()`
-
-Mark the properties and methods of the interface be optional, will do nothing when define classes that extend it. Only used with System.Reflector.IsOptionalMethod | System.Reflector.IsOptionalProperty to generate some information about the interface.
-
-See more in [[Reflector system|reflector]].
-
 
 `__Require__`
 ====
 
-Whether the method or property is required to be override, or a member of a struct is required, or set the required class for an interface.
+Whether the method is required to be override or property type is required to match the interface's property , or a member of a struct is required, or set the required class for an interface.
 
 * Target : property, method, member, interface
 * Inherited : false
@@ -447,14 +433,16 @@ Whether the method or property is required to be override, or a member of a stru
 			interface "IA" {}
 
 			__Require__()
-			IA.Name = {}
+			IA.Name = String
 
 			__Require__()
 			IA.Greet = function() end
 
-			-- Error : A lack declaration of :
-			--         IA - [Method]Greet [Property]Name
+			-- Error : The A lack method declaration for [IA] Greet.
 			class "A" { IA }
+
+			-- Error : The B has wrong type property for [IA] Name(System.String).
+			class "B" { IA, Greet = print, Name = Number }
 
 
 	* When used on a struct's member, the data must have the the member value to pass the struct's validation.
