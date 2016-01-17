@@ -9,6 +9,9 @@
 	* [[PLoop Syntax|ploop_syntax]]
 	* [[Redefine features|redefine]]
 	* [[Overload system |overload]]
+	* [[Anonymous features|anonymous]]
+	* [[Simple class|simpleclass]]
+	* [[Anonymous class for interface|anonymous_interface]]
 	* [[Attribute system|attribute]]
 		* [[System Attribute|attribute_system]]
 			*[`__Abstract__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__abstract__)
@@ -33,7 +36,6 @@
 			*[`__Synthesize__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__synthesize__)
 			*[`__Unique__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__unique__)
 		* [[Custom Attribute Advance|attribute_advance]]
-	* [[Anonymous features|anonymous]]
 	* [[Serialization|serialization]]
 	* [[Reflector system|reflector]]
 	* [[Document|document]]
