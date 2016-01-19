@@ -40,7 +40,7 @@ Normally you can register the target to somewhere, or just do a part class|inter
 		-- The RunOnce is set to true, so we don't want to keep the attribute
 		-- in the target class.
 		__AttributeUsage__{AttributeTarget = AttributeTargets.Class, Inherited = false, RunOnce = true, BeforeDefinition = true }
-		class "__Super__" { __Attribute__,
+		class "__Super__" { IAttribute,
 			-- Property
 			Super = Class,
 		}
@@ -75,7 +75,7 @@ You can return a new function as the real method|constructor, the `__Arguments__
 
 		-- Define __SafeCall__
 		__AttributeUsage__{AttributeTarget = AttributeTargets.Method, Inherited = false, RunOnce = true }
-		class "__SafeCall__" { __Attribute__ }
+		class "__SafeCall__" { IAttribute }
 
 		local function safeCall(owner, name, func, ...)
 			local ok, msg = pcall(func, ...)
@@ -117,7 +117,7 @@ You can add or change the property's _type_, _default_, _event_, _handler_,_fiel
 
 		-- Define __NoType__, so when not in debug mode, the property's type can be ignored
 		__AttributeUsage__{AttributeTarget = AttributeTargets.Property, Inherited = false, RunOnce = true }
-		class "__NoType__" { __Attribute__,
+		class "__NoType__" { IAttribute,
 			-- Static Property
 			Debug = { Type = Boolean, Static = true }
 		}
