@@ -5,13 +5,13 @@ The **Attributes** are all classes, when we declare an attribute for our feature
 
 The **Attributes** are used to describe the features, and some system **Attributes** can be used to modify the behavior of those features.
 
-An **Attribute** class must inherited from `System.__Attribute__`, the class provide the basic mechanism to apply attributes to features.
+An **Attribute** class must extended from `System.IAttribute`, the interface provide the basic mechanism to apply attributes to features.
 
 
 Custom Attribute
 ----
 
-In the previous chapters, I show many system attributes that used to alter feature's behaviors, like `__Arguments__` used to bring in overload system for methods and constructors, `__Flags__` used to mark the enum type as binary values.
+In the previous chapters, we see many system attributes that used to alter feature's behaviors, like `__Arguments__` used to bring in overload system for methods and constructors, `__Flags__` used to mark the enum type as binary values.
 
 For the custom attribute, you can't modify any features, the custom attributes are just used to provide information about those features.
 
@@ -72,7 +72,7 @@ For the `__DataTable__` attribute, we can define it like :
 	import "System"
 
 	__AttributeUsage__{ AttributeTarget = AttributeTargets.Struct }
-	class "__DataTable__" { __Attribute__,
+	class "__DataTable__" { IAttribute,
 		Name = String,
 	}
 
@@ -114,7 +114,7 @@ Now, we can define the `__DataField__` :
 	import "System"
 
 	__AttributeUsage__{ AttributeTarget = AttributeTargets.Member }
-	class "__DataField__" { __Attribute__,
+	class "__DataField__" { IAttribute,
 		Name = String ,
 		Type = String ,
 	}
@@ -125,32 +125,32 @@ Retrieve Attribute
 
 For now, we have `__DataTable__`, `__DataField__` attributes and `Person` struct. We'll see how to retrieve attribute objects from the struct and it's fields.
 
-The `__Attribute__` class has several class methods to check or retrieve attributes :
+The `System.IAttribute` class has define several object methods(but it only works for classes itself) to check or retrieve attributes :
 
-* **GetNameSpaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** namespace
-* **GetEnumAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** enum
-* **GetStructAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** struct
-* **_GetClassAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** class
-* **GetInterfaceAttribute**(target[, type]) - Get attribute object of the type(nil mean all) from the **target** interface
-* **GetMemberAttribute**(target, field[, type]) - Get attribute object of the type(nil mean all) from the **target** struct's **field**(string)
-* **GetEventAttribute**(target, event[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **event**(string)
-* **GetMethodAttribute**(target, method[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface|struct's **method**(string)
-* **GetPropertyAttribute**(target, property[, type]) - Get attribute object of the type(nil mean all) from the **target** class|interface's **property**(string)
+* **attrClass:GetNameSpaceAttribute**(target) - Get attribute object of the attrClass(IAttribute mean all) from the **target** namespace
+* **attrClass:GetEnumAttribute**(target) - Get attribute object of the attrClass(IAttribute mean all) from the **target** enum
+* **attrClass:GetStructAttribute**(target) - Get attribute object of the attrClass(IAttribute mean all) from the **target** struct
+* **attrClass:GetClassAttribute**(target) - Get attribute object of the attrClass(IAttribute mean all) from the **target** class
+* **attrClass:GetInterfaceAttribute**(target) - Get attribute object of the attrClass(IAttribute mean all) from the **target** interface
+* **attrClass:GetMemberAttribute**(target, field) - Get attribute object of the attrClass(IAttribute mean all) from the **target** struct's **field**(string)
+* **attrClass:GetEventAttribute**(target, event) - Get attribute object of the attrClass(IAttribute  mean all) from the **target** class|interface's **event**(string)
+* **attrClass:GetMethodAttribute**(target, method) - Get attribute object of the attrClass(IAttribute mean all) from the **target** class|interface|struct's **method**(string)
+* **attrClass:GetPropertyAttribute**(target, property) - Get attribute object of the attrClass(IAttribute mean all) from the **target** class|interface's **property**(string)
 
-* **IsNameSpaceAttributeDefined**(target[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
-* **IsEnumAttributeDefined**(target[, type]) -  Whether the **target** enumhas attribute of type(nil mean any)
-* **IsStructAttributeDefined**(target[, type]) - Whether the **target** struct has attribute of type(nil mean any)
-* **IsClassAttributeDefined**(target[, type]) - Whether the **target** class has attribute of type(nil mean any)
-* **IsInterfaceAttributeDefined**(target[, type]) - Whether the **target** interface has attribute of type(nil mean any)
-* **IsMemberAttributeDefined**(target, field[, type]) -  Whether the **target** struct's **field**(string) has attribute of type(nil mean any)
-* **IsEventAttributeDefined**(target, event[, type]) -  Whether the **target**'s **event**(string) has attribute of type(nil mean any)
-* **IsMethodAttributeDefined**(target, method[, type]) - Whether the **target** namespace has attribute of type(nil mean any)
-* **IsPropertyAttributeDefined**(target, property[, type]) - Whether the **target**'s **property**(string) has attribute of type(nil mean any)
+* **attrClass:IsNameSpaceAttributeDefined**(target) - Whether the **target** namespace has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsEnumAttributeDefined**(target) -  Whether the **target** enum has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsStructAttributeDefined**(target) - Whether the **target** struct has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsClassAttributeDefined**(target) - Whether the **target** class has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsInterfaceAttributeDefined**(target) - Whether the **target** interface has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsMemberAttributeDefined**(target, field) -  Whether the **target** struct's **field**(string) has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsEventAttributeDefined**(target, event) -  Whether the **target**'s **event**(string) has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsMethodAttributeDefined**(target, method) - Whether the **target** namespace has attribute of attrClass(IAttribute mean any)
+* **attrClass:IsPropertyAttributeDefined**(target, property) - Whether the **target**'s **property**(string) has attribute of attrClass(IAttribute mean any)
 
 
 Now, we can get the `__DataTable__` attribute from the struct :
 
-	local attr = __Attribute__.GetStructAttribute( Person, __DataTable__ )
+	local attr = __DataTable__:GetStructAttribute( Person )
 
 	-- Output : Person
 	print(attr.Name)
@@ -158,7 +158,7 @@ Now, we can get the `__DataTable__` attribute from the struct :
 And for the members :
 
 	for _, member in System.Reflector.GetStructMembers(Person) do
-		local attr = __Attribute__.GetMemberAttribute( Person, member, __DataField__ )
+		local attr = __DataField__:GetMemberAttribute( Person, member)
 
 		-- Output :
 		-- GUID 	VARCHAR2(36)
