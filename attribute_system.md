@@ -367,30 +367,6 @@ Used to mark the class can use init table like: obj = cls(...) { Age = 123 }. Yo
 		o = A() { Name = "Ann", Age = 123 }
 
 
-`__Local__`
-====
-
-Used to mark the features like class, struct, interface, enum and method as local. You can make local features since the environment has a namespace settings.
-
-* Target : class, interface, enum, struct, method
-* Inherited : false
-* Allow Multiple : false
-* Usage : `__Local__()`
-* Example :
-
-		import "System"
-
-		namespace "Test"
-
-		__Local__()
-		class "A" {}
-
-		class "B" {}
-
-		-- A	Test.B
-		print(A, B)
-
-
 `__NameSpace__`
 ====
 
