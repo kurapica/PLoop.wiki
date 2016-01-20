@@ -575,7 +575,7 @@ You also can set the attribute's _Get_ and _Set_ property, it will give the meth
 
 		o = A()
 
-		-- setName and getName is generated for property Name
+		-- setName and GetName is generated for property Name
 		o:setName("Ann")
 
 		-- Ann	Ann
