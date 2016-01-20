@@ -553,6 +553,10 @@ See [[PLoop Syntax|ploop_syntax]]
 
 Used to generate property accessors automatically, `__Synthesize__` has a static property *NameCase*, it's value can be "Camel" (generate method like setName) or "Pascal" (generate method like SetName), default "Pascal".
 
+When the property't type is *System.Boolean* or *System.BooleanNil*, then the methods should be Is(is)+name and Set(set)+name, if not, the methods should be Get(get)+name and Set(set)+name.
+
+You also can set the attribute's _Get_ and _Set_ property, it will give the method name directly.
+
 * Target : property
 * Inherited : false
 * Allow Multiple : false
@@ -566,7 +570,7 @@ Used to generate property accessors automatically, `__Synthesize__` has a static
 		-- In one project, you only need to use it once.
 		__Synthesize__.NameCase = "Camel"
 
-		__Synthesize__()
+		__Synthesize__{ Set = "setName", Get = "GetName" }
 		A.Name = String
 
 		o = A()
@@ -574,8 +578,8 @@ Used to generate property accessors automatically, `__Synthesize__` has a static
 		-- setName and getName is generated for property Name
 		o:setName("Ann")
 
-		-- Ann
-		print(o.Name)
+		-- Ann	Ann
+		print(o.Name, o:GetName())
 
 
 `__Unique__`
