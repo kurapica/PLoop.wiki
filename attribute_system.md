@@ -54,7 +54,7 @@ Specifies the usage for attribute classes.
 		* System.AttributeTargets.Struct - For struct
 		* System.AttributeTargets.Member - For struct's member
 		* System.AttributeTargets.NameSpace - For namespace
-	* Inherited - Whether the attribute can be inherited by child-classes|interfaces. Default true
+	* Inherited - Whether the attribute can be inherited by child-classes|interfaces. Default false
 	* AllowMultiple - whether multiple instances of your attribute can exist on an element. default false
 	* RunOnce - Whether the property only apply once, when the Inherited is false, and the RunOnce is true, the attribute will be disposed after apply operation
 	* BeforeDefinition - Whether the ApplyAttribute method is running before the feature's definition, only works on class, interface and struct, default false.
