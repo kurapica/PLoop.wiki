@@ -40,7 +40,7 @@ Specifies the usage for attribute classes.
 * Target : class
 * Inherited : false
 * Allow Multiple : false
-* Usage : `__AttributeUsage__{ [AttributeTarget=System.AttributeTargets.All,] [Inherited=true,] [AllowMultiple=false,] [RunOnce=false,] [BeforeDefinition=false,] [Overridable=false] }`
+* Usage : `__AttributeUsage__{ [AttributeTarget=System.AttributeTargets.All,] [Inherited=false,] [AllowMultiple=false,] [RunOnce=false,] [BeforeDefinition=false,] [Overridable=false] }`
 * Field :
 	* AttributeTarget - The attribute target type, default System.AttributeTargets.All
 		* System.AttributeTargets.All - All features
