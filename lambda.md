@@ -18,6 +18,7 @@ The system would try to append a 'return' before the function body, so `a*a` wou
 
 The struct would use a weak table to cache those generated functions, so it would't generate the function again unless the previous one has been collected as garbage.
 
+Be aware, the generated function can only access global variables(simply created by loadstring), so if you need to create functions with local variables, just create the lua functions directly.
 
 System.Callable
 ====
