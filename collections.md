@@ -287,3 +287,99 @@ The *IList* contains several useful methods for all list objects (not only *IInd
 IDictionary & Dictionary
 ====
 
+
+The *IDictionary* is the basic interface for dictionary types that contains key-value pairs.
+
+The *Dictionary* is a basic class, defined like :
+
+		class "Dictionary" (function (_ENV)
+			extend "IDictionary"
+
+			-----------------------
+			-- Property
+			-----------------------
+			property "Items" { Type = Table, Default = function(self) return {} end }
+
+			-----------------------
+			-- Method
+			-----------------------
+			function GetIterator(self) end
+
+			function Add(self, key, value) end
+
+			function Remove(self, key) end
+
+			-----------------------
+			-- Constructor
+			-----------------------
+			__Arguments__{ }
+			function Dictionary(self) end
+
+			__Arguments__{ Table }
+			function Dictionary(self, tbl) end
+
+			__Arguments__{ Table, Table }
+			function Dictionary(self, lstKey, lstValue) end
+
+			__Arguments__{ IDictionary }
+			function Dictionary(self, dict) end
+
+			__Arguments__{ IList, IList }
+			function Dictionary(self, lstKey, lstValue) end
+
+			function __call(self)  end
+		end)
+
+To avoid the key has conflict with methods, the Dictionary use _Items_ property to save the real key-value pairs table. Also the `__call` is used to call the _GetIterator_ method.
+
+Like the *IList*, the *IDictionary* system also has several method :
+
+
+		interface "IDictionary" (function (_ENV)
+			---------------------------
+			-- Queue Method
+			---------------------------
+			__Arguments__{ Callable }
+			function Map(self, func) end
+
+			__Arguments__{ Callable }
+			function Filter(self, func) end
+
+			---------------------------
+			-- Final Method
+			---------------------------
+			function Keys(self) end
+
+			function Values(self) end
+
+			__Arguments__{ Callable, Argument(Any, true) }
+			function Reduce(self, func, init) end
+
+			__Arguments__{ Callable, Argument(Any, true, nil, nil, true)  }
+			function Each(self, func, ...) end
+		end)
+
+* Queue Method - The queue method would return a *DictionaryStreamWorker* object, so it can continue to add queue method or use final method to finish the jobs.
+	* Filter - It use a callable function or object to check the key-value pairs, if the return value is non-false, the key-value pairs would be used for the next job.
+	* Map - It use a callable function or object to process on the key-value pairs, the return value would be used as the new value of the key-value pairs.
+* Final Method - The final method would finish the stream work.
+	* Keys - Return a ListStreamWorker object of the keys, so you can traverse them or use _ToList_ method to create a list on them for further using.
+
+			-- 3,5,6,8,9
+			print( Dictionary( List(10), List(10, "=>math.random(500)") ):Filter("k,v=>v>250"):Keys():Reduce("x,y=>y..','..x") )
+
+	* Values - Return a ListStreamWorker object of the values.
+	* Reduce - Combine all the key-values pairs to one result, it works like :
+
+			function Reduce(self, func, init)
+				for key, value in self:GetIterator() do init = func(key, value, init) end
+				return init
+			end
+	* Each - Call the callable argument on every key-value pairs with reset arguments.
+
+			-- 2	398
+			-- 3	462
+			-- 8	425
+			-- 9	461
+			-- 10	300
+			Dictionary( List(10), List(10, "=>math.random(500)") ):Filter("k,v=>v>250"):Each(print)
