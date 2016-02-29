@@ -52,3 +52,17 @@ Normally, use the interface to create an object need a init-table, but if the in
 		action = IAction ( function(self) end )
 
 		action:DoJob()
+
+Also you can use lambda expression ：
+
+		import "System"
+
+		interface "IAction" (function(_ENV)
+			__Require__()
+			function DoJob(self) end
+		end)
+
+		action = IAction[[s=>print("Job done")]]
+
+		-- Job done
+		action:DoJob()
