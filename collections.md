@@ -383,3 +383,84 @@ Like the *IList*, the *IDictionary* system also has several method :
 			-- 9	461
 			-- 10	300
 			Dictionary( List(10), List(10, "=>math.random(500)") ):Filter("k,v=>v>250"):Each(print)
+
+
+
+IIndexedList & Sort
+====
+
+If a list is extended from *IIndexedList*, the list's object can use several sort methods and a *Reverse* method.
+
+
+		interface "IIndexedList" (function (_ENV)
+
+			__Arguments__{ Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function Reverse(self, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function InsertionSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function SelectionSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function CombSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function MergeSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function QuickSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function HeapSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function TimSort(self, compare, start, stop) end
+
+			__Arguments__{ Argument(Callable, true, "x,y=>x<y"), Argument(Integer, true, 1), Argument(Integer, true, -1) }
+			function Sort(self, func, start, stop) end
+			
+		end)
+
+All those methods has a _start_ and _stop_ arguments, it can be negative for position count from the tail of the list. Default _start_ is 1, and default _stop_ is -1, so all the list is selected.
+
+The *Reverse* method is used to reverse the list's elements in the selection. Other are sort methods, so it need a compare method to compare every two elements, the default compare is `x<y`.
+
+As the method's name suggest, the *HeapSort* means use Heap sort on the list, so do the others.
+
+The *Sort* method is the default sort method you should use, in it, if sort the whole list, the *table.sort* would be used, it's not stable but quickly, if don't sort the whole list, the *TimSort* would be used to do the job.
+
+If you want a stable sort, the *TimSort* would be your choice, that based on your list's condition.
+
+For the code
+
+		function test(cnt, sortMethod)
+			collectgarbage()
+
+			local st = os.clock()
+
+			for i = 1, cnt do
+				local lst = List(10000, "=>math.random(500000)")
+				lst[sortMethod](lst)
+			end
+
+			print(sortMethod, "Cost", os.clock() - st)
+		end
+
+		test(100, "Sort")
+		test(100, "TimSort")
+		test(100, "QuickSort")
+
+In the lua 5.1 :
+
+		Sort	Cost	2.484348
+		TimSort	Cost	9.336124
+		QuickSort	Cost	4.996041
+
+In the luaJIT :
+
+		Sort	Cost	1.195
+		TimSort	Cost	0.496011
+		QuickSort	Cost	0.284257
+
