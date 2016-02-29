@@ -11,6 +11,7 @@
 	* [[Overload system |overload]]
 	* [[Anonymous features|anonymous]]
 	* [[Simple class|simpleclass]]
+	* [[Lambda expression|lambda]]
 	* [[Anonymous class for interface|anonymous_interface]]
 	* [[Attribute system|attribute]]
 		* [[System Attribute|attribute_system]]
