@@ -191,24 +191,99 @@ The *IList* contains several useful methods for all list objects (not only *IInd
 		end)
 
 * Queue Method - The queue method would return a *System.Collections.ListStreamWorker* object, the object also contains all the queue method and final method(*ListStreamWorker* also extend the *IList* interface), so you can queue several operations in one line like `obj:Range(1, -1, 2):Map("x=>x^2"):Each(print)`, the queue method won't executed until the final method is called. 
+
 	* Range - Range method is used to control the iterator, the arguments is _start_, _stop_, _step_, all can be negative numbers, just be used like `for i = start, stop, step do`. If the obj is extended from *IIndexedList*, we can use `obj:Range(-1, 1, -1)` to create a reverse iterator, if the obj is not extended from *IIndexedList*, the `obj:Range(-1, 1, -1)` would be converted to `obj:Range(1, -1, 1)` for operation, since we can only do one-way traverse for those non-indexable list objects.
-	* Filter - Filter method is used to filter the element returned by the iterator, if the first argument is callable, the element would be passed to the argument, if return non-false value, the value would be used to do the next job. 
+	
+	* Filter - Filter method is used to filter the element returned by the iterator, if the first argument is callable, the element would be passed to the argument, if return non-false value, the element would be used to do the next job. 
 
-	If the first argument is a string, the filter action would be like :
+		If the first argument is a string, the filter action would be like :
 
-			if type(item) == "table" then
-				local val = item[feature]
+			if type(element) == "table" then
+				local val = element[arg1]
 				if type(val) == "function" then val = val(item) end
-				if value ~= nil then return val == value end
+				if arg2 ~= nil then return val == arg2 end
 				return val and true or false
 			else
 				return false
 			end
 
-	*
-	* 
+		The element is the element, and the arg1, arg2 are the Filter's arguments. so, if the arg1 is the method name of the item, it's return value would be used, and if the arg1 is the item's property, the property's value would be used. If the arg2 is existed, the previous value would be used to check the equality with the arg2. So the element would be used for next job if the result is true.
 
-* Final Method -
-	*
-	*
-	*
+	* Map - The map method is used to convert the element to another value, like the element's property value or method's return value. If the first argument is callable, just pass the element to the callable and the return value would be used for the final job. 
+
+		If the first argument is a string, it also would be checked if it's a method or property, if it is, the property value or method's return value would be used for the final job.
+
+
+			-- 100, 300, 332
+			for _, k in List { {x = 100, y = 200}, {x = 300, y = 400}, {x = 332, y = 450} }:Map("x"):GetIterator() do
+				print(k)
+			end
+
+
+			-- 300, 700, 782
+			for _, k in List { {x = 100, y = 200}, {x = 300, y = 400}, {x = 332, y = 450} }:Map("i=>i.x+i.y"):GetIterator() do
+				print(k)
+			end
+
+* Final Method - The final method would traverse the object and finish the stream works.
+	* ToList - Convert the result to a *IList* class type, if the argument is not set, the *System.Collections.List* would be used. Example :
+
+			import "System.Collections"
+
+			-- 1,9,25,49,81
+			for _, v in List(10):Range(1, -1, 2):Map("x=>x^2"):ToList():GetIterator() do
+				print(v)
+			end
+
+	* Reduce - combine all the elements into one value, it works like :
+
+			function Reduce(self, func, init)
+				for _, obj in self:GetIterator() do
+					if init == nil then
+						init = obj
+					else
+						init = func(obj, init)
+					end
+				end
+				return init
+			end
+
+			-- Example
+			-- 165
+			print( List(10):Range(1, -1, 2):Map("x=>x^2"):Reduce("x,y=>x+y") )
+
+	* Each - do a job on each elements, if the first argument is callable, every elements would be passed to the callable and with the reset arguments.
+
+		If the first argument is a string, it would be checked if it's a method, so the method would be called with the rest argument, or if it's a property, the 2nd argument would be assigned to the property.
+
+
+			import "System"
+			import "System.Collections"
+
+			Person = class {
+				IncreaseAge = function(self) self.Age = self.Age + 1 end,
+				Name = { Type = String, Default = "Noname" },
+				Age = { Type = Number },
+			}
+
+			lst = List {
+				Person { Name = "Ann", Age = 12 },
+				Person { Name = "King", Age = 22 },
+				Person { Name = "Sam", Age = 24 }
+			}
+
+			lst:Each("IncreaseAge")
+
+			-- 13
+			print(lst[1].Age)
+
+			lst:Each("Age", 30)
+
+			-- 30
+			print(lst[2].Age)
+
+
+
+IDictionary & Dictionary
+====
+
