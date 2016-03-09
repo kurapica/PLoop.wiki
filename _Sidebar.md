@@ -14,7 +14,6 @@
 	* [[Lambda expression|lambda]]
 	* [[Anonymous class for interface|anonymous_interface]]
 	* [[Serialization|serialization]]
-	* [[Collections|collections]]
 	* [[Attribute system|attribute]]
 		* [[System Attribute|attribute_system]]
 			*[`__Abstract__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__abstract__)
@@ -41,5 +40,7 @@
 	* [[Reflector system|reflector]]
 	* [[Document|document]]
 * **Usable Features**
+	* [[System.Collections|collections]]
+	* [[System.Date|date]]
 	* [[System.Object|system_object]]
 	* [[System.Module|system_module]]
