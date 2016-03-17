@@ -67,11 +67,24 @@ And the *System.Date*'s static property :
 
 * Now - Get date object of the current time.
 
+Modify the property like Year, Hour and etc, would cause the Date object's value be updated.
+
 
 Method
 ====
 
-There are two method of the date object :
+There are several method that would return a new date object :
+
+* Clone - return a clone object of the date object
+* AddYears - Adds the specified number of years to the value of this instance, and return a new date object.
+* AddMonths - Adds the specified number of months to the value of this instance, and return a new date object.
+* AddDays - Adds the specified number of months to the value of this instance, and return a new date object.
+* AddHours - Adds the specified number of hours to the value of this instance, and return a new date object.
+* AddMinutes - Adds the specified number of minutes to the value of this instance, and return a new date object.
+* AddSeconds - Adds the specified number of seconds to the value of this instance, and return a new date object.
+
+
+There are two tostring method of the date object :
 
 * ToString([fmt]) - Return a format string that represent the date object.
 * ToUTCString([fmt]) - Return a utc format string that represent the data object.
