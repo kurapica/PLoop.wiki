@@ -14,6 +14,10 @@ Let's use an example to show how to create a new class :
 	class "Person"
 	endclass "Person"
 
+Another simple way to create the new class, You'll know more about it in [[PLoop Syntax|ploop_syntax]] :
+
+	class "Person" {}
+
 Like defining a struct, **class** keyword is used to start the definition of the class, it receive a string word as the class's name, and the **endclass** keyword is used to end the definition of the class, also it need the same name as the parameter, **class**, **endclass** and all keywords in the **PLoop** are fake keywords, they are only functions with some lua environment tricks, so we can't use the **end** to do the job for the best.
 
 Also the class definition codes are running in a private environment just like defining struct types.
