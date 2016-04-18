@@ -13,6 +13,7 @@
 	* [[Simple class|simpleclass]]
 	* [[Lambda expression|lambda]]
 	* [[Anonymous class for interface|anonymous_interface]]
+	* [[Combined types and child feature types|combined_types]]
 	* [[Serialization|serialization]]
 	* [[Attribute system|attribute]]
 		* [[System Attribute|attribute_system]]
