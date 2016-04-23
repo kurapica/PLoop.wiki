@@ -41,6 +41,7 @@
 	* [[Reflector system|reflector]]
 	* [[Document|document]]
 * **Usable Features**
+	* [[System.Logger|logger]]
 	* [[System.Collections|collections]]
 	* [[System.Date|date]]
 	* [[System.Object|system_object]]
