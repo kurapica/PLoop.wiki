@@ -319,6 +319,9 @@ It may be strange that define a **Set** method with the **Field** settings, so, 
 
 Some authors may like using **GetName** and **SetName** methods, and if you do, it's very simple to work with the property system, here is an example :
 
+	import "System"
+
+	__AutoProperty__()
 	class "Person"
 
 		function GetName(self)
@@ -345,12 +348,17 @@ Some authors may like using **GetName** and **SetName** methods, and if you do, 
 	-- Output : Name is changed from Anonymous to Kite
 	o.Name = "Kite"
 
+The `__AutoProperty__` attribute would mark the class use an auto-bind mechanism, it'd try to bind the class's method to the property without **Set** or **Get** settings.
+
 So, the **setName** is used as the **Set** method for the **Name** property, and the **GetName** is used as the **Get** method.
 
 If the property has no **Field** settings, and no **Get** method, it'll check **Get** + property's name or **get** + property's name, if the class has such method, it'll be used as the **Get** method, the same thing will be done for the **Set** part.
 
 BTW, the automatically methods scan works a little complex if the property's type is **System.Boolean**, not only **Get** + propert's name and **Set** + property's name should be scanned, **is** / **Is** + property's name also would be scanned for **Get** method. And if the property name is like **noun + adj**, and the **adj** is converted from a **verb**, the **Is + verb + noun** will be scanned for **Get**, and the **verb + noun** will be scanned for the **Set**, for an example : property's name is **FlagDisabled**, it can receive **DisableFlag** as the **Set** method and **IsFlagDisabled** or **IsDisableFlag** will be used as the **Get**, it's a little complex and just for lazy guys, you can just ignore it. An example :
 
+	import "System"
+
+	__AutoProperty__()
 	class "Flag"
 		function DisableFlag(self, flag)
 			print("The object is " .. (flag and "disabled" or "enabled" ))
@@ -425,6 +433,9 @@ At last, let's see how to declare a read-only or wirte-only property.
 
 Set **Get** or **Set** to false will block the automatically methods scan :
 
+	import "System"
+
+	__AutoProperty__()
 	class "Person"
 
 		function GetName(self)
