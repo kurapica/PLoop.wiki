@@ -40,7 +40,9 @@ The *JsonFormatProvider* is defined in *System.Web* that defined in [PLoop_Web](
 Serializable Type
 ====
 
-Not all ploop type data are serializable, the struct and enum are all serializable, a serializable class must have the attribute `System.Serialization.__Serializable__`. You can also use `System.Serialization.__NonSerialized__` to mark class's property or struct's member as non-serialized data.
+Not all ploop type data are serializable, the enum are always serializable, a serializable class or serializable custom struct must have the attribute `System.Serialization.__Serializable__`. The array struct is serializable only if it's element type is serializable, the member struct is serializable only if all the members' type is serializable(unless the member is marked as non-serialized).
+
+You can also use `System.Serialization.__NonSerialized__` to mark class's property or struct's member as non-serialized data.
 
 For examples, we'll only use string as the target format, so only *StringFormatProvider* would be used. So take an example :
 
