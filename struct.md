@@ -7,6 +7,7 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 
 * System.Boolean - The value should be mapped to true or false, no validation, default **false**
 * System.BooleanNil - The value should be mapped to true or false, no default value.
+* System.RawBoolean - The value should only be true of false, default **false**
 * System.String  - means the value should match : type(value) == "string"
 * System.Number  - means the value should match : type(value) == "number", default **0**
 * System.NumberNil  - means the value should match : type(value) == "number" no default value
@@ -22,7 +23,13 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 * System.Struct - The value must be strut type.
 * System.Enum - The value must be enum type.
 * System.AnyType - The value must be a enum, struct, class or interface type.
-* nil - nil pass all type check, since there is no need to check.
+* System.PositiveNumber - The positive number.
+* System.NegtiveNumber - the negtive number.
+* System.Integer - The integer, default 0.
+* System.PositiveInteger - The positive integer.
+* System.NegtiveInteger - The negtive integer.
+* System.NaturalNumber - The natural number, default 0.
+
 
 Those are the **basic** struct types, take the **System.Number** as an example to show how to use :
 
@@ -216,27 +223,10 @@ If you want set default values for the fields and don't want use the type's defa
 	print(("%d - %d"):format(pos.x, pos.y))
 
 
-Validator
+Validator & Initializer
 ----
 
-You can define a function with the struct's name, the function should be treated as the struct's validator, the validator would be called after using struct type to validate an existed struct object or create a new struct object :
-
-	struct "Position"
-		x = System.Number
-		y = System.Number
-
-		function Position(self)
-			self.r = math.sqrt( self.x^2 + self.y^2 )
-		end
-	endstruct "Position"
-
-	pos = Position {x = 111, y = 231}
-
-	-- Output : {111 - 231} - 256
-	print(("{%d - %d} - %d"):format(pos.x, pos.y, pos.r))
-
-
-The validator will receive the struct object as its first parameter to do the validation job.
+Besides the member's type validation, the author can also provide a validator, a function defined with the struct's name should be treated as the struct's validator.
 
 Take a struct with two members : **min**, **max**, the **min** value can't be greater than the **max** value, so we should write :
 
@@ -253,7 +243,7 @@ Take a struct with two members : **min**, **max**, the **min** value can't be gr
 	minmax = MinMax(200, 100)
 
 
-In the error message, there are two "%s." used to represent the value, and will be replaced by the validation system considered by where it's using. Here an example to show :
+The validator will receive the struct object as its argument to do the validation. In the error message, there are two "%s." used to represent the value, and will be replaced by the validation system considered by where it's using. Here an example to show :
 
 	struct "Value"
 		value = System.Number
@@ -267,6 +257,23 @@ So, you can quickly find where the error happened.
 
 Remember, when a value is passed to the validator, it has already passed the type checking, so no need to check it again in your validator.
 
+The validator can only be used to validate the value, not to change it(when the value is a table, the system can't block you to modify the value, but it's better to avoid it). When you need to modify the value, you should apply an Initializer to the struct :
+
+	struct "Pos"
+		x = Number
+		y = Number
+
+		function __init(value)
+			value.r = math.sqrt(value.x^2 + value.y^2)
+		end
+	endstruct "Pos"
+
+	-- 5
+	print(Pos(3, 4).r)
+
+If a method named `__init` is defined, it would be used as the struct's Initializer, the Initializer should be called when the validation is finished.
+
+Before the r160 version, the validator'll do the Initializer's job, but in the overload system, to make sure the arguments won't be changed by struct validation, the system need clone the arguments to do the validation, that's a huge cost. So since the r160 version, the validator'll only do the validation, the modification can only be done in the Initializer.
 
 Array Struct
 ----
@@ -340,14 +347,14 @@ So if we want created an numeric type for positive integer, we can do it like :
 
 Like field in member struct definition, `__Default__` can be used to set default value for the data type, only custom struct can have a default value.
 
-BTW. `__Default__` can also be used on a enum type to give it a default value.
+BTW. `__Default__` can also be used on an enum type to give it a default value.
 
-If the validator return a value, the value would be used as the final value, or the original value would be used :
+If the Initializer return a value, the value would be used as the final value, or the original value would be used :
 
 	struct "UniqueObj"
 		unique = newproxy()
 
-		function UniqueObj(value)
+		function __init(value)
 			return unique
 		end
 	endstruct "UniqueObj"
@@ -358,7 +365,20 @@ If the validator return a value, the value would be used as the final value, or 
 	-- Output : userdata: 0x7fafe370a268
 	print(UniqueObj(2))
 
-AlSo, for the **System.Boolean** data type, no matter what value is passed in, only true/false will be return back.
+For the **System.Boolean** data type, no matter what value is passed in, only true/false will be return back.
+
+`__Base__` attribute and struct's inheritance
+----
+
+A custom struct can use another custom struct as base struct, so before the struct validate a value, the value should pass the base struct's validation. So, it a inheritance mechanism for the custom struct :
+
+	__Base__(Number) __Default__(0)
+	struct "Integer"{ function(val) assert(floor(val) == val, "%s must be an integer.") end }
+
+	__Base__(Integer) __Default__(0)
+	struct "NaturalNumber"  { function(val) assert(val >= 0, "%s must be natural number.") end }
+
+Here we define the Integer based on the Number, and the NaturalNumber based on the Integer.
 
 
 A complex example
@@ -384,7 +404,7 @@ Now, let's defined a special struct type :
 		children = Children
 
 		-- generate the relationship
-		function Person(self)
+		function __init(self)
 			if self.children then
 				for _, child in ipairs(self.children) do
 					if self.gender == Gender.Male then
@@ -404,7 +424,7 @@ Also an **array** struct type is defined in it with name **Children**, specially
 
 The **Person** struct need a **name** field to store its name, **gender** to store its gender, and three optional field to store the relationship between the person objects.
 
-Also a validator is added to generate the relationship for person objects, here is the test :
+Also an Initializer is added to generate the relationship for person objects, here is the test :
 
 	king = Person {
 		name = "King",
@@ -425,13 +445,13 @@ Also a validator is added to generate the relationship for person objects, here 
 	-- Output : King
 	print(kite.mother.father.name)
 
-Here the validator is used to build the relationships.
+Here the Initializer is used to build the relationships.
 
 
 Struct Member Method
 ----
 
-The last part about the struct is the struct methods. Any functions that defined in the struct definition, if the name is not the struct's name, will be treated as the struct methods, and those methods will be copyed to the data when created or validated, and won't work for custom strut data.
+The last part about the struct is the struct methods. Any functions that defined in the struct definition, if the name is not the struct's name and not the `__init`, will be treated as the struct methods, and those methods will be copyed to the data when created or validated, and won't work for custom strut data.
 
 Now we give the **Person** struct type a new method to add child :
 
@@ -453,7 +473,7 @@ Now we give the **Person** struct type a new method to add child :
 		children = Children
 
 		-- generate the relationship
-		function Person(self)
+		function __init(self)
 			if self.children then
 				for _, child in ipairs(self.children) do
 					if self.gender == Gender.Male then
@@ -519,8 +539,8 @@ We also can define static method for the struct, those methods can only be acces
 			return person_Count
 		end
 
-		-- Validator
-		function Person(self)
+		-- Initializer
+		function __init(self)
 			person_Count = person_Count + 1
 		end
 	endstruct "Person"
