@@ -38,6 +38,7 @@
 			*[`__Synthesize__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__synthesize__)
 			*[`__Unique__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__unique__)
 		* [[Custom Attribute Advance|attribute_advance]]
+		* [[Object Method Attribute|object_method_attribute]]
 	* [[Reflector system|reflector]]
 	* [[Document|document]]
 * **Usable Features**
