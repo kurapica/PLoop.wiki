@@ -68,7 +68,7 @@ Specifies the usage for attribute classes.
 			inherit "__Attribute__"
 		end)
 
-`__Cache__`
+`__AutoCache__`
 ====
 
 Mark the class so its objects will cache any methods they accessed.
@@ -76,13 +76,13 @@ Mark the class so its objects will cache any methods they accessed.
 * Target : class
 * Inherited : false
 * Allow Multiple : false
-* Usage : `__Cache__( )` 
+* Usage : `__AutoCache__( )` 
 * Example :
 
 		import "System"
 
 		-- Example
-		__Cache__()
+		__AutoCache__()
 		class "A" {}
 
 		function A:Test()
