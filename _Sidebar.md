@@ -21,7 +21,7 @@
 			*[`__Arguments__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__arguments__)
 			*[`__Attribute__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__attribute__)
 			*[`__AttributeUsage__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__attributeUsage__)
-			*[`__Cache__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__cache__)
+			*[`__AutoCache__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__AutoCache__)
 			*[`__Default__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__default__)
 			*[`__Delegate__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__delegate__)
 			*[`__Event__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__event__)
