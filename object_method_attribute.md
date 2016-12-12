@@ -15,11 +15,11 @@ The attribute system is designed to be used in the feature's definition. In some
 
 With the mechanism, We can wrap the function to another one, register the function to some system events, and etc.
 
-But unlike the other attributes, the object method attribute are used during the run-time, to avoid the cost and the abuse, the object method attribute system is disabled unless the class declared with `System.__ObjectMethodAttributeEnabled__` attribute. The `__ObjectMethodAttributeEnabled__` attribute has an property _Inheritable_, if it's set to true, all child-classes will also enable the object method attribute system.
+But unlike the other attributes, the object method attribute are used during the run-time, to avoid the cost and the abuse, the object method attribute system is disabled unless the class declared with `System.__ObjMethodAttr__` attribute. The `__ObjMethodAttr__` attribute has an property _Inheritable_, if it's set to true, all child-classes will also enable the object method attribute system.
 
 Here is a simple example for it :
 
-	__ObjectMethodAttributeEnabled__{ Inheritable = true }
+	__ObjMethodAttr__{ Inheritable = true }
 	class "A" {}
 
 	class "B" { A }
@@ -64,7 +64,7 @@ To define a object method attribute is like to define an attribute for method, t
 		return function(...) return Threading.Iterator(target), ... end
 	end
 
-	__ObjectMethodAttributeEnabled__()
+	__ObjMethodAttr__()
 	class "A" {}
 
 	o = A{1, 2, 3, 4, 5, 6, 7}
