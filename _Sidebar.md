@@ -45,5 +45,4 @@
 	* [[System.Logger|logger]]
 	* [[System.Collections|collections]]
 	* [[System.Date|date]]
-	* [[System.Object|system_object]]
 	* [[System.Module|system_module]]
