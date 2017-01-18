@@ -107,15 +107,13 @@ Here is a the definition for the *List* class :
 			-----------------------
 			-- Meta-method
 			-----------------------
-			function __call(self) end
-
 			function __index(self, idx) end
 		end)
 
 * The class is marked as a simple class, so it would try to use the init-table as the object. It has several constructors, here are some examples :
 
 		-- function List(self) end
-		--- Create list based on init-table
+		--- Wrap the list table to a List Object(This List is a simple class)
 		lstA = List{ 1, 2, 3, 4, 5 }			
 
 		-- function List(self, lst) end
@@ -139,12 +137,6 @@ Here is a the definition for the *List* class :
 
 
 * The _GetIterator_ is use _ipairs_, we don't need to define it by ourselves.
-
-* The `__call` is defined to use the object's _GetIterator_ method, so we can traverse the list like :
-
-		for _, v in lstA() do
-			print(v)
-		end
 
 * The `__index` define how the list object treated negative index, `lstA[-1]` means `lstA[#lstA]`, so for a 10-count list, `lstA[-2]` means `lstA[9]`.
 
@@ -292,31 +284,20 @@ The *IDictionary* is the basic interface for dictionary types that contains key-
 
 The *Dictionary* is a basic class, defined like :
 
+		__SimpleClass__()
 		class "Dictionary" (function (_ENV)
 			extend "IDictionary"
-
-			-----------------------
-			-- Property
-			-----------------------
-			property "Items" { Type = Table, Default = function(self) return {} end }
 
 			-----------------------
 			-- Method
 			-----------------------
 			function GetIterator(self) end
 
-			function Add(self, key, value) end
-
-			function Remove(self, key) end
-
 			-----------------------
 			-- Constructor
 			-----------------------
 			__Arguments__{ }
 			function Dictionary(self) end
-
-			__Arguments__{ Table }
-			function Dictionary(self, tbl) end
 
 			__Arguments__{ Table, Table }
 			function Dictionary(self, lstKey, lstValue) end
@@ -326,8 +307,6 @@ The *Dictionary* is a basic class, defined like :
 
 			__Arguments__{ IList, IList }
 			function Dictionary(self, lstKey, lstValue) end
-
-			function __call(self)  end
 		end)
 
 To avoid the key has conflict with methods, the Dictionary use _Items_ property to save the real key-value pairs table. Also the `__call` is used to call the _GetIterator_ method.
@@ -348,27 +327,23 @@ Like the *IList*, the *IDictionary* system also has several method :
 			---------------------------
 			-- Final Method
 			---------------------------
-			function Keys(self) end
-
-			function Values(self) end
-
 			__Arguments__{ Callable, Argument(Any, true) }
 			function Reduce(self, func, init) end
 
 			__Arguments__{ Callable, Argument(Any, true, nil, nil, true)  }
 			function Each(self, func, ...) end
+
+			---------------------------
+			-- Property to get a list stream worker
+			---------------------------
+			property "Keys" {}
+			property "Values" {}
 		end)
 
 * Queue Method - The queue method would return a *DictionaryStreamWorker* object, so it can continue to add queue method or use final method to finish the jobs.
 	* Filter - It use a callable function or object to check the key-value pairs, if the return value is non-false, the key-value pairs would be used for the next job.
 	* Map - It use a callable function or object to process on the key-value pairs, the return value would be used as the new value of the key-value pairs.
 * Final Method - The final method would finish the stream work.
-	* Keys - Return a ListStreamWorker object of the keys, so you can traverse them or use _ToList_ method to create a list on them for further using.
-
-			-- 3,5,6,8,9
-			print( Dictionary( List(10), List(10, "=>math.random(500)") ):Filter("k,v=>v>250"):Keys():Reduce("x,y=>y..','..x") )
-
-	* Values - Return a ListStreamWorker object of the values.
 	* Reduce - Combine all the key-values pairs to one result, it works like :
 
 			function Reduce(self, func, init)
@@ -383,7 +358,13 @@ Like the *IList*, the *IDictionary* system also has several method :
 			-- 9	461
 			-- 10	300
 			Dictionary( List(10), List(10, "=>math.random(500)") ):Filter("k,v=>v>250"):Each(print)
+* List Stream Worker
+	* Keys - Return a ListStreamWorker object of the keys, so you can traverse them or use _ToList_ method to create a list on them for further using.
 
+			-- 3,5,6,8,9
+			print( Dictionary( List(10), List(10, "=>math.random(500)") ):Filter("k,v=>v>250").Keys:Reduce("x,y=>y..','..x") )
+
+	* Values - Return a ListStreamWorker object of the values.
 
 
 IIndexedList & Sort
