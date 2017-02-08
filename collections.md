@@ -309,7 +309,7 @@ The *Dictionary* is a basic class, defined like :
 			function Dictionary(self, lstKey, lstValue) end
 		end)
 
-To avoid the key has conflict with methods, the Dictionary use _Items_ property to save the real key-value pairs table. Also the `__call` is used to call the _GetIterator_ method.
+The *Dictionary* is a simple class, so you should take care that elements should not be with the same name of the *Dictionary*'s methods and properties name.
 
 Like the *IList*, the *IDictionary* system also has several method :
 
