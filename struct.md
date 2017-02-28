@@ -276,6 +276,26 @@ If a method named `__init` is defined, it would be used as the struct's Initiali
 
 Before the r160 version, the validator'll do the Initializer's job, but in the overload system, to make sure the arguments won't be changed by struct validation, the system need clone the arguments to do the validation, that's a huge cost. So since the r160 version, the validator'll only do the validation, the modification can only be done in the Initializer.
 
+You can also define the member struct with a table definition like :
+
+        struct "Person" {
+            { name = "name", type = System.String, require = true },
+            { name = "age", type = System.Number, default = 0 },
+
+            -- Validator
+            function (p)
+                assert(p.age > 0, "%s.age must be greater than 0")
+            end,
+
+            -- Initializer
+            __init = function(p)
+                p.age = math.floor(p.age)
+            end,
+        }
+
+        -- Usage : Person(name, age) - age must be greater than 0
+        o = Person("Ann", -3)
+
 Array Struct
 ----
 
@@ -283,39 +303,22 @@ We also may want to validate numeric index table of a same type values, like a t
 
 	a = {"Hello", "This", "is", "a", "index", "table"}
 
-We can declare an **array** struct for those types with `System.__StructType__` attribute:
+We can declare an **array** struct for those types with a simple table definition:
 
-	import "System"
+        import "System"
 
-	__StructType__( "array" )
-	struct "StringTable"
-		element = System.String
-	endstruct "StringTable"
+        struct "StringTable" { System.String }
 
-	-- Error : Usage : StringTable(...) - [3] must be a string, got number.
-	a = StringTable{"Hello", "World", 123}
+        -- Error : Usage : StringTable(...) - [3] must be a string, got number.
+        a = StringTable{"Hello", "World", 123}
 
-It's looks like the **member** struct, but the field name **element** has no means, it's just used to declare the element's type, you can use **element**, **ele** or anything else.
-
-The **"array"** is an enumeration value of **System.StructType**, there are three types, **"custom"**, **"member"** and **"array"**, **"custom"** is used for special values that not table like **System.Number** used for number, if no struct type is specified by `__StructType__`, **"member"** is the default type.
-
-There are two specific definition for array struct :
-
-	struct "StringTable"
-		[1] = System.String
-	endstruct "StringTable"
-
-Or
-
-	struct "StringTable" { System.String }
-
-So, the last format will be the easiest to be used.
+There is also some other formats to define the array struct for history, but you should use this just to keep it simple.
 
 
 Custom Struct
 ----
 
-Custom struct are data types with no-table values, like number, string and etc. When there are no member settings, the struct would treated as custom struct.
+Custom struct are data types with no-table values, like number, string and etc. When there are no member settings and array element settings, the struct would be treated as custom struct.
 
 So if we want created an numeric type for positive integer, we can do it like :
 
@@ -367,6 +370,20 @@ If the Initializer return a value, the value would be used as the final value, o
 	print(UniqueObj(2))
 
 For the **System.Boolean** data type, no matter what value is passed in, only true/false will be return back.
+
+You can also define the custom type with table definition, just don't set any member or type in it(only the Validator and Initializer):
+
+        struct "PNumber" {
+            -- Validator
+            function (val)
+                assert(type(val) == "number", "%s must be a number, got " .. type(val))
+                assert(val >= 1, "%s must be no less than 1")
+            end
+        }
+
+        -- [PNumber] must be no less than 1
+        v = PNumber(-1)
+
 
 `__Base__` attribute and struct's inheritance
 ----
