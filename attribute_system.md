@@ -541,13 +541,6 @@ Used to mark the property or method as static.
 		print(A.Count)
 
 
-
-`__StructType__` & `__StructOrder__`
-====
-
-See [[PLoop Syntax|ploop_syntax]]
-
-
 `__Synthesize__`
 ====
 
