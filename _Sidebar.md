@@ -34,7 +34,7 @@
 			*[`__Require__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__require__)
 			*[`__Sealed__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__sealed__)
 			*[`__Setter__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__setter__)
-			*[`__StructType__ & __StructOrder__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__structtype__--__structorder__)
+			*[`__StructOrder__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__structorder__)
 			*[`__Synthesize__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__synthesize__)
 			*[`__Unique__`](https://github.com/kurapica/PLoop/wiki/attribute_system#__unique__)
 		* [[Custom Attribute Advance|attribute_advance]]
