@@ -22,3 +22,8 @@ Version Control
 ====
 
 The version string would be like "ver 1.0.1.1.0.1", only numbers at tail would be used as the version number. If a new file with the same module is loaded, the version would be checked, if the version is a greater one(1.1.0 > 1.0.222.222), the file would be loaded, if not error would be raised to stop loading. Normally, it's just a mark.
+
+Example
+===
+
+Here is an example for the WOW :[Scorpio](https://github.com/kurapica/Scorpio), the *Scorpio* is inherited the *Module*, you can see what it can be done within special conditions.
