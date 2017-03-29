@@ -9,6 +9,7 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 * System.BooleanNil - The value should be mapped to true or false, no default value.
 * System.RawBoolean - The value should only be true of false, default **false**
 * System.String  - means the value should match : type(value) == "string"
+* System.NEString - means the value must be not empty string, it'll auto trim spaces.
 * System.Number  - means the value should match : type(value) == "number", default **0**
 * System.NumberNil  - means the value should match : type(value) == "number" no default value
 * System.Function  - means the value should match : type(value) == "function"
@@ -17,6 +18,9 @@ And in the **System** namespace, each basic data type have a **custom** struct t
 * System.Table  - means the value should match : type(value) == "table"
 * System.RawTable  - means the value should match : type(value) == "table" and getmetatable(value) == nil
 * System.Any - Any value
+
+There are also some basic struct type for the System :
+
 * System.Lambda - the lambda string like 'x,y=>x+y', please notice if the string pass the validation, it'll be converted to a function
 * System.Callable - The value must be function, lambda expression or object that with __call meta-method.
 * System.Class - The value must be class type.
@@ -44,12 +48,14 @@ Those are the **basic** struct types, take the **System.Number** as an example t
 
 All structs can be used to validate values. ( Normally, you only need to declare where and what type is needed, the validation will be done by the system, like set a value to an object's property with type settings.)
 
+There are three struct types, member struct for common structure datas(table with special fields), array struct used to validate a group data of the same type and custom struct for other purposes.
+
 
 Member Struct
 ----
 When the value is a table, and we may expect the table contains fields with expected type values, and the **System.Table** can only be used to check whether the value is a table.
 
-Take a position table as the example, we may expect the table has two fields : **x** - the horizontal position, **y** - the vertical position, and the fields' values should all be numbers. So, we can declare a **member** struct type like :
+Take a position table as the example, we may expect the table has two fields : **x** - the horizontal position, **y** - the vertical position, and the fields' values should all be numbers. So, we can declare a **member** struct type like (In Lua 5.1):
 
 	struct "Position"
 		x = System.Number
@@ -57,6 +63,13 @@ Take a position table as the example, we may expect the table has two fields : *
 	endstruct "Position"
 
 Here, **struct** keyword is used to begin the declaration, and **endstruct** keyword is used to end the declaration. Anything defined between them will be the definition of the struct.
+
+In Lua 5.2 and above it should be like(also works with Lua 5.1 and LuaJIT) :
+
+	struct "Position" (function(_ENV)
+		x = System.Number
+		y = System.Number
+	end)
 
 The expression *x = System.Number*, the left part **x** is the member name, the right part **System.Number** is the member's type.
 
@@ -227,7 +240,7 @@ If you want set default values for the fields and don't want use the type's defa
 Validator & Initializer
 ----
 
-Besides the member's type validation, the author can also provide a validator, a function defined with the struct's name should be treated as the struct's validator.
+Besides the member's type validation, the author can also provide a custom validator, a function defined with the struct's name should be treated as the struct's validator.
 
 Take a struct with two members : **min**, **max**, the **min** value can't be greater than the **max** value, so we should write :
 
@@ -276,13 +289,18 @@ If a method named `__init` is defined, it would be used as the struct's Initiali
 
 Before the r160 version, the validator'll do the Initializer's job, but in the overload system, to make sure the arguments won't be changed by struct validation, the system need clone the arguments to do the validation, that's a huge cost. So since the r160 version, the validator'll only do the validation, the modification can only be done in the Initializer.
 
+
+Other Definition Format For Member Struct
+----
 You can also define the member struct with a table definition like :
 
         struct "Person" {
+            -- Define the with order, if using name = { type = String}, 
+            -- the system can't figure out the order of members
             { name = "name", type = System.String, require = true },
             { name = "age", type = System.Number, default = 0 },
 
-            -- Validator
+            -- Validator (no key or key is the struct's name)
             function (p)
                 assert(p.age > 0, "%s.age must be greater than 0")
             end,
@@ -299,7 +317,7 @@ You can also define the member struct with a table definition like :
 Array Struct
 ----
 
-We also may want to validate numeric index table of a same type values, like a table contains only string values :
+When we want to validate numeric index table container several values of the same type :
 
 	a = {"Hello", "This", "is", "a", "index", "table"}
 
@@ -312,13 +330,13 @@ We can declare an **array** struct for those types with a simple table definitio
         -- Error : Usage : StringTable(...) - [3] must be a string, got number.
         a = StringTable{"Hello", "World", 123}
 
-There is also some other formats to define the array struct for history, but you should use this just to keep it simple.
+There is also some other formats to define the array struct for history reason, but you should use this format since it's the simplest.
 
 
 Custom Struct
 ----
 
-Custom struct are data types with no-table values, like number, string and etc. When there are no member settings and array element settings, the struct would be treated as custom struct.
+Custom struct are data types like number, string and etc that can't be done with member and array struct.
 
 So if we want created an numeric type for positive integer, we can do it like :
 
@@ -383,20 +401,6 @@ You can also define the custom type with table definition, just don't set any me
 
         -- [PNumber] must be no less than 1
         v = PNumber(-1)
-
-
-`__Base__` attribute and struct's inheritance
-----
-
-A custom struct can use another custom struct as base struct, so before the struct validate a value, the value should pass the base struct's validation. So, it a inheritance mechanism for the custom struct :
-
-	__Base__(Number) __Default__(0)
-	struct "Integer"{ function(val) assert(floor(val) == val, "%s must be an integer.") end }
-
-	__Base__(Integer) __Default__(0)
-	struct "NaturalNumber"  { function(val) assert(val >= 0, "%s must be natural number.") end }
-
-Here we define the Integer based on the Number, and the NaturalNumber based on the Integer.
 
 
 A complex example
@@ -601,3 +605,48 @@ From r137, a new definition format for struct member is supported.
 Using *member* to start the member definition, in the information table, _Type_ means the value's type, _Require_ means whether the member is required and can't be nil, _Default_ means it's default value.
 
 If using _Require_ and _Default_ together, the _Default_ would be ignored. You can also use _type_, _require_, _default_ for it, case ignored.
+
+
+`__Base__` attribute and struct's inheritance
+----
+
+A struct can inherit another struct type with `System.__Base__` attribute, the struct type must be the same to the inherited one.
+
+* Member struct : Inherit the member and non-static methods, also the base struct's validator and initializer will be used before the struct's validator and initializer.
+* Array struct : Inherit the array element and non-static methods, the struct can declare new array element based on the base struct's array element, also the base struct's validator and initializer will be used before the struct's validator and initializer.
+    * If the base struct's element type is interface, the struct's element type must be interface or class that (extend)inherit it.
+    * If the base struct's element type is class, the struct's element type must be class that inherit it.
+    * If the base struct's element type is struct, the struct's element type must be struct that use it as base struct.
+* Custom struct : The base struct's validator and initializer will be used before the struct's validator and initializer.
+
+Take Number structs as an example :
+
+	__Base__(Number) __Default__(0)
+	struct "Integer"{ function(val) assert(floor(val) == val, "%s must be an integer.") end }
+
+	__Base__(Integer) __Default__(0)
+	struct "NaturalNumber"  { function(val) assert(val >= 0, "%s must be natural number.") end }
+
+Here we define the Integer based on the Number, and the NaturalNumber based on the Integer. Here is a test :
+
+	-- [NaturalNumber] must be a number, got string.
+	v = NaturalNumber("hi")
+
+	-- [NaturalNumber] must be an integer.
+	v = NaturalNumber(1.3)
+
+	-- [NaturalNumber] must be an integer.
+	v = NaturalNumber(-1)
+
+Another example for member struct :
+
+	struct "P" { x = Number }
+
+	__Base__(P)
+	struct "R" { y = Number }
+
+	__Base__(R)
+	struct "Q" { z = Number }
+
+	-- x:1, y:2, z:3
+	o = Q(1, 2, 3)
