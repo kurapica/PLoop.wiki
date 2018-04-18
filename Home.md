@@ -19,7 +19,7 @@
 
 ### Attribute
 
-* [[`System.__Abstract__`|system_abstract]] 				used to set a class, a method or a feature(like event, property) as abstract
+* [[```System.__Abstract__```|system_abstract]] 				used to set a class, a method or a feature(like event, property) as abstract
 * [[`System.__AnonymousClass__`|system_anonymousclass]] 			used to make an interface so it should have anonymous class, so the interface can be used to generate objects
 * [[`System.__AutoIndex__`|system_autoindex]] 				used to generate an auto-index enumeration
 * [[`System.__Arguments__`|system_arguments]] 				used to build the overload and validation system for methods or functions
