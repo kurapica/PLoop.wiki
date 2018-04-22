@@ -1,6 +1,6 @@
 # Prototype Lua Object-Oriented Program System
 
-Still under working, read the README for the introduction
+**Still under working, read the README for the introduction**
 
 ## Prototype.lua
 
